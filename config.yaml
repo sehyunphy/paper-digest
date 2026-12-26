@@ -1,0 +1,59 @@
+# ─────────────────────────────────────────────
+# 연구 프로필: Claude가 관련도를 판단하는 기준입니다.
+# 구체적일수록 추천이 정확해져요. "관심 있는 것"과 "관심 없는 것"을 모두 적어주세요.
+# 아래는 예시이니 본인 연구 내용으로 바꿔주세요. (한국어/영어 모두 OK)
+# ─────────────────────────────────────────────
+research_profile: |
+  나는 대규모 언어모델(LLM)의 추론 능력을 연구하는 박사과정 학생이다.
+
+  주요 관심사:
+    - LLM의 수학/논리 추론 능력 평가와 벤치마크
+    - chain-of-thought, test-time compute scaling
+    - 추론 과정의 faithfulness, 오류 분석
+
+  관심 없는 것:
+    - 특정 도메인(의료, 법률 등)에 LLM을 단순 적용한 논문
+    - 이미지/비디오 생성 모델
+
+  최근 인상 깊게 읽은 논문 (비슷한 결을 찾는 데 도움이 됨):
+    - "Let's Verify Step by Step" (process reward model)
+
+timezone: America/Chicago   # 메일 제목의 날짜 기준
+
+arxiv:
+  # 카테고리 목록: https://arxiv.org/category_taxonomy
+  categories: [cs.CL, cs.LG, cs.AI]
+
+  # 핵심 키워드: Claude가 관련도를 판단할 때 가중치를 줍니다.
+  keywords:
+    - reasoning
+    - chain-of-thought
+    - process reward model
+    - test-time compute
+
+  # true로 바꾸면 위 키워드가 제목·초록에 있는 논문만 평가합니다 (비용↓, 대신 놓치는 논문↑)
+  keyword_prefilter: false
+
+  lookback_days: 5        # 주말·모더레이션 지연을 고려한 수집 기간 (이미 본 논문은 자동 제외)
+  max_candidates: 400     # 하루에 평가할 최대 논문 수 (비용 상한)
+
+claude:
+  score_model: claude-haiku-5-5      # 1단계: 모든 논문 점수 매기기 (빠르고 저렴)
+  score_effort: low
+  batch_size: 25
+  summary_model: claude-sonnet-5-6   # 2단계: 선정된 2~3편만 요약 (정확도 우선)
+  summary_effort: medium
+
+digest:
+  max_papers: 3           # 최대 3편
+  min_papers: 2           # 최소 2편은 채우려고 시도
+  min_score: 7            # 이 점수 이상이면 "추천"
+  fallback_min_score: 5   # 7점 이상이 2편 미만인 날엔 5점 이상인 차순위로 채움
+  send_when_empty: false  # 새 논문이 없는 날(arXiv 휴일 등)엔 메일을 보내지 않음
+
+email:
+  smtp_host: smtp.gmail.com
+  smtp_port: 465
+  from: your.name@gmail.com
+  to:
+    - your.name@gmail.com
