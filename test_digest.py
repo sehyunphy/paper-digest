@@ -123,11 +123,35 @@ class Tests(unittest.TestCase):
             ]
             html = msg.get_body(("html",)).get_content()
             self.assertNotIn("번역", html)
-            self.assertIn("#ko-", html)
+            self.assertIn("private-links/keywords.md", html)
+            self.assertIn(
+                "private-links/"
+                + views.ko_path(
+                    next((data / "digests").glob("*.json")).stem, rows[0]["id"]
+                ),
+                html,
+            )
+            self.assertEqual(len(list((data / "private-links").glob("*/[0-9]*.md"))), 3)
+            self.assertEqual(views.bar(0.8).count("bgcolor"), 8)
+            self.assertIn("#fa6b62", views.bar(0.8))
+            for change, paused in [("Pause", True), ("Resume", False)]:
+                edited, _ = topics.apply_request(
+                    json.dumps(
+                        dict(
+                            action="change_keyword",
+                            keyword="ARPES",
+                            topic="Test",
+                            change=change,
+                        )
+                    ),
+                    {},
+                )
+                self.assertEqual(edited[0]["settings"]["ARPES"]["paused"], paused)
             self.assertEqual(
                 sum(m.get_content_maintype() == "image" for m in msg.walk()), 6
             )
             topics.build_site(root / "out", None, {})
+            self.assertFalse((root / "out/data/private-links").exists())
             d = json.loads(next((data / "digests").glob("*.json")).read_text())
             self.assertEqual(d["n_papers"], 3)
             self.assertEqual(views.rank(d)[0]["n"], 12)

@@ -28,9 +28,112 @@ def href(url, label):
     )
 
 
-def bar(value):
-    color = "#087c70" if value >= 0.8 else "#5753d7" if value >= 0.5 else "#a35b13"
-    return f'<div style="height:6px;background:#e7ecf4;border-radius:5px;overflow:hidden"><div style="height:6px;background:{color};width:{min(100,round(value*100))}%"></div></div>'
+RAMP = [
+    "#211442",
+    "#421676",
+    "#681585",
+    "#972093",
+    "#bf3292",
+    "#db4088",
+    "#ef5178",
+    "#fa6b62",
+    "#ff8758",
+    "#ffad54",
+]
+
+
+def bar(value, track=False):
+    n = max(0, min(10, round(value * 10)))
+    colors = RAMP[:n] + (["#e8eaf2"] * (10 - n) if track else [])
+    size = 7 if track else 9
+    cells = "".join(
+        f'<td bgcolor="{c}" width="{size}" height="{size+1}" style="font-size:1px;line-height:1px;padding:0">&nbsp;</td>'
+        for c in colors
+    )
+    return (
+        f'<table role="presentation" cellspacing="2" cellpadding="0" style="display:inline-table;vertical-align:middle;border-spacing:2px"><tr>{cells}</tr></table>'
+        if cells
+        else ""
+    )
+
+
+def private_url(repo, path):
+    return f"https://github.com/{repo}/blob/main/site/data/private-links/{path}"
+
+
+def ko_path(date, pid):
+    return date + "/" + re.sub(r"[^a-zA-Z0-9.-]", "_", pid) + ".md"
+
+
+def private_pages(folder, d, repo):
+    """Write repo-only links into the existing archive commit. Exclude from Pages."""
+    from topics import issue_url
+
+    root = folder / "private-links"
+    (root / d["date"]).mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# Manage keywords",
+        "Select an action and confirm with **Create**. Changes take effect on the next run. This snapshot refreshes with the digest.",
+        f"[Edit all keywords and targets](https://github.com/{repo}/edit/main/topics.yaml)",
+    ]
+    for t in d["topics"]:
+        lines.append("## " + e(t["name"]))
+        url = issue_url(
+            repo,
+            "[topics] Add keyword",
+            {"action": "add_keywords", "topic": t["name"], "keywords": ["REPLACE ME"]},
+        )
+        lines.append(f"[Add keyword]({url}) · Replace REPLACE ME before submitting.")
+        table = ["| Keyword | Target | Controls |", "|---|---|---|"]
+        for k, opt in t.get("settings", {}).items():
+            links = []
+            for action in ("Pause", "Resume", "Set target", "Remove"):
+                req = {
+                    "action": "change_keyword",
+                    "topic": t["name"],
+                    "keyword": k,
+                    "change": action,
+                }
+                if action == "Set target":
+                    req["count"] = opt["count"]
+                url = issue_url(repo, "[topics] " + action + " " + k, req)
+                links.append(f"[{action}]({url})")
+            table.append(
+                "| "
+                + e(k).replace("|", "&#124;")
+                + (" (paused)" if opt["paused"] else "")
+                + " | "
+                + str(opt["count"])
+                + " | "
+                + " · ".join(links)
+                + " |"
+            )
+        lines.append("\n".join(table))
+    lines.append("For Set target, edit count to a number from 1 to 10.")
+    (root / "keywords.md").write_text("\n\n".join(lines))
+    index = ["# Reading list · " + d["date"], "[Manage keywords](../keywords.md)"]
+    for i, p in enumerate(rank(d), 1):
+        index.append(f"## {i}. " + e(plain(p["title"])))
+        index.append(e(plain(p["summary_en"])))
+        index.append(f'[Abstract]({p["url"]}) · [PDF]({p["pdf"]})')
+        if p.get("summary_ko"):
+            index.append(
+                "[Translate to Korean]("
+                + ko_path(d["date"], p["id"]).split("/")[-1]
+                + ")"
+            )
+            path = root / ko_path(d["date"], p["id"])
+            path.write_text(
+                "# "
+                + e(plain(p["title"]))
+                + "\n\n"
+                + e(p["summary_ko"])
+                + "\n\n[Abstract]("
+                + p["url"]
+                + ")\n"
+            )
+
+    (root / d["date"] / "README.md").write_text("\n\n".join(index))
 
 
 def build_html(d, home, repo, preview=False, web=False):
@@ -58,13 +161,16 @@ def build_html(d, home, repo, preview=False, web=False):
         add(
             f'{len(rows)} picks · {d["n_scanned"]} candidates · Ranked by reading priority<p>'
         )
-        if home:
+        if repo:
+            add(href(private_url(repo, "keywords.md"), "Manage keywords"))
             add(
-                href(
-                    home + "?date=" + date + "#settings",
-                    "Manage keywords · Add / Pause / Remove / Set targets",
+                " · "
+                + href(
+                    f"https://github.com/{repo}/edit/main/topics.yaml", "Edit settings"
                 )
             )
+        elif home:
+            add(href(home + "?panel=settings", "Manage keywords"))
         add('</p><table width="100%" style="font-size:13px">')
         for t in d["topics"]:
             add(
@@ -74,7 +180,7 @@ def build_html(d, home, repo, preview=False, web=False):
                 n = counts[t["name"], k]
                 text = "Paused" if o["paused"] else f'{n} / {o["count"]}'
                 add(
-                    f'<tr><td width="45%">{e(k)}</td><td width="37%">{bar(n/o["count"])}</td><td align="right">{text}</td></tr>'
+                    f'<tr><td width="45%">{e(k)}</td><td width="37%">{bar(n/o["count"],True)}</td><td align="right">{text}</td></tr>'
                 )
         add("</table>")
     if d.get("news"):
@@ -101,9 +207,8 @@ def build_html(d, home, repo, preview=False, web=False):
         )
         add(
             f"""<article id="p-{e(pid)}" style="border-top:1px solid #dae1ed;padding:28px 0;overflow-wrap:anywhere">
-        <b style="color:#5049d5">#{i:02}　{e(focus)}　·　Relevance {p["score"]}/10</b>
-        <span style="color:#64748b;font-size:13px">　{e(meta)}</span>
-        <div style="margin:10px 0 14px">{bar(p["score"]/10)}</div>
+        <div style="font-size:14px;color:#243250;font-weight:bold;margin-bottom:5px">#{i:02}　{e(focus)}</div>
+        <div style="margin:0 0 9px;font-size:14px;color:#48546a">{bar(p["score"]/10)}　{p["score"]}/10　<span style="color:#758198">{e(meta)}</span></div>
         <h2 style="font:700 21px/1.35 Arial,sans-serif;margin:0 0 6px">{href(p["url"],plain(p["title"]))}</h2>
         <div style="color:#617087;font-size:14px">{e(authors)}</div>
         <p style="font-size:16px;line-height:1.7;margin:13px 0">{e(plain(p.get("summary_en","")))}</p>"""
@@ -115,16 +220,20 @@ def build_html(d, home, repo, preview=False, web=False):
             )
         else:
             link = (
-                home + "?date=" + date + "#ko-" + quote(pid)
-                if home and ko
-                else "https://translate.google.com/?"
-                + urlencode(
-                    {
-                        "sl": "en",
-                        "tl": "ko",
-                        "text": p.get("summary_en", ""),
-                        "op": "translate",
-                    }
+                private_url(repo, ko_path(date, pid))
+                if repo and ko
+                else (
+                    home + "?date=" + date + "&translate=" + quote(pid)
+                    if home and ko
+                    else "https://translate.google.com/?"
+                    + urlencode(
+                        {
+                            "sl": "en",
+                            "tl": "ko",
+                            "text": p.get("summary_en", ""),
+                            "op": "translate",
+                        }
+                    )
                 )
             )
             add(href(link, "Translate to Korean"))

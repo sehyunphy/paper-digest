@@ -370,7 +370,7 @@ def send_email(cfg: dict, subject: str, html: str, text: str) -> None:
 # ─────────────────────────────────────────────
 # main
 # ─────────────────────────────────────────────
-from views import build_html, build_text, rank
+from views import build_html, build_text, rank, private_pages, private_url
 from figures import enrich, attach_images
 from collections import Counter
 import math
@@ -712,7 +712,12 @@ def main() -> None:
             PREVIEW_HTML.write_text(html, encoding="utf-8")
             log.info("Preview saved: %s", PREVIEW_HTML)
         else:
-            if len(html.encode()) > 90000 and home_url:
+            if len(html.encode()) > 90000 and (repo or home_url):
+                archive_link = (
+                    private_url(repo, today + "/README.md")
+                    if repo
+                    else home_url + "?date=" + today
+                )
                 # Keep the full list on the web when the mail client would clip it.
                 digest_mail = {
                     **digest,
@@ -729,7 +734,7 @@ def main() -> None:
                         break
                 html = build_html(digest_mail, home_url, repo).replace(
                     "<h1",
-                    f'<a href="{escape(home_url)}?date={today}">Open all {digest["n_papers"]} picks online</a><h1',
+                    f'<a href="{escape(archive_link)}">Open all {digest["n_papers"]} picks online</a><h1',
                 )
             send_email(cfg["email"], subject, html, build_text(digest))
             log.info("Email sent to %s", ", ".join(cfg["email"]["to"]))
@@ -745,6 +750,8 @@ def main() -> None:
     if has_content:
         DIGESTS_DIR.mkdir(parents=True, exist_ok=True)
         digest = merge_with_existing(digest)
+        if repo:
+            private_pages(DIGESTS_DIR.parent, digest, repo)
         (DIGESTS_DIR / f"{today}.json").write_text(
             json.dumps(digest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )

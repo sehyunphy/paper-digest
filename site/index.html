@@ -14,8 +14,7 @@ button,select{cursor:pointer}button:hover,.suggest{color:#245dde;border-color:#9
 button.primary{color:white;background:#225cdb;border-color:#225cdb}button:disabled{opacity:.55;cursor:default}
 small,.muted{color:#60718a;font-size:13px}
 #keys{margin:16px 0}.term{padding:7px 0;border-bottom:1px solid #edf1f7;flex-wrap:nowrap}
-.name{width:32%;font-size:14px;overflow-wrap:anywhere}.meter{flex:1;background:#e6ecf4;height:7px;border-radius:9px;overflow:hidden}
-.fill{height:100%;border-radius:9px}.count{width:48px;font-size:13px;text-align:center}.paused{color:#758399}
+.name{width:32%;font-size:14px;overflow-wrap:anywhere}.meter{display:flex;flex:1;gap:2px;overflow:hidden}.fill{width:9px;height:10px}.count{width:48px;font-size:13px;text-align:center}.paused{color:#758399}
 .term button{min-width:60px;padding:5px 7px}.term .remove{min-width:26px;font-size:17px;padding:2px 6px;color:#7c5260}
 #savebar{background:#f0f5ff;border-radius:10px;padding:14px;margin:14px 0;position:sticky;bottom:8px;z-index:1}
 #articles{max-width:744px;margin:0 auto}#reading{border-top:1px solid #cad6e7;margin-top:32px;padding-top:24px}
@@ -28,7 +27,7 @@ article td{display:block;width:100%;padding:6px!important}article img{margin:aut
 <body><main>
 <header><strong><span style="color:#235edf">●</span>　Paper digest</strong><div class="line"><a id="home">Home</a>　<select aria-label="Archive" id="date"></select></div></header>
 <section id="settings"><h1>Keyword focus</h1>
-<div class="muted">Picks / daily target　·　<span style="color:#087c70">● 80–100%</span>　<span style="color:#5753d7">● 50–79%</span>　<span style="color:#a35b13">● Below 50%</span></div>
+<div class="muted">Picks / daily target · Each block represents 10% of the target.</div>
 <div id="keys"></div>
 <form id="add"><select id="topic" aria-label="Topic"></select><input id="keyword" required maxlength="80" placeholder="New keyword" aria-label="New keyword"><button>+ Add keyword</button><button type="button" id="new">+ New topic</button></form>
 <p class="muted">Targets start at 3. Paused terms stay off until resumed. Changes apply after GitHub confirmation.</p>
@@ -58,7 +57,8 @@ function draw(){
   for(let k of t.keywords){
    let opt=t.settings[k],n=data.topics.filter(g=>g.name===t.name).flatMap(g=>g.papers).filter(p=>p.focus===k).length
    let row=make('div','','term'+(opt.paused?' paused':'')),meter=make('div','','meter'),fill=make('div','','fill'),r=n/opt.count
-   fill.style.width=Math.min(100,r*100)+'%';fill.style.background=opt.paused?'#b3bfd0':r>=.8?'#087c70':r>=.5?'#5753d7':'#a35b13';meter.append(fill)
+   const ramp=['#211442','#421676','#681585','#972093','#bf3292','#db4088','#ef5178','#fa6b62','#ff8758','#ffad54']
+   ramp.forEach((color,i)=>{const dot=make('span','','fill');dot.style.background=i<Math.round(r*10)?color:'#e8eaf2';meter.append(dot)})
    let sel=make('select','');sel.setAttribute('aria-label','Daily target for '+k)
    for(let i=1;i<=10;i++)sel.add(new Option(i,i,false,i===opt.count))
    sel.onchange=()=>{opt.count=Number(sel.value);changed()}
@@ -124,7 +124,7 @@ async function init(){
   $('total').textContent=data.n_papers+' picks · '+data.n_scanned+' candidates'
  }else{data={topics:[]};$('total').textContent='Waiting for the first digest'}
  draw()
- function jump(){let n=$(decodeURIComponent(location.hash.slice(1)));if(n){if(n.tagName==='DETAILS')n.open=true;n.scrollIntoView()}}
+ function jump(){const pid=new URLSearchParams(location.search).get('translate');let n=$(pid?'ko-'+pid:decodeURIComponent(location.hash.slice(1)));if(n){if(n.tagName==='DETAILS')n.open=true;n.scrollIntoView()}}
  window.onhashchange=jump;jump()
 }
 init().catch(err=>error('Could not load the digest. Refresh after publishing. '+err.message))

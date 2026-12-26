@@ -351,7 +351,25 @@ def apply_request(body: str, cfg: dict) -> tuple[list[dict], str]:
                     "Settings changed. Reload the dashboard before editing again."
                 )
         topics = validate_topics(req.get("topics"))
+    elif action == "change_keyword":
+        topic = _find_topic(current, req.get("topic"))
+        k = req.get("keyword")
+        if not isinstance(k, str) or k not in topic["settings"]:
+            raise TopicError("Unknown keyword.")
+        change = req.get("change")
+        if change == "Remove":
+            topic["keywords"].remove(k)
+            current = [t for t in current if t["keywords"]]
+        elif change in ("Pause", "Resume"):
+            topic["settings"][k]["paused"] = change == "Pause"
+        elif change == "Set target":
+            topic["settings"][k]["count"] = req.get("count")
+        else:
+            raise TopicError("Unknown keyword change.")
+        topics = validate_topics(current)
     elif action == "add_keywords":
+        if "REPLACE ME" in req.get("keywords", []):
+            raise TopicError("Replace the placeholder with your keyword.")
         topics = current
         topic = _find_topic(topics, req.get("topic"))
         new = _clean_terms(
@@ -488,7 +506,12 @@ def build_site(out: Path, root: Path | None, cfg: dict) -> None:
     shutil.copy2(SITE_DIR / "index.html", out / "index.html")
     data_out = out / "data"
     if SITE_DATA_DIR.exists():
-        shutil.copytree(SITE_DATA_DIR, data_out, dirs_exist_ok=True)
+        shutil.copytree(
+            SITE_DATA_DIR,
+            data_out,
+            dirs_exist_ok=True,
+            ignore=shutil.ignore_patterns("private-links"),
+        )
     from views import build_html
 
     for path in (data_out / "digests").glob("????-??-??.json"):
