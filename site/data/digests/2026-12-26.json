@@ -1,0 +1,1292 @@
+{
+ "date": "2026-12-26",
+ "news": [
+  {
+   "title": "Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings",
+   "journal": "ICLR 2027",
+   "url": "https://arxiv.org/abs/2612.39699"
+  },
+  {
+   "title": "MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference",
+   "journal": "ICLR 2027",
+   "url": "https://arxiv.org/abs/2612.39913"
+  },
+  {
+   "title": "Hybrid Linear Bandits with Biased Offline Data",
+   "journal": "Transactions on Machine Learning Research (2026)",
+   "url": "https://arxiv.org/abs/2612.40103"
+  },
+  {
+   "title": "Domain Robust, Fast, And Compact Neural Language Models",
+   "journal": "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), Barcelona, Spain, May 2020, pp. 7954-7958",
+   "url": "https://arxiv.org/abs/2612.39947"
+  },
+  {
+   "title": "Learning Optimal Transfer Paths for Gradual Domain Adaptation via Reinforcement Learning",
+   "journal": "IEEE Internet of Things Journal (Volume: 13, Issue: 23, 01 December 2026)",
+   "url": "https://arxiv.org/abs/2612.40257"
+  },
+  {
+   "title": "Controllable Biophysical Human Faces",
+   "journal": "Computer Graphics Forum 44(4), e70170 (2025)",
+   "url": "https://arxiv.org/abs/2612.40133"
+  },
+  {
+   "title": "Room temperature exciton polaritons in monolayer WS2 with suspended SiNx photonic crystal",
+   "journal": "Acta Phys. Sin., 2026, 75(16):160707",
+   "url": "https://arxiv.org/abs/2612.40496"
+  },
+  {
+   "title": "A Survey on Knowledge Distillation of Vision-Language Models",
+   "journal": "Findings of the Association for Computational Linguistics: EMNLP 2026, pages 3806-3846",
+   "url": "https://arxiv.org/abs/2612.40399"
+  },
+  {
+   "title": "Obtaining objective labels and analysing annotator subjectivity by using a Rasch model for ordinal speech processing",
+   "journal": "J. H. M. Wong and N. Chen, \"Obtaining objective labels and analysing annotator subjectivity by using a Rasch model for ordinal speech processing,\" in proc. ASRU, Honolulu, USA, Dec 2025",
+   "url": "https://arxiv.org/abs/2612.40484"
+  },
+  {
+   "title": "Sweat and Subjectivity Copyright Impulses",
+   "journal": "36 Fordham Intell. Prop. Media & Ent. L.J. 170 (2025)",
+   "url": "https://arxiv.org/abs/2612.40607"
+  },
+  {
+   "title": "Predicting Chain-of-Thought Correctness from Trajectory Geometry",
+   "journal": "Transactions on Machine Learning Research, 2026",
+   "url": "https://arxiv.org/abs/2612.40886"
+  }
+ ],
+ "generated_at": "2026-12-26T17:09-06:00",
+ "n_scanned": 127,
+ "n_papers": 8,
+ "topics": [
+  {
+   "name": "ARPES",
+   "categories": [
+    "cond-mat.str-el",
+    "cond-mat.mtrl-sci",
+    "cond-mat.supr-con"
+   ],
+   "keywords": [
+    "ARPES",
+    "time-resolved ARPES",
+    "trARPES",
+    "photoemission spectroscopy",
+    "ultrafast electron dynamics"
+   ],
+   "settings": {
+    "ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "time-resolved ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "trARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "photoemission spectroscopy": {
+     "count": 3,
+     "paused": false
+    },
+    "ultrafast electron dynamics": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 2,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "Cavity quantum engineering",
+   "categories": [
+    "cond-mat.mes-hall",
+    "cond-mat.str-el",
+    "quant-ph",
+    "physics.optics"
+   ],
+   "keywords": [
+    "cavity quantum materials",
+    "cavity QED",
+    "light-matter coupling",
+    "polariton",
+    "Floquet engineering"
+   ],
+   "settings": {
+    "cavity quantum materials": {
+     "count": 3,
+     "paused": false
+    },
+    "cavity QED": {
+     "count": 3,
+     "paused": false
+    },
+    "light-matter coupling": {
+     "count": 3,
+     "paused": false
+    },
+    "polariton": {
+     "count": 3,
+     "paused": false
+    },
+    "Floquet engineering": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 5,
+   "papers": [
+    {
+     "id": "2612.37820",
+     "title": "Stabilization of a Dissipative Cat Qubit from Ultrastrong Light-Matter Coupling",
+     "authors": [
+      "Alberto Mercurio",
+      "Filippo Ferrari",
+      "Andrea Lanteri",
+      "Lorenzo Fioroni",
+      "Vincenzo Savona"
+     ],
+     "categories": [
+      "quant-ph"
+     ],
+     "published": "2026-12-22",
+     "url": "https://arxiv.org/abs/2612.37820",
+     "pdf": "https://arxiv.org/pdf/2612.37820",
+     "score": 7,
+     "novelty": 80,
+     "impact": 50,
+     "focus": "cavity QED",
+     "group": "Cavity quantum engineering",
+     "n": 2,
+     "peers": [
+      [
+       50,
+       50
+      ]
+     ],
+     "top": null,
+     "summary_en": "The authors show theoretically that a two-level system ultrastrongly coupled to a storage mode and a buffer mode can mediate the two-to-one photon exchange of a dissipative cat qubit through virtual excitations, requiring only a weak resonant buffer drive and no pump, with induced nonlinearities derived in closed form. When the longitudinal-to-transverse coupling ratio is near the exchange-maximizing value, the bit-flip time grows exponentially with photon number until limited by rare real excitations of the two-level system, exceeding two hours with ten photons at 50 mK for a storage quality factor of 5×10⁶ and two-level dephasing times as short as 0.5 μs. This platform-independent scheme presents ultrastrong light-matter coupling as a resource for hardware-efficient bosonic qubits, relevant to cavity quantum engineering.",
+     "summary_ko": "저자들은 저장 모드와 버퍼 모드에 초강결합된 2준위계가 가상 들뜸을 통해 소산 캣 큐비트의 2:1 광자 교환을 매개할 수 있음을 이론적으로 보였으며, 펌프 없이 약한 공명 버퍼 구동만 필요하고 유도되는 비선형성은 닫힌 형태로 유도된다. 종방향 대 횡방향 결합 비율이 교환을 최대화하는 값에 가까우면, 비트 플립 시간은 2준위계의 드문 실제 들뜸에 의해 제한될 때까지 광자 수에 따라 지수적으로 증가하며, 저장 품질 인자 5×10⁶에서 2준위계의 위상 소실 시간이 0.5 μs로 짧더라도 50 mK에서 광자 10개로 2시간을 넘는다. 플랫폼에 독립적인 이 방식은 초강 광-물질 결합을 하드웨어 효율적인 보손 큐비트의 자원으로 제시하며, 공동 양자 공학과 관련이 있다.",
+     "suggestions": [
+      "pump-free autonomous bosonic error correction"
+     ],
+     "plot": "2612.37820-map.png",
+     "figures": [
+      {
+       "file": "2612.37820-0.jpg",
+       "caption": "Figure 1: The proposed cat qubit. A polar two-level system (purple, σ ^ \\hat{\\sigma} ) is ultrastrongly coupled to a storage mode a ^ \\hat{a} (blue) and to a buffer mode b ^ \\hat{b} (orange) at about ",
+       "page": 0
+      }
+     ]
+    }
+   ],
+   "suggested_keywords": []
+  },
+  {
+   "name": "LLM and AI",
+   "categories": [
+    "cs.CL",
+    "cs.LG",
+    "cs.AI"
+   ],
+   "keywords": [
+    "reasoning",
+    "chain-of-thought",
+    "test-time compute",
+    "process reward model"
+   ],
+   "settings": {
+    "reasoning": {
+     "count": 3,
+     "paused": false
+    },
+    "chain-of-thought": {
+     "count": 3,
+     "paused": false
+    },
+    "test-time compute": {
+     "count": 3,
+     "paused": false
+    },
+    "process reward model": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 120,
+   "papers": [
+    {
+     "id": "2612.38375",
+     "title": "Did That Step Matter? Placebo-Controlled Discovery of Pivotal Steps in Language Model Reasoning",
+     "authors": [
+      "Yuxuan Gu",
+      "Zihan Lu",
+      "Jinbo Hao",
+      "Bowen Xu",
+      "Jiayi Shen"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-23",
+     "url": "https://arxiv.org/abs/2612.38375",
+     "pdf": "https://arxiv.org/pdf/2612.38375",
+     "score": 8,
+     "novelty": 65,
+     "impact": 60,
+     "focus": "test-time compute",
+     "group": "LLM and AI",
+     "n": 8,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       50,
+       40
+      ]
+     ],
+     "top": null,
+     "summary_en": "Placebo identifies pivotal reasoning steps for selective test-time search by comparing answers from original and alternative steps with an unbiased kernel discrepancy, placebo relabeling for exact p-values, and Benjamini–Hochberg selection. With Qwen2.5-7B on four benchmarks it reaches 79.9% average accuracy versus 79.0% for plug-in scores, with 7% fewer tokens and fewer false positives. It offers a statistically grounded way to allocate test-time compute in LLM reasoning.",
+     "summary_ko": "Placebo는 원래 단계와 대안 단계에서 이어진 답변을 불편(unbiased) 커널 불일치도로 비교하고, 정확한 p값을 위한 위약(placebo) 재라벨링과 Benjamini–Hochberg 선택을 적용하여 선택적 test-time search의 핵심 추론 단계를 식별한다. Qwen2.5-7B를 네 가지 벤치마크에 적용했을 때 평균 정확도 79.9%를 달성해 plug-in 점수의 79.0%를 상회하며, 토큰은 7% 적게 쓰고 거짓 양성도 더 적다. 이는 LLM 추론에서 test-time compute를 배분하는 통계적으로 근거 있는 방법을 제시한다.",
+     "suggestions": [
+      "statistical hypothesis testing for reasoning step importance"
+     ],
+     "plot": "2612.38375-map.png",
+     "figures": [
+      {
+       "file": "2612.38375-0.jpg",
+       "caption": "Figure 1: PLACEBO on the toy examples of Appendix A. (a) With no effect at all, the expected plug-in Jensen– Shannon divergence between two answer histograms of R probes each grows with the diversity ",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "id": "2612.38362",
+     "title": "Triage: Multiple-Fault Diagnosis for Repairing Verifier-Guided LLM Reasoning",
+     "authors": [
+      "Shan Wang",
+      "Jiahao Liu",
+      "Yifan Zhao",
+      "Zihan Zhou",
+      "Haoyu Zhang",
+      "Mingze Li"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-23",
+     "url": "https://arxiv.org/abs/2612.38362",
+     "pdf": "https://arxiv.org/pdf/2612.38362",
+     "score": 8,
+     "novelty": 65,
+     "impact": 55,
+     "focus": "process reward model",
+     "group": "LLM and AI",
+     "n": 5,
+     "peers": [
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       30
+      ]
+     ],
+     "top": null,
+     "summary_en": "Triage treats repair of verifier-rejected reasoning as multiple-fault diagnosis, using a noisy-OR verifier model to choose which steps and dependents to retract, with parameters learned from search logs without step labels. With Qwen2.5-7B on five tasks it reaches 81.6% average accuracy, 1.0 point above single-fault Bayesian repair with 6.8% fewer tokens, and admissible repair rules are proven safe, complete and terminating. The gains on traces with several faulty steps are relevant to efficient verifier-guided reasoning.",
+     "summary_ko": "Triage는 검증기가 거부한 추론의 수정을 다중 결함 진단 문제로 다루며, noisy-OR 검증기 모델을 사용해 철회할 단계와 그 종속 단계를 선택하고, 단계 라벨 없이 탐색 로그에서 매개변수를 학습한다. Qwen2.5-7B와 다섯 가지 과제에서 평균 정확도 81.6%를 달성해 단일 결함 Bayesian 수정보다 6.8% 적은 토큰으로 1.0포인트 높으며, 허용 가능한(admissible) 수정 규칙은 안전성, 완전성, 종료성이 증명된다. 결함 단계가 여러 개인 추론 기록에서의 성능 향상은 효율적인 검증기 기반 추론과 관련이 있다.",
+     "suggestions": [
+      "model-based diagnosis for LLM reasoning error localization",
+      "dependency-aware backtracking with noisy verifiers"
+     ],
+     "plot": "2612.38362-map.png",
+     "figures": [
+      {
+       "file": "2612.38362-0.jpg",
+       "caption": "Figure 1: One repair decision of TRIAGE. (a) Six accepted steps d1, . . . , d6 with their token counts, reads (grey arcs), and fault probabilities p after their passed checks. Two candidates for slot ",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "id": "2612.38348",
+     "title": "Recognizing Recurring LLM Reasoning Mistakes up to Equivalence and Repairing Them with Certificates",
+     "authors": [
+      "Yuhang Chen",
+      "Zeyu Lin",
+      "Mingrui Wang",
+      "Haotian Xu"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-23",
+     "url": "https://arxiv.org/abs/2612.38348",
+     "pdf": "https://arxiv.org/pdf/2612.38348",
+     "score": 7,
+     "novelty": 60,
+     "impact": 50,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 58,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ]
+     ],
+     "top": 14,
+     "summary_en": "Cognate generalizes learned reasoning-mistake schemas using e-graph equivalence matching, computer-algebra repair templates, certified cross-family interpretations and a certified algebraic fragment, all provably sound. With Qwen2.5-7B on six certified streams it reaches 83.8% average accuracy, 2.4 points above learned entailment matching with 19.8% fewer tokens, and recognizes 82.4% of recurring mistakes versus 51.3% for syntactic matching. It links symbolic methods to reusable error correction in LLM reasoning.",
+     "summary_ko": "Cognate는 e-graph 동치 매칭, 컴퓨터 대수 기반 수정 템플릿, 인증된 과제군 간 해석, 인증된 대수 프래그먼트를 사용해 학습된 추론 오류 스키마를 일반화하며, 이 모두는 건전성(soundness)을 보존함이 증명된다. Qwen2.5-7B와 여섯 개의 인증 스트림에서 평균 정확도 83.8%를 달성해 학습된 함의(entailment) 매칭보다 19.8% 적은 토큰으로 2.4포인트 높고, 반복 오류의 82.4%를 인식한다(구문 매칭은 51.3%). 이는 기호적 방법을 LLM 추론의 재사용 가능한 오류 수정과 연결한다.",
+     "suggestions": [
+      "equality saturation for neurosymbolic reasoning verification",
+      "conflict-driven clause learning in language model search"
+     ],
+     "plot": "2612.38348-map.png",
+     "figures": [
+      {
+       "file": "2612.38348-0.jpg",
+       "caption": "Figure 2: (a) Recall of 2,000 recurrences of known failure modes against median matching time per claim, for normalized syntactic matching and e-matching with 1, 4, and 8 rounds of saturation; all hav",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "id": "2612.40766",
+     "title": "Loop or Ask? Where Decision Models Should Spend Extra Compute",
+     "authors": [
+      "Peize Ding"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "published": "2026-12-22",
+     "url": "https://arxiv.org/abs/2612.40766",
+     "pdf": "https://arxiv.org/pdf/2612.40766",
+     "score": 7,
+     "novelty": 80,
+     "impact": 50,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 58,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ]
+     ],
+     "top": 4,
+     "summary_en": "This study compares three ways of giving decision models more compute (layer looping, decomposition into single-fact lookups, and token-based reasoning) on exact-answer decision families and ALFWorld. Loops mainly improve fact reading, decompositions move the combination step into code, and generated reasoning best handles long chains at much higher latency. The results offer practical guidance on where to spend test-time compute.",
+     "summary_ko": "이 연구는 결정 모델에 추가 연산을 부여하는 세 가지 방법(층 반복, 단일 사실 조회로의 분해, 토큰 기반 추론)을 정답이 명확한 결정 문제군과 ALFWorld에서 비교한다. 층 반복은 주로 사실 읽기를 개선하고, 분해는 결합 단계를 코드로 옮기며, 생성 토큰 추론은 훨씬 높은 지연 시간을 대가로 긴 연쇄를 가장 잘 처리한다. 이 결과는 test-time compute를 어디에 투입할지에 대한 실용적인 지침을 제공한다.",
+     "suggestions": [
+      "looped transformer depth versus chain-of-thought",
+      "question decomposition with programmatic answer composition"
+     ],
+     "plot": "2612.40766-map.png",
+     "figures": [
+      {
+       "file": "2612.40766-0.jpg",
+       "caption": "Figure 3: SanSi’s decisions at three stages, pooled over three seeds: the direct decision at k = 1 and k = 8 loops, and ask with its answers at k = 8. Each bar stacks the decisions by state, with the ",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "id": "2612.36729",
+     "title": "Break the Chain, Gain a Margin: A Theory of Multi-Step Reasoning in LLMs",
+     "authors": [
+      "Elham Ghanbari",
+      "Ashkan Panahi"
+     ],
+     "categories": [
+      "cs.IR",
+      "cs.LG"
+     ],
+     "published": "2026-12-22",
+     "url": "https://arxiv.org/abs/2612.36729",
+     "pdf": "https://arxiv.org/pdf/2612.36729",
+     "score": 7,
+     "novelty": 60,
+     "impact": 50,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 58,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ]
+     ],
+     "top": 14,
+     "summary_en": "Using a graph-based theory, the paper shows that language models can internally identify long reasoning chains but that their margin for distinguishing true from false links shrinks as chains lengthen. It motivates PHyRR, an RL framework combining planning with hypergraph retrieval and reasoning, which confirms the predicted margin behavior and outperforms baselines on four QA benchmarks. The work gives a theoretical rationale for decomposing multi-step reasoning into shorter segments.",
+     "summary_ko": "이 논문은 그래프 기반 이론을 통해 언어 모델이 긴 추론 연쇄를 내부적으로 식별할 수 있지만, 연쇄가 길어질수록 참과 거짓 연결을 구별하는 마진이 줄어듦을 보인다. 이를 바탕으로 계획과 hypergraph 검색·추론을 결합한 RL 프레임워크 PHyRR을 제안하며, 예측된 마진 거동을 확인하고 네 가지 QA 벤치마크에서 기준선을 능가한다. 이 연구는 다단계 추론을 더 짧은 구간으로 분해하는 것에 대한 이론적 근거를 제공한다.",
+     "suggestions": [
+      "margin theory of compositional reasoning in transformers",
+      "plan-guided reinforcement learning for multi-hop retrieval"
+     ],
+     "plot": "2612.36729-map.png",
+     "figures": [
+      {
+       "file": "2612.36729-0.jpg",
+       "caption": "Figure 5: Misclassification probability vs margin across different noise σ = 1 , 2 , 4 , 6 \\sigma=1,2,4,6 .",
+       "page": 0
+      }
+     ]
+    },
+    {
+     "id": "2612.37003",
+     "title": "Bias-Optimal Neural Universal Search With Large Language Models",
+     "authors": [
+      "Jürgen Schmidhuber",
+      "Yanning Dai",
+      "Yifan Xu",
+      "Wenyi Wang",
+      "Firas Laakom",
+      "Li Nanbo",
+      "Yuhui Wang"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "published": "2026-12-22",
+     "url": "https://arxiv.org/abs/2612.37003",
+     "pdf": "https://arxiv.org/pdf/2612.37003",
+     "score": 7,
+     "novelty": 70,
+     "impact": 45,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 11,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ]
+     ],
+     "top": 19,
+     "summary_en": "BONUS adapts Universal Search to code-writing LLMs, using incrementally growing programs to steer chain-of-thought through deepening depth-first search with efficient backtracking. It is near-bias-optimal and outperforms standard decoding with the same model and token budget on code generation and puzzle tasks. It provides a theoretically grounded approach to allocating test-time compute.",
+     "summary_ko": "BONUS는 Universal Search를 코드 작성 LLM에 적용하여, 점진적으로 늘어나는 프로그램이 효율적인 백트래킹을 갖춘 점점 더 깊은 깊이 우선 탐색을 통해 chain-of-thought를 이끌도록 한다. 이 방법은 준(準)편향 최적(near-bias-optimal)이며, 코드 생성과 퍼즐 과제에서 동일한 모델과 토큰 예산의 표준 디코딩보다 우수하다. 이는 test-time compute를 배분하는 이론적 근거가 있는 접근법을 제공한다.",
+     "suggestions": [
+      "Levin search for LLM program synthesis"
+     ],
+     "plot": "2612.37003-map.png",
+     "figures": [
+      {
+       "file": "2612.37003-0.jpg",
+       "caption": "Figure 1: Code generation performance across model sizes on HumanEval and MBPP. The model-size axis is logarithmic.",
+       "page": 8
+      }
+     ]
+    },
+    {
+     "id": "2612.36998",
+     "title": "Looping Can Improve LLM Self-Assessment",
+     "authors": [
+      "Shiyu Ni",
+      "Minghao Tang",
+      "Sunhao Dai",
+      "Jiafeng Guo",
+      "Keping Bi"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-22",
+     "url": "https://arxiv.org/abs/2612.36998",
+     "pdf": "https://arxiv.org/pdf/2612.36998",
+     "score": 7,
+     "novelty": 55,
+     "impact": 45,
+     "focus": "test-time compute",
+     "group": "LLM and AI",
+     "n": 8,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       50,
+       40
+      ]
+     ],
+     "top": null,
+     "summary_en": "This study examines self-assessment in looped LLMs, comparing greater recurrent depth with more explicit reasoning across six knowledge- and reasoning-intensive benchmarks. Looped models remain overconfident, but added recurrence improves accuracy and lowers confidence mainly on wrong answers, generally improving calibration and discrimination, whereas longer explicit reasoning can raise confidence on both right and wrong answers. The findings suggest recurrence is generally a more cost-effective use of test-time compute for trustworthy self-assessment.",
+     "summary_ko": "이 연구는 6개의 지식 집약적 및 추론 집약적 벤치마크에서 순환 깊이 증가와 명시적 추론 확대를 비교하여 루프형 LLM의 자기 평가를 조사합니다. 루프형 모델은 여전히 과신하지만, 순환 계산을 늘리면 정확도가 향상되고 주로 오답에 대한 확신도가 낮아져 대체로 확신도 보정과 판별력이 개선되는 반면, 명시적 추론을 늘리면 정답과 오답 모두에 대한 확신도가 높아질 수 있습니다. 이 결과는 신뢰할 수 있는 자기 평가를 위해서는 테스트 시점 연산을 순환에 할당하는 것이 일반적으로 더 비용 효율적임을 시사합니다.",
+     "suggestions": [
+      "recurrent-depth transformers confidence calibration",
+      "test-time compute effects on LLM overconfidence"
+     ],
+     "plot": "2612.36998-map.png",
+     "figures": []
+    }
+   ],
+   "suggested_keywords": []
+  }
+ ]
+}
