@@ -154,6 +154,14 @@ class Tests(unittest.TestCase):
             self.assertFalse((root / "out/data/private-links").exists())
             d = json.loads(next((data / "digests").glob("*.json")).read_text())
             self.assertEqual(d["n_papers"], 3)
+            export = json.loads(next((data / "public-days").glob("*.json")).read_text())
+            self.assertEqual(len(export["papers"]), 3)
+            for paper in export["papers"]:
+                self.assertEqual(
+                    set(paper),
+                    {"id", "title", "authors", "categories", "url", "pdf", "summary"},
+                )
+                self.assertEqual(paper["summary"], "English")
             self.assertEqual(views.rank(d)[0]["n"], 12)
             cfg = json.loads((root / "out/data/topics.json").read_text())
             cfg["topics"][0]["settings"]["ARPES"]["count"] = 2

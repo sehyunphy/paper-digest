@@ -755,6 +755,9 @@ def main() -> None:
         (DIGESTS_DIR / f"{today}.json").write_text(
             json.dumps(digest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
         )
+        from public_picks import export_day
+
+        export_day(digest, DIGESTS_DIR.parent / "public-days")
     write_index()
 
     # Only successfully scored papers are recorded, so failed batches are retried on the next run
