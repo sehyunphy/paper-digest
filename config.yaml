@@ -55,6 +55,6 @@ digest:
 email:
   smtp_host: smtp.gmail.com
   smtp_port: 465
-  from: your.name@gmail.com
+  from: sehyunphy@gmail.com
   to:
-    - your.name@gmail.com
+    - hermannoh@uchicago.edu
