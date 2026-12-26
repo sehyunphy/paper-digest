@@ -2,14 +2,14 @@ name: Daily paper digest
 
 on:
   schedule:
-    # 평일(월~금) 오전 9:07, 시카고 시간. 서머타임은 GitHub이 자동으로 맞춰줌
-    # 정각은 GitHub 서버가 붐벼서 지연되기 쉬우니 몇 분 비켜서 잡음
+    # Weekdays (Mon-Fri) at 9:07 AM Chicago time. GitHub handles daylight saving automatically.
+    # Avoid minute 0: GitHub's scheduler is busiest at the top of the hour, so runs there get delayed more.
     - cron: "7 9 * * 1-5"
       timezone: "America/Chicago"
-  workflow_dispatch: {}   # Actions 탭에서 수동 실행 버튼
+  workflow_dispatch: {}   # adds a manual "Run workflow" button in the Actions tab
 
 permissions:
-  contents: write         # seen.json을 저장소에 커밋하기 위해 필요
+  contents: write         # needed to commit seen.json back to the repository
 
 concurrency:
   group: paper-digest
@@ -36,7 +36,8 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python paper_digest.py
 
-      - name: Save seen.json (이미 본 논문 기록)
+      - name: Save seen.json
+        # Commit the list of already-scored papers so the next run skips them
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
