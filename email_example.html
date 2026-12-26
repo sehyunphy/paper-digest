@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메일 예시</title>
+<style>
+  :root {
+    --bg: #eef0f3;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #5b636e;
+    --line: #d8dce2;
+    --note-bg: #fff7e0;
+    --note-text: #6b4e00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #16181c;
+      --surface: #22252b;
+      --text: #e6e8eb;
+      --muted: #9aa2ad;
+      --line: #353a42;
+      --note-bg: #3a3014;
+      --note-text: #f2d98a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .note {
+    background: var(--note-bg); color: var(--note-text);
+    font-size: 13px; line-height: 1.5; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px;
+  }
+  .mail { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .head { padding: 20px 22px 16px; border-bottom: 1px solid var(--line); }
+  .subject { font-size: 21px; font-weight: 600; margin: 0 0 12px; line-height: 1.35; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 13px; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; }
+  iframe { display: block; width: 100%; border: 0; height: 900px; background: #f9fafb; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="note">예시 메일이에요. 논문 제목, 저자, 요약은 형식을 보여주기 위해 지어낸 내용이고, 실제 메일에는 그날 arXiv에 올라온 논문이 들어가요. 제목을 누르면 arXiv 초록 페이지로 이동해요.</p>
+    <article class="mail">
+      <header class="head">
+        <h1 class="subject">[논문 추천] 2026-12-28 · 3편</h1>
+        <dl class="meta">
+          <dt>보낸 사람</dt><dd>your.name@gmail.com</dd>
+          <dt>받는 사람</dt><dd>your.name@gmail.com</dd>
+          <dt>받은 시간</dt><dd>2026년 12월 28일 (월) 오전 9:12</dd>
+        </dl>
+      </header>
+      <iframe title="메일 본문" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;/head&gt;
+&lt;body style=&quot;margin:0;padding:24px;background:#f9fafb;font-family:-apple-system,&#x27;Apple SD Gothic Neo&#x27;,
+             &#x27;Malgun Gothic&#x27;,&#x27;Noto Sans KR&#x27;,sans-serif;&quot;&gt;
+  &lt;div style=&quot;max-width:680px;margin:0 auto;background:#ffffff;padding:24px;border-radius:12px;&quot;&gt;
+    &lt;h1 style=&quot;font-size:20px;margin:0 0 6px;color:#111827;&quot;&gt;오늘의 논문 · 2026-12-28&lt;/h1&gt;
+    &lt;p style=&quot;font-size:14px;color:#4b5563;margin:0 0 22px;&quot;&gt;새 논문 312편 중 가장 관련 있는 3편을 골랐어요.&lt;/p&gt;
+    
+        &lt;div style=&quot;margin:0 0 20px;padding:16px 18px;border:1px solid #e5e7eb;border-radius:10px;&quot;&gt;
+          &lt;div style=&quot;font-size:12px;color:#6b7280;margin-bottom:6px;&quot;&gt;
+            &lt;span style=&quot;display:inline-block;background:#eef2ff;color:#3730a3;font-weight:600;
+                         padding:2px 8px;border-radius:999px;margin-right:6px;&quot;&gt;관련도 9/10&lt;/span&gt;
+            cs.CL, cs.LG · 2026-12-23
+          &lt;/div&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:16px;font-weight:600;color:#1d4ed8;
+             text-decoration:none;line-height:1.4;&quot;&gt;Step-Level Verifiers Generalize Across Reasoning Domains&lt;/a&gt;
+          &lt;div style=&quot;font-size:13px;color:#4b5563;margin:4px 0 10px;&quot;&gt;Jiwoo Park, Ming Chen, Arjun Kumar 외&lt;/div&gt;
+          &lt;p style=&quot;font-size:14px;line-height:1.65;color:#111827;margin:0 0 10px;&quot;&gt;수학 문제로만 학습한 process reward model이 논리 퍼즐과 코드 추론에서도 단계별 오류를 잡아내는지 실험했어요. 학습 도메인 밖에서도 정답률을 평균 6%p 높였고, 틀린 단계를 짚어내는 정확도도 크게 떨어지지 않았어요. PRM의 일반화 범위를 다루고 있어서, 추론 평가 벤치마크를 설계할 때 바로 비교 기준으로 쓸 수 있어요.&lt;/p&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:13px;color:#1d4ed8;&quot;&gt;초록&lt;/a&gt;
+          &lt;span style=&quot;color:#9ca3af;&quot;&gt; · &lt;/span&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:13px;color:#1d4ed8;&quot;&gt;PDF&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div style=&quot;margin:0 0 20px;padding:16px 18px;border:1px solid #e5e7eb;border-radius:10px;&quot;&gt;
+          &lt;div style=&quot;font-size:12px;color:#6b7280;margin-bottom:6px;&quot;&gt;
+            &lt;span style=&quot;display:inline-block;background:#eef2ff;color:#3730a3;font-weight:600;
+                         padding:2px 8px;border-radius:999px;margin-right:6px;&quot;&gt;관련도 8/10&lt;/span&gt;
+            cs.CL, cs.AI · 2026-12-22
+          &lt;/div&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:16px;font-weight:600;color:#1d4ed8;
+             text-decoration:none;line-height:1.4;&quot;&gt;When Does Chain-of-Thought Reflect the Model&amp;#x27;s Actual Computation? A Causal Analysis&lt;/a&gt;
+          &lt;div style=&quot;font-size:13px;color:#4b5563;margin:4px 0 10px;&quot;&gt;Sofia Romero, Daniel Okafor&lt;/div&gt;
+          &lt;p style=&quot;font-size:14px;line-height:1.65;color:#111827;margin:0 0 10px;&quot;&gt;CoT의 중간 단계를 일부러 바꿨을 때 최종 답이 얼마나 따라 바뀌는지 측정해서 추론의 faithfulness를 정량화했어요. 모델이 클수록 CoT와 실제 답 사이의 인과 연결이 오히려 약해지는 경향을 보고했어요. 추론 과정의 faithfulness와 오류 분석이라는 관심사와 직접 겹쳐요.&lt;/p&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:13px;color:#1d4ed8;&quot;&gt;초록&lt;/a&gt;
+          &lt;span style=&quot;color:#9ca3af;&quot;&gt; · &lt;/span&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:13px;color:#1d4ed8;&quot;&gt;PDF&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div style=&quot;margin:0 0 20px;padding:16px 18px;border:1px solid #e5e7eb;border-radius:10px;&quot;&gt;
+          &lt;div style=&quot;font-size:12px;color:#6b7280;margin-bottom:6px;&quot;&gt;
+            &lt;span style=&quot;display:inline-block;background:#eef2ff;color:#3730a3;font-weight:600;
+                         padding:2px 8px;border-radius:999px;margin-right:6px;&quot;&gt;관련도 7/10&lt;/span&gt;
+            cs.LG · 2026-12-23
+          &lt;/div&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:16px;font-weight:600;color:#1d4ed8;
+             text-decoration:none;line-height:1.4;&quot;&gt;Adaptive Test-Time Compute Allocation for Math Word Problems&lt;/a&gt;
+          &lt;div style=&quot;font-size:13px;color:#4b5563;margin:4px 0 10px;&quot;&gt;Hana Lee, Tomás Silva, Wei Zhang&lt;/div&gt;
+          &lt;p style=&quot;font-size:14px;line-height:1.65;color:#111827;margin:0 0 10px;&quot;&gt;문제 난이도를 먼저 추정한 뒤 어려운 문제에만 샘플링 횟수를 늘리는 방식으로, 같은 연산량에서 정확도를 높였어요. test-time compute scaling 실험을 설계할 때 연산 예산을 나누는 기준선으로 참고할 만해요.&lt;/p&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:13px;color:#1d4ed8;&quot;&gt;초록&lt;/a&gt;
+          &lt;span style=&quot;color:#9ca3af;&quot;&gt; · &lt;/span&gt;
+          &lt;a href=&quot;#&quot; style=&quot;font-size:13px;color:#1d4ed8;&quot;&gt;PDF&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;p style=&quot;font-size:12px;color:#9ca3af;margin-top:24px;&quot;&gt;
+      arXiv 데이터 기반 · Claude가 관련도를 평가하고 요약했어요. 요약은 틀릴 수 있으니 원문을 확인하세요.
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;"
+              onload="this.style.height = this.contentDocument.documentElement.scrollHeight + 'px'"></iframe>
+    </article>
+  </div>
+</body>
+</html>

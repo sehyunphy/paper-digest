@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-arXiv 데일리 논문 추천 메일러
+arXiv daily paper digest mailer
 
-매일 arXiv에 새로 올라온 논문을 가져와서
-  1단계: Claude Haiku가 연구 프로필·키워드 기준으로 모든 논문에 관련도 점수를 매기고
-  2단계: 상위 2~3편만 Claude Sonnet이 한국어로 요약해서
-메일로 보낸다. GitHub Actions에서 매일 실행하는 것을 기준으로 만들었다.
+Fetches newly announced arXiv papers each day, then
+  Stage 1: Claude Haiku scores every paper against the research profile and keywords
+  Stage 2: Claude Sonnet writes Korean summaries for the top 2-3 picks only
+and emails the result. Designed to run daily on GitHub Actions.
 
-사용법:
-    python paper_digest.py            # 실행 후 메일 발송
-    python paper_digest.py --dry-run  # 메일 대신 digest_preview.html로 저장 (테스트용)
+Usage:
+    python paper_digest.py            # run and send the email
+    python paper_digest.py --dry-run  # write digest_preview.html instead of emailing (for testing)
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ log = logging.getLogger("paper_digest")
 
 
 # ─────────────────────────────────────────────
-# 설정 / 상태
+# Config / state
 # ─────────────────────────────────────────────
 def load_config() -> dict:
     with open(CONFIG_PATH, encoding="utf-8") as f:
@@ -52,7 +52,7 @@ def load_config() -> dict:
 
 
 def load_seen() -> dict[str, str]:
-    """이미 평가한 논문 ID → 평가한 날짜. 같은 논문을 두 번 평가하거나 보내지 않기 위함."""
+    """Map of already-scored paper ID -> date scored. Prevents scoring or sending the same paper twice."""
     if not SEEN_PATH.exists():
         return {}
     try:
@@ -71,7 +71,7 @@ def save_seen(seen: dict[str, str]) -> None:
 
 
 # ─────────────────────────────────────────────
-# 1. arXiv에서 논문 수집
+# 1. Fetch papers from arXiv
 # ─────────────────────────────────────────────
 def _clean(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip()
@@ -93,7 +93,7 @@ def _query_arxiv(params: dict, retries: int = 3):
             )
             resp.raise_for_status()
             feed = feedparser.parse(resp.text)
-            # arXiv API는 가끔 일시적으로 빈 결과를 돌려주므로 첫 페이지가 비면 재시도
+            # The arXiv API occasionally returns an empty page transiently, so retry if the first page is empty
             if feed.entries or params["start"] > 0:
                 return feed
             log.warning("arXiv가 빈 결과를 반환 (시도 %d/%d)", attempt, retries)
@@ -142,7 +142,7 @@ def fetch_arxiv(categories: list[str], lookback_days: int,
         if reached_cutoff or len(feed.entries) < page_size:
             break
         start += page_size
-        time.sleep(3)  # arXiv API 이용 규칙: 연속 요청 사이 3초 대기
+        time.sleep(3)  # arXiv API terms of use: wait 3 seconds between consecutive requests
 
     log.info("arXiv에서 최근 %d일 논문 %d편 수집", lookback_days, len(papers))
     return papers
@@ -158,7 +158,7 @@ def keyword_filter(papers: list[dict], keywords: list[str]) -> list[dict]:
 
 
 # ─────────────────────────────────────────────
-# 2. Claude로 관련도 평가 (1단계) + 상위 논문 요약 (2단계)
+# 2. Relevance scoring with Claude (stage 1) + summaries for top picks (stage 2)
 # ─────────────────────────────────────────────
 SCORE_SCHEMA = {
     "type": "object",
@@ -258,7 +258,7 @@ def score_papers(client, papers: list[dict], profile: str, keywords: list[str], 
             )
             for r in rows:
                 scores[_normalize_id(r["id"])] = int(r["score"])
-        except Exception as e:  # 한 배치가 실패해도 나머지는 계속 진행
+        except Exception as e:  # keep going even if one batch fails
             log.warning("배치 %d 평가 실패: %s", i // batch_size + 1, e)
         log.info("평가 진행: %d/%d", min(i + batch_size, len(papers)), len(papers))
     return scores
@@ -280,8 +280,9 @@ def summarize_papers(client, picks: list[dict], profile: str, cfg: dict) -> dict
 
 
 def select_picks(papers: list[dict], scores: dict[str, int], d: dict) -> tuple[list[dict], bool]:
-    """점수 순으로 max_papers편까지 고른다. min_score 이상이 min_papers편보다 적으면
-    fallback_min_score 이상인 차순위 논문으로 채운다. (선정 목록, 차순위 사용 여부) 반환."""
+    """Pick up to max_papers papers by score. If fewer than min_papers reach min_score,
+    fill with runner-up papers scoring at least fallback_min_score.
+    Returns (picks, whether runner-ups were used)."""
     scored = sorted(
         ({**p, "score": scores[p["id"]]} for p in papers if p["id"] in scores),
         key=lambda p: p["score"], reverse=True,
@@ -296,7 +297,7 @@ def select_picks(papers: list[dict], scores: dict[str, int], d: dict) -> tuple[l
 
 
 # ─────────────────────────────────────────────
-# 3. 메일 작성 / 발송
+# 3. Build and send the email
 # ─────────────────────────────────────────────
 def _authors_short(authors: list[str], n: int = 3) -> str:
     return ", ".join(authors[:n]) + (" 외" if len(authors) > n else "")
@@ -378,13 +379,13 @@ def send_email(cfg: dict, subject: str, html: str, text: str) -> None:
 # main
 # ─────────────────────────────────────────────
 def main() -> None:
-    parser = argparse.ArgumentParser(description="arXiv 데일리 논문 추천 메일러")
+    parser = argparse.ArgumentParser(description="arXiv daily paper digest mailer")
     parser.add_argument("--dry-run", action="store_true",
-                        help="메일 대신 digest_preview.html로 저장하고, 평가 기록(seen.json)도 남기지 않음")
+                        help="write digest_preview.html instead of emailing, and do not update seen.json")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    load_dotenv(BASE_DIR / ".env")  # 로컬 실행용. GitHub Actions에서는 Secrets가 환경변수로 들어옴
+    load_dotenv(BASE_DIR / ".env")  # for local runs; on GitHub Actions, Secrets arrive as environment variables
     cfg = load_config()
     arxiv_cfg = cfg["arxiv"]
     claude_cfg = cfg.get("claude", {})
@@ -392,7 +393,7 @@ def main() -> None:
     keywords = arxiv_cfg.get("keywords") or []
     today = datetime.now(ZoneInfo(cfg.get("timezone", "America/Chicago"))).strftime("%Y-%m-%d")
 
-    # 1. 수집 → 이미 본 논문 제외 → (선택) 키워드 사전 필터 → 개수 상한
+    # 1. Fetch -> drop already-seen papers -> (optional) keyword prefilter -> cap the count
     seen = load_seen()
     papers = fetch_arxiv(arxiv_cfg["categories"], arxiv_cfg.get("lookback_days", 5))
     candidates = [p for p in papers if p["id"] not in seen]
@@ -404,8 +405,8 @@ def main() -> None:
         candidates = candidates[:max_candidates]
     log.info("새로 평가할 논문 %d편", len(candidates))
 
-    # 2. 관련도 평가 → 선정 → 요약
-    client = anthropic.Anthropic(max_retries=4)  # ANTHROPIC_API_KEY 환경변수 사용
+    # 2. Score -> select -> summarize
+    client = anthropic.Anthropic(max_retries=4)  # reads the ANTHROPIC_API_KEY environment variable
     scores = score_papers(client, candidates, cfg["research_profile"], keywords, claude_cfg) if candidates else {}
     picks, used_fallback = select_picks(candidates, scores, digest_cfg)
     summaries = summarize_papers(client, picks, cfg["research_profile"], claude_cfg)
@@ -413,7 +414,7 @@ def main() -> None:
         p["summary"] = summaries.get(p["id"]) or (p["abstract"][:300] + "…")
     log.info("선정된 논문 %d편%s", len(picks), " (차순위 포함)" if used_fallback else "")
 
-    # 3. 메일
+    # 3. Email
     if picks or digest_cfg.get("send_when_empty", False):
         subject = f"[논문 추천] {today} · {len(picks)}편"
         html = build_html(picks, len(candidates), today, used_fallback)
@@ -427,7 +428,7 @@ def main() -> None:
     else:
         log.info("추천할 논문이 없어 메일을 보내지 않습니다.")
 
-    # 평가에 성공한 논문만 기록 (실패한 배치는 다음 실행 때 다시 평가)
+    # Record only successfully scored papers (failed batches get retried on the next run)
     if not args.dry_run:
         for p in candidates:
             if p["id"] in scores:
