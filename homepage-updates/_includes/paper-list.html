@@ -1,0 +1,17 @@
+{% comment %} Renders a list of arXiv picks. Pass papers=... English summary first, Korean translation underneath. {% endcomment %}
+<ol class="hang" role="list">
+  {% for p in include.papers %}
+  <li>
+    <a class="key" href="{{ p.url }}">{{ p.id }}</a>
+    <div>
+      <a class="title" href="{{ p.url }}">{{ p.title | escape }}</a>
+      <p class="meta">
+        {% if p.authors.size > 3 %}{{ p.authors | slice: 0, 3 | join: ", " | escape }} et al.{% else %}{{ p.authors | join: ", " | escape }}{% endif %}
+      </p>
+      {% if p.summary %}<p class="note">{{ p.summary | escape }}</p>{% endif %}
+      {% if p.summary_ko %}<p class="note" lang="ko">{{ p.summary_ko | escape }}</p>{% endif %}
+      <p class="meta">{% if p.topic %}{{ p.topic | escape }}, {% endif %}<a href="{{ p.pdf }}">PDF</a>, {{ p.categories | join: ", " }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ol>
