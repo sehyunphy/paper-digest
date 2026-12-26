@@ -1,21 +1,57 @@
-# Daily targets default to three papers per keyword. Edit in the dashboard.
-# Example topic property: settings: {ARPES: {count: 3, paused: false}}
+# Daily keyword settings. Count defaults to 3. A paused term stays off until resumed.
+
 topics:
   - name: ARPES
     description: Angle-resolved photoemission spectroscopy of quantum materials, especially time-resolved
       (pump-probe) ARPES and ultrafast electron dynamics.
+    settings:
+      ARPES:
+        count: 3
+        paused: false
+      time-resolved ARPES:
+        count: 3
+        paused: false
+      trARPES:
+        count: 3
+        paused: false
+      photoemission spectroscopy:
+        count: 3
+        paused: false
+      ultrafast electron dynamics:
+        count: 3
+        paused: false
+      synchrotron:
+        count: 3
+        paused: false
     keywords:
       - ARPES
       - time-resolved ARPES
       - trARPES
       - photoemission spectroscopy
       - ultrafast electron dynamics
+      - synchrotron
     categories:
       - cond-mat.str-el
       - cond-mat.mtrl-sci
       - cond-mat.supr-con
   - name: Cavity quantum engineering
     description: Controlling quantum materials with optical cavities and strong light-matter coupling.
+    settings:
+      cavity quantum materials:
+        count: 3
+        paused: false
+      cavity QED:
+        count: 3
+        paused: false
+      light-matter coupling:
+        count: 3
+        paused: false
+      polariton:
+        count: 3
+        paused: false
+      Floquet engineering:
+        count: 3
+        paused: false
     keywords:
       - cavity quantum materials
       - cavity QED
@@ -30,6 +66,19 @@ topics:
   - name: LLM and AI
     description: 'Reasoning in large language models: chain-of-thought, test-time compute, process reward
       models.'
+    settings:
+      reasoning:
+        count: 3
+        paused: false
+      chain-of-thought:
+        count: 3
+        paused: false
+      test-time compute:
+        count: 3
+        paused: false
+      process reward model:
+        count: 3
+        paused: false
     keywords:
       - reasoning
       - chain-of-thought
