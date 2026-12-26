@@ -32,24 +32,12 @@ MAX_CATEGORIES = 8
 MAX_NAME = 60
 MAX_KEYWORD = 80
 MAX_DESCRIPTION = 1500
-CATEGORY_RE = re.compile(r"^[a-z]+(-[a-z]+)?(\.[A-Za-z]+(-[A-Za-z]+)?)?$")  # cond-mat.str-el, quant-ph, cs.CL
+CATEGORY_RE = re.compile(
+    r"^[a-z]+(-[a-z]+)?(\.[A-Za-z]+(-[A-Za-z]+)?)?$"
+)  # cond-mat.str-el, quant-ph, cs.CL
 ISSUE_PREFIX = "[topics]"
 
-TOPICS_HEADER = """\
-# Digest topics. Each topic gets its own 2-3 paper recommendations every morning.
-# 추천 주제 목록이에요. 주제마다 매일 아침 2~3편씩 추천해요.
-#
-# Edit this file directly, or use the Topics tab on your homepage, which opens a GitHub issue
-# that updates this file for you. Changes take effect from the next run.
-# 이 파일을 직접 고치거나 홈페이지의 Topics 탭에서 고치면 돼요. 다음 실행부터 반영돼요.
-#
-#   name         topic name shown in the email and on the homepage
-#   description  optional: what you care about within this topic (helps Claude judge relevance)
-#   keywords     search terms for this topic
-#   categories   arXiv categories to search (https://arxiv.org/category_taxonomy)
-#   prefilter    omitted or true: only score papers whose title or abstract contains a keyword
-#                false: score every new paper in the categories (more recall, higher cost)
-"""
+TOPICS_HEADER = "# Daily keyword settings. Count defaults to 3. A paused term stays off until resumed.\n"
 
 
 class TopicError(ValueError):
@@ -78,7 +66,9 @@ def _as_list(value, field: str, name: str) -> list:
     return value
 
 
-def _clean_terms(values: list, field: str, name: str, max_items: int, max_len: int) -> list[str]:
+def _clean_terms(
+    values: list, field: str, name: str, max_items: int, max_len: int
+) -> list[str]:
     out: list[str] = []
     seen: set[str] = set()
     for v in values:
@@ -88,7 +78,9 @@ def _clean_terms(values: list, field: str, name: str, max_items: int, max_len: i
         if not term or term.casefold() in seen:
             continue
         if len(term) > max_len:
-            raise TopicError(f'{name}: "{term[:30]}..." is longer than {max_len} characters.')
+            raise TopicError(
+                f'{name}: "{term[:30]}..." is longer than {max_len} characters.'
+            )
         seen.add(term.casefold())
         out.append(term)
     if len(out) > max_items:
@@ -103,23 +95,39 @@ def validate_topic(raw) -> dict:
     if not name:
         raise TopicError("Every topic needs a name.")
     if len(name) > MAX_NAME:
-        raise TopicError(f'Topic name "{name[:30]}..." is longer than {MAX_NAME} characters.')
+        raise TopicError(
+            f'Topic name "{name[:30]}..." is longer than {MAX_NAME} characters.'
+        )
 
-    keywords = _clean_terms(_as_list(raw.get("keywords"), "keywords", name),
-                            "keywords", name, MAX_KEYWORDS, MAX_KEYWORD)
+    keywords = _clean_terms(
+        _as_list(raw.get("keywords"), "keywords", name),
+        "keywords",
+        name,
+        MAX_KEYWORDS,
+        MAX_KEYWORD,
+    )
     if not keywords:
         raise TopicError(f"{name}: add at least one keyword.")
 
-    categories = _clean_terms(_as_list(raw.get("categories"), "categories", name),
-                              "categories", name, MAX_CATEGORIES, 40)
+    categories = _clean_terms(
+        _as_list(raw.get("categories"), "categories", name),
+        "categories",
+        name,
+        MAX_CATEGORIES,
+        40,
+    )
     bad = [c for c in categories if not CATEGORY_RE.match(c)]
     if bad:
-        raise TopicError(f"{name}: {', '.join(bad)} is not an arXiv category code "
-                         "(examples: cond-mat.str-el, quant-ph, cs.CL).")
+        raise TopicError(
+            f"{name}: {', '.join(bad)} is not an arXiv category code "
+            "(examples: cond-mat.str-el, quant-ph, cs.CL)."
+        )
 
     description = str(raw.get("description") or "").strip()
     if len(description) > MAX_DESCRIPTION:
-        raise TopicError(f"{name}: the description is longer than {MAX_DESCRIPTION} characters.")
+        raise TopicError(
+            f"{name}: the description is longer than {MAX_DESCRIPTION} characters."
+        )
 
     prefilter = raw.get("prefilter", True)
     if not isinstance(prefilter, bool):
@@ -128,6 +136,18 @@ def validate_topic(raw) -> dict:
     topic = {"name": name}
     if description:
         topic["description"] = description
+    settings = raw.get("settings", {})
+    if not isinstance(settings, dict):
+        raise TopicError("Invalid settings")
+    topic["settings"] = {}
+    for kw in keywords:
+        opt = settings.get(kw, {})
+        if not isinstance(opt, dict):
+            raise TopicError("Invalid keyword options")
+        n, paused = opt.get("count", 3), opt.get("paused", False)
+        if type(n) is not int or not 1 <= n <= 10 or type(paused) is not bool:
+            raise TopicError("Choose 1–10 papers and a boolean pause state.")
+        topic["settings"][kw] = {"count": n, "paused": paused}
     topic["keywords"] = keywords
     topic["categories"] = categories
     if not prefilter:
@@ -146,14 +166,18 @@ def validate_topics(raw) -> list[dict]:
         topic = validate_topic(item)
         key = topic_key(topic["name"])
         if key in names:
-            raise TopicError(f'Two topics are named "{topic["name"]}". Give each topic its own name.')
+            raise TopicError(
+                f'Two topics are named "{topic["name"]}". Give each topic its own name.'
+            )
         names.add(key)
         topics.append(topic)
     return topics
 
 
 def default_categories(cfg: dict) -> list[str]:
-    return list((cfg.get("arxiv") or {}).get("categories") or ["cs.CL", "cs.LG", "cs.AI"])
+    return list(
+        (cfg.get("arxiv") or {}).get("categories") or ["cs.CL", "cs.LG", "cs.AI"]
+    )
 
 
 def load_topics(cfg: dict) -> list[dict]:
@@ -163,12 +187,16 @@ def load_topics(cfg: dict) -> list[dict]:
         topics = validate_topics(data.get("topics"))
     else:
         arxiv = cfg.get("arxiv") or {}
-        topics = [validate_topic({
-            "name": "Main",
-            "keywords": arxiv.get("keywords") or ["research"],
-            "categories": default_categories(cfg),
-            "prefilter": bool(arxiv.get("keyword_prefilter", False)),
-        })]
+        topics = [
+            validate_topic(
+                {
+                    "name": "Main",
+                    "keywords": arxiv.get("keywords") or ["research"],
+                    "categories": default_categories(cfg),
+                    "prefilter": bool(arxiv.get("keyword_prefilter", False)),
+                }
+            )
+        ]
     for t in topics:
         if not t["categories"]:
             t["categories"] = default_categories(cfg)
@@ -176,20 +204,30 @@ def load_topics(cfg: dict) -> list[dict]:
 
 
 class _Dumper(yaml.SafeDumper):
-    def increase_indent(self, flow=False, indentless=False):  # indent list items under their key
+    def increase_indent(
+        self, flow=False, indentless=False
+    ):  # indent list items under their key
         return super().increase_indent(flow, False)
 
 
 def _str_representer(dumper, s):
-    return dumper.represent_scalar("tag:yaml.org,2002:str", s, style="|" if "\n" in s else None)
+    return dumper.represent_scalar(
+        "tag:yaml.org,2002:str", s, style="|" if "\n" in s else None
+    )
 
 
 _Dumper.add_representer(str, _str_representer)
 
 
 def save_topics(topics: list[dict]) -> None:
-    body = yaml.dump({"topics": topics}, Dumper=_Dumper, allow_unicode=True,
-                     sort_keys=False, width=100, default_flow_style=False)
+    body = yaml.dump(
+        {"topics": topics},
+        Dumper=_Dumper,
+        allow_unicode=True,
+        sort_keys=False,
+        width=100,
+        default_flow_style=False,
+    )
     tmp = TOPICS_PATH.with_suffix(".tmp")
     tmp.write_text(TOPICS_HEADER + "\n" + body, encoding="utf-8")
     tmp.replace(TOPICS_PATH)
@@ -201,27 +239,37 @@ def save_topics(topics: list[dict]) -> None:
 def issue_url(repo: str, title: str, request: dict) -> str:
     body = (
         "Select **Create** to apply this change. It takes effect from the next digest.\n"
-        "**Create**를 누르면 적용되고, 다음 추천부터 반영돼요.\n\n"
         "```json\n" + json.dumps(request, ensure_ascii=False, indent=2) + "\n```\n"
     )
-    return f"https://github.com/{repo}/issues/new?" + urlencode({"title": title, "body": body})
+    return f"https://github.com/{repo}/issues/new?" + urlencode(
+        {"title": title, "body": body}
+    )
 
 
 def keyword_issue_url(repo: str, topic_name: str, keyword: str) -> str:
-    return issue_url(repo, f'{ISSUE_PREFIX} Add "{keyword}" to {topic_name}',
-                     {"action": "add_keywords", "topic": topic_name, "keywords": [keyword]})
+    return issue_url(
+        repo,
+        f'{ISSUE_PREFIX} Add "{keyword}" to {topic_name}',
+        {"action": "add_keywords", "topic": topic_name, "keywords": [keyword]},
+    )
 
 
 def extract_request(body: str) -> dict:
-    m = re.search(r"```[ \t]*(?:json|ya?ml)?[ \t]*\r?\n(.*?)```", body or "", re.S | re.I)
+    m = re.search(
+        r"```[ \t]*(?:json|ya?ml)?[ \t]*\r?\n(.*?)```", body or "", re.S | re.I
+    )
     text = m.group(1) if m else (body or "")
     try:
         data = yaml.safe_load(text)  # JSON is valid YAML, so this reads both
     except yaml.YAMLError as e:
-        raise TopicError(f"The request block is not valid JSON or YAML ({e}).") from None
+        raise TopicError(
+            f"The request block is not valid JSON or YAML ({e})."
+        ) from None
     if not isinstance(data, dict) or "action" not in data:
-        raise TopicError("This issue has no topic request. Open it from the homepage Topics tab "
-                         "or from a keyword link in the email.")
+        raise TopicError(
+            "This issue has no topic request. Open it from the homepage Topics tab "
+            "or from a keyword link in the email."
+        )
     return data
 
 
@@ -232,22 +280,43 @@ def suggest_categories(topic: dict, cfg: dict) -> list[str]:
 
         client = anthropic.Anthropic(max_retries=3)
         resp = client.messages.create(
-            model=(cfg.get("claude") or {}).get("score_model", "claude-haiku-5-5"),
+            model=(cfg.get("claude") or {}).get("score_model", "claude-sonnet-4-6"),
             max_tokens=1000,
-            system=("You map research topics to arXiv category codes. Return 1-4 codes from the official "
-                    "arXiv taxonomy (for example cond-mat.str-el, cond-mat.mtrl-sci, quant-ph, "
-                    "physics.optics, cs.CL) where new papers on the topic are most often posted."),
-            messages=[{"role": "user", "content": json.dumps(
-                {k: topic.get(k) for k in ("name", "description", "keywords")}, ensure_ascii=False)}],
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": {
-                "type": "object",
-                "properties": {"categories": {"type": "array", "items": {"type": "string"}}},
-                "required": ["categories"],
-                "additionalProperties": False,
-            }}},
+            system=(
+                "You map research topics to arXiv category codes. Return 1-4 codes from the official "
+                "arXiv taxonomy (for example cond-mat.str-el, cond-mat.mtrl-sci, quant-ph, "
+                "physics.optics, cs.CL) where new papers on the topic are most often posted."
+            ),
+            messages=[
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        {k: topic.get(k) for k in ("name", "description", "keywords")},
+                        ensure_ascii=False,
+                    ),
+                }
+            ],
+            output_config={
+                "effort": "low",
+                "format": {
+                    "type": "json_schema",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "categories": {"type": "array", "items": {"type": "string"}}
+                        },
+                        "required": ["categories"],
+                        "additionalProperties": False,
+                    },
+                },
+            },
         )
         data = json.loads(next(b.text for b in resp.content if b.type == "text"))
-        cats = [c.strip() for c in data.get("categories", []) if isinstance(c, str) and CATEGORY_RE.match(c.strip())]
+        cats = [
+            c.strip()
+            for c in data.get("categories", [])
+            if isinstance(c, str) and CATEGORY_RE.match(c.strip())
+        ]
         if cats:
             return cats[:4]
     except Exception as e:  # fall back to the defaults rather than failing the update
@@ -259,7 +328,9 @@ def _find_topic(topics: list[dict], name) -> dict:
     for t in topics:
         if topic_key(t["name"]) == topic_key(name or ""):
             return t
-    raise TopicError(f'There is no topic named "{name}". Check the name on the homepage Topics tab.')
+    raise TopicError(
+        f'There is no topic named "{name}". Check the name on the homepage Topics tab.'
+    )
 
 
 def apply_request(body: str, cfg: dict) -> tuple[list[dict], str]:
@@ -267,40 +338,59 @@ def apply_request(body: str, cfg: dict) -> tuple[list[dict], str]:
     action = str(req.get("action")).strip()
     current = load_topics(cfg) if TOPICS_PATH.exists() else []
     notes_en: list[str] = []
-    notes_ko: list[str] = []
 
     if action == "replace":
+        if "base" in req:
+            import hashlib
+
+            base = hashlib.sha256(
+                json.dumps(current, sort_keys=True).encode()
+            ).hexdigest()
+            if req["base"] != base:
+                raise TopicError(
+                    "Settings changed. Reload the dashboard before editing again."
+                )
         topics = validate_topics(req.get("topics"))
     elif action == "add_keywords":
         topics = current
         topic = _find_topic(topics, req.get("topic"))
-        new = _clean_terms(_as_list(req.get("keywords"), "keywords", topic["name"]),
-                           "keywords", topic["name"], MAX_KEYWORDS, MAX_KEYWORD)
+        new = _clean_terms(
+            _as_list(req.get("keywords"), "keywords", topic["name"]),
+            "keywords",
+            topic["name"],
+            MAX_KEYWORDS,
+            MAX_KEYWORD,
+        )
         have = {k.casefold() for k in topic["keywords"]}
         added = [k for k in new if k.casefold() not in have]
         if not added:
-            notes_en.append(f'{topic["name"]} already has {", ".join(new) or "these keywords"}.')
-            notes_ko.append(f'{topic["name"]}에 이미 있는 키워드예요.')
+            notes_en.append(
+                f'{topic["name"]} already has {", ".join(new) or "these keywords"}.'
+            )
         topic["keywords"] += added
         topics = validate_topics(topics)
     elif action == "add_topic":
         topics = current + [validate_topic(req.get("topic"))]
         topics = validate_topics(topics)
     else:
-        raise TopicError(f'Unknown action "{action}". Use replace, add_keywords or add_topic.')
+        raise TopicError(
+            f'Unknown action "{action}". Use replace, add_keywords or add_topic.'
+        )
 
     for t in topics:
         if not t["categories"]:
             t["categories"] = suggest_categories(t, cfg)
-            notes_en.append(f'Claude chose categories for {t["name"]}: {", ".join(t["categories"])}.')
-            notes_ko.append(f'{t["name"]}의 카테고리는 Claude가 골랐어요: {", ".join(t["categories"])}.')
+            notes_en.append(
+                f'Claude chose categories for {t["name"]}: {", ".join(t["categories"])}.'
+            )
 
-    lines = ["**Topics updated.** They take effect from the next digest.",
-             "**주제를 업데이트했어요.** 다음 추천부터 반영돼요.", ""]
-    for en, ko in zip(notes_en, notes_ko):
-        lines += [en, ko, ""]
+    lines = ["**Topics updated.** They take effect from the next digest.", ""]
+    for en in notes_en:
+        lines += [en, ""]
     for t in topics:
-        lines.append(f'- **{t["name"]}**: {", ".join(t["keywords"])} ({", ".join(t["categories"])})')
+        lines.append(
+            f'- **{t["name"]}**: {", ".join(t["keywords"])} ({", ".join(t["categories"])})'
+        )
     return topics, "\n".join(lines) + "\n"
 
 
@@ -313,7 +403,9 @@ def homepage_settings(cfg: dict) -> dict | None:
     if hp.get("enabled") is False:
         return None
     owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "")
-    repo = str(hp.get("repo") or (f"{owner}/{owner}.github.io" if owner else "")).strip()
+    repo = str(
+        hp.get("repo") or (f"{owner}/{owner}.github.io" if owner else "")
+    ).strip()
     if "/" not in repo:
         return None
     path = str(hp.get("path", "papers")).strip().strip("/")
@@ -326,8 +418,11 @@ def homepage_settings(cfg: dict) -> dict | None:
             base = f"https://{o.lower()}.github.io/{name}"
         url = f"{base}/{path}" if path else base
     o, name = repo.split("/", 1)
-    home = (f"https://{name.lower()}/" if name.lower() == f"{o.lower()}.github.io"
-            else f"https://{o.lower()}.github.io/{name}/")
+    home = (
+        f"https://{name.lower()}/"
+        if name.lower() == f"{o.lower()}.github.io"
+        else f"https://{o.lower()}.github.io/{name}/"
+    )
     return {
         "repo": repo,
         "branch": str(hp.get("branch") or ""),
@@ -343,27 +438,48 @@ def homepage_settings(cfg: dict) -> dict | None:
 
 def _write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
 
 
 def jekyll_days(keep_days: int) -> list[dict]:
     """The digest archive in the format the Jekyll homepage reads from _data/daily_papers.json."""
     days = []
-    for path in sorted((SITE_DATA_DIR / "digests").glob("*.json"), reverse=True)[:keep_days]:
+    for path in sorted((SITE_DATA_DIR / "digests").glob("*.json"), reverse=True)[
+        :keep_days
+    ]:
         try:
             d = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             continue
         papers = [
-            {"id": p["id"], "title": p["title"], "authors": p["authors"], "categories": p["categories"],
-             "url": p["url"], "pdf": p["pdf"], "score": p["score"], "topic": t["name"],
-             "summary": p.get("summary_en", ""), "summary_ko": p.get("summary_ko", "")}
-            for t in d.get("topics", []) for p in t.get("papers", [])
+            {
+                "id": p["id"],
+                "title": p["title"],
+                "authors": p["authors"],
+                "categories": p["categories"],
+                "url": p["url"],
+                "pdf": p["pdf"],
+                "score": p["score"],
+                "topic": t["name"],
+                "summary": p.get("summary_en", ""),
+                "summary_ko": p.get("summary_ko", ""),
+            }
+            for t in d.get("topics", [])
+            for p in t.get("papers", [])
         ]
         if papers:
-            days.append({"date": d["date"], "scanned": d.get("n_scanned", 0),
-                         "categories": [t["name"] for t in d.get("topics", []) if t.get("papers")],
-                         "papers": papers})
+            days.append(
+                {
+                    "date": d["date"],
+                    "scanned": d.get("n_scanned", 0),
+                    "categories": [
+                        t["name"] for t in d.get("topics", []) if t.get("papers")
+                    ],
+                    "papers": papers,
+                }
+            )
     return days
 
 
@@ -373,36 +489,75 @@ def build_site(out: Path, root: Path | None, cfg: dict) -> None:
     data_out = out / "data"
     if SITE_DATA_DIR.exists():
         shutil.copytree(SITE_DATA_DIR, data_out, dirs_exist_ok=True)
+    from views import build_html
+
+    for path in (data_out / "digests").glob("????-??-??.json"):
+        day = json.loads(path.read_text())
+        _write_json(
+            path.with_suffix(".view.json"),
+            {"html": build_html(day, None, None, web=True)},
+        )
     if not (data_out / "index.json").exists():
         _write_json(data_out / "index.json", {"dates": []})
 
-    settings = homepage_settings(cfg) or {"title": "Daily papers", "url": "", "home": "",
-                                          "data_file": "", "keep_days": 120}
-    _write_json(data_out / "topics.json", {"topics": load_topics(cfg)})
-    _write_json(data_out / "site.json", {
-        "title": settings["title"],
-        "url": settings["url"],
-        "home": settings["home"],
-        "repo": os.environ.get("GITHUB_REPOSITORY", ""),  # where topic edits are sent as issues
-    })
+    settings = homepage_settings(cfg) or {
+        "title": "Daily papers",
+        "url": "",
+        "home": "",
+        "data_file": "",
+        "keep_days": 120,
+    }
+    import hashlib
+
+    current = load_topics(cfg)
+    _write_json(
+        data_out / "topics.json",
+        {
+            "topics": current,
+            "base": hashlib.sha256(
+                json.dumps(current, sort_keys=True).encode()
+            ).hexdigest(),
+        },
+    )
+    _write_json(
+        data_out / "site.json",
+        {
+            "title": settings["title"],
+            "url": settings["url"],
+            "home": settings["home"],
+            "repo": os.environ.get(
+                "GITHUB_REPOSITORY", ""
+            ),  # where topic edits are sent as issues
+        },
+    )
 
     # A Jekyll homepage (it has _config.yml at its root) shows the picks on its own pages too
     if root is not None and settings["data_file"] and (root / "_config.yml").exists():
         _write_json(root / settings["data_file"], jekyll_days(settings["keep_days"]))
         print(f"Wrote {settings['data_file']} for the Jekyll site")
     elif root is not None and settings["data_file"]:
-        print("No _config.yml at the homepage root, so the Jekyll data file was not written. "
-              "If your Jekyll files are inside a subfolder, move them to the repository root.")
+        print(
+            "No _config.yml at the homepage root, so the Jekyll data file was not written. "
+            "If your Jekyll files are inside a subfolder, move them to the repository root."
+        )
 
 
 # ─────────────────────────────────────────────
 # CLI
 # ─────────────────────────────────────────────
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = parser.add_subparsers(dest="cmd", required=True)
-    p_apply = sub.add_parser("apply", help="apply a topic change request from the ISSUE_BODY env var")
-    p_apply.add_argument("--result", default="topics_result.md", help="file to write the reply comment to")
+    p_apply = sub.add_parser(
+        "apply", help="apply a topic change request from the ISSUE_BODY env var"
+    )
+    p_apply.add_argument(
+        "--result",
+        default="topics_result.md",
+        help="file to write the reply comment to",
+    )
     sub.add_parser("homepage", help="print homepage settings for $GITHUB_OUTPUT")
     p_site = sub.add_parser("build-site", help="assemble the homepage files")
     p_site.add_argument("out")
@@ -416,9 +571,8 @@ def main() -> int:
             topics, message = apply_request(os.environ.get("ISSUE_BODY", ""), cfg)
         except TopicError as e:
             result.write_text(
-                f"**Could not update topics.** {e}\n\n"
-                "**주제를 업데이트하지 못했어요.** 위 내용을 고친 뒤 새 이슈를 열어 주세요.\n",
-                encoding="utf-8")
+                f"**Could not update topics.** {e}\n\n" "", encoding="utf-8"
+            )
             print(e, file=sys.stderr)
             return 1
         save_topics(topics)

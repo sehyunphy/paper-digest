@@ -1,729 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily papers</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper digest</title>
 <style>
-  :root {
-    --paper: #f6f7f9;
-    --surface: #ffffff;
-    --ink: #1a1d24;
-    --ink-2: #4a5160;
-    --ink-ko: #687080;
-    --rule: #dde1e7;
-    --rule-strong: #c4cad3;
-    --link: #1f4fd1;
-    --chip: #eceff3;
-    --warn: #a3361b;
-    --ok: #1d6b45;
-    /* relevance strip: inferno colormap, low to high */
-    --r1: #10092d; --r2: #2b0b57; --r3: #4a0c6b; --r4: #69166e; --r5: #85216b;
-    --r6: #a22b62; --r7: #bd3853; --r8: #d54a41; --r9: #ea632a; --r10: #f68013;
-    --sans: "IBM Plex Sans", "IBM Plex Sans KR", -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-    --ko: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --paper: #14161b;
-      --surface: #1b1e24;
-      --ink: #e6e8ec;
-      --ink-2: #aab1bd;
-      --ink-ko: #8e96a3;
-      --rule: #2c313b;
-      --rule-strong: #3d4450;
-      --link: #94b3ff;
-      --chip: #262b34;
-      --warn: #f08f73;
-      --ok: #7fd1a6;
-      --r1: #6a176e; --r2: #8a226a; --r3: #a82e5f; --r4: #c43c4e; --r5: #de5238;
-      --r6: #ef6e21; --r7: #f98e09; --r8: #fcb418; --r9: #f5d949; --r10: #f5f992;
-    }
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 16px/1.55 var(--sans);
-  }
-  a { color: var(--link); text-underline-offset: 2px; }
-  button, input, textarea, select { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
-  .ko { font-family: var(--ko); color: var(--ink-ko); }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  [hidden] { display: none !important; }
-
-  /* ── Masthead ───────────────────────────── */
-  .masthead { border-bottom: 1px solid var(--rule); background: var(--surface); }
-  .masthead-inner {
-    max-width: 1080px; margin: 0 auto; padding: 28px 24px 0;
-    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px;
-  }
-  .masthead .home { margin: 0 0 6px; font-size: 14px; }
-  .masthead .home a { color: var(--ink-2); }
-  .masthead h1 { margin: 0; font-size: 31px; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; }
-  .masthead .ko { margin: 4px 0 0; font-size: 15px; }
-  .views { display: flex; gap: 4px; }
-  .views button {
-    border: 0; background: none; cursor: pointer;
-    padding: 10px 14px 12px; border-bottom: 2px solid transparent;
-    font-size: 15px; font-weight: 500; color: var(--ink-2);
-    display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25;
-  }
-  .views button .ko { font-size: 12px; font-weight: 400; }
-  .views button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-  .views .unsaved { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--r8); margin-left: 6px; vertical-align: 2px; }
-
-  main { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
-
-  /* ── Date bar ───────────────────────────── */
-  .datebar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
-    padding: 22px 0 18px; border-bottom: 1px solid var(--rule);
-  }
-  .datebar .when { flex: 1 1 320px; min-width: 0; }
-  .datebar .when h2 { margin: 0; font-size: 25px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
-  .datebar .when .ko { margin: 2px 0 0; font-size: 14px; }
-  .datebar .tally { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); }
-  .datebar .tally + .ko { margin-top: 0; font-size: 14px; }
-  .datenav { display: flex; align-items: center; gap: 6px; }
-  .datenav button, .datenav select {
-    height: 36px; border: 1px solid var(--rule-strong); background: var(--surface); border-radius: 6px;
-  }
-  .datenav button { width: 36px; cursor: pointer; font-size: 18px; line-height: 1; }
-  .datenav button:disabled { opacity: .35; cursor: default; }
-  .datenav select { padding: 0 8px; min-width: 150px; }
-  .legend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); width: 100%; }
-  .legend .bar { width: 96px; height: 8px; border-radius: 1px;
-    background: linear-gradient(90deg, var(--r1), var(--r3), var(--r5), var(--r7), var(--r9), var(--r10)); }
-
-  /* ── Layout ─────────────────────────────── */
-  .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; }
-  .rail { position: sticky; top: 0; align-self: start; padding-top: 28px; }
-  .rail ol { list-style: none; margin: 0; padding: 0; }
-  .rail button {
-    display: flex; width: 100%; justify-content: space-between; gap: 8px; text-align: left;
-    border: 0; background: none; cursor: pointer; padding: 7px 0; font-size: 14px; color: var(--ink-2);
-    border-bottom: 1px solid var(--rule);
-  }
-  .rail button:hover { color: var(--ink); }
-  .rail .count { font-variant-numeric: tabular-nums; }
-  .jumps { display: none; }
-
-  /* ── Topic sections ─────────────────────── */
-  .topic { padding-top: 28px; scroll-margin-top: 12px; }
-  .topic > header h3 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
-  .topic > header .meta { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
-  .topic > header .meta + .ko { font-size: 13px; margin: 0; }
-  .searched { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; padding: 0; list-style: none; }
-  .searched li { font-size: 12px; padding: 2px 8px; border-radius: 3px; background: var(--chip); color: var(--ink-2); }
-  .note { margin: 14px 0 0; font-size: 14px; color: var(--ink-2); }
-  .note + .ko { margin: 0; font-size: 13px; }
-
-  .paper { padding: 22px 0; border-bottom: 1px solid var(--rule); max-width: 74ch; }
-  .topic article.paper:first-of-type { margin-top: 14px; border-top: 1px solid var(--rule); }
-  .paper .line1 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; color: var(--ink-2); }
-  .strip { display: inline-flex; gap: 2px; vertical-align: middle; }
-  .strip i { display: block; width: 7px; height: 10px; background: var(--rule); }
-  .strip i.on:nth-child(1) { background: var(--r1); }  .strip i.on:nth-child(2) { background: var(--r2); }
-  .strip i.on:nth-child(3) { background: var(--r3); }  .strip i.on:nth-child(4) { background: var(--r4); }
-  .strip i.on:nth-child(5) { background: var(--r5); }  .strip i.on:nth-child(6) { background: var(--r6); }
-  .strip i.on:nth-child(7) { background: var(--r7); }  .strip i.on:nth-child(8) { background: var(--r8); }
-  .strip i.on:nth-child(9) { background: var(--r9); }  .strip i.on:nth-child(10) { background: var(--r10); }
-  .score { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .paper h4 { margin: 8px 0 0; font-size: 18px; line-height: 1.4; font-weight: 600; }
-  .paper h4 a { color: var(--ink); text-decoration: none; }
-  .paper h4 a:hover { color: var(--link); text-decoration: underline; }
-  .authors { margin: 3px 0 0; font-size: 14px; color: var(--ink-2); }
-  .sum-en { margin: 12px 0 0; font-family: var(--serif); font-size: 17px; line-height: 1.65; }
-  .sum-ko { margin: 8px 0 0; font-size: 15px; line-height: 1.75; }
-  .links { display: flex; gap: 18px; margin: 12px 0 0; font-size: 14px; }
-
-  /* ── Keyword suggestions ────────────────── */
-  .suggest { margin: 22px 0 0; padding: 16px 18px 6px; border-left: 3px solid var(--r7); background: var(--surface); max-width: 74ch; }
-  .suggest h4 { margin: 0; font-size: 15px; font-weight: 600; }
-  .suggest h4 + .ko { margin: 0; font-size: 13px; }
-  .suggest ul { list-style: none; margin: 8px 0 0; padding: 0; }
-  .suggest li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--rule); }
-  .suggest li:first-child { border-top: 0; }
-  .suggest .kw { font-weight: 600; font-size: 15px; }
-  .suggest .why { grid-column: 2; margin: 0; font-size: 14px; color: var(--ink-2); }
-  .suggest .why + .ko { grid-column: 2; margin: 0; font-size: 13px; }
-
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 34px; padding: 0 14px; border-radius: 6px; cursor: pointer;
-    border: 1px solid var(--rule-strong); background: var(--surface); font-size: 14px; font-weight: 500;
-  }
-  .btn:hover { border-color: var(--ink-2); }
-  .btn:disabled { cursor: default; opacity: .55; }
-  .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .btn.small { min-height: 28px; padding: 0 10px; font-size: 13px; }
-  .btn.quiet { border-color: transparent; background: none; color: var(--warn); padding: 0 6px; }
-  .suggest .btn { grid-row: span 3; align-self: start; width: 84px; }
-
-  /* ── Topic editor ───────────────────────── */
-  .editor-intro { max-width: 68ch; padding: 24px 0 6px; }
-  .editor-intro p { margin: 0; font-size: 15px; color: var(--ink-2); }
-  .editor-intro .ko { margin: 4px 0 0; font-size: 14px; }
-  .editor-intro .repo-note { margin-top: 12px; color: var(--warn); }
-  .topic-edit { border: 0; margin: 0; padding: 22px 0 24px; border-bottom: 1px solid var(--rule); max-width: 760px; }
-  .topic-edit legend { padding: 0; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .field { margin-top: 14px; }
-  .field > label, .field > .label { display: block; font-size: 14px; font-weight: 500; }
-  .field > label .ko, .field > .label .ko { font-weight: 400; font-size: 13px; margin-left: 6px; }
-  .field .hint { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
-  .field .hint + .ko { margin: 0; font-size: 12px; }
-  .field > input[type="text"], .field > textarea {
-    width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--surface);
-  }
-  .field textarea { resize: vertical; min-height: 64px; line-height: 1.5; }
-  .name-row { display: flex; gap: 12px; align-items: flex-end; }
-  .name-row .field { flex: 1; margin-top: 8px; }
-  .name-row input { font-size: 18px; font-weight: 600; }
-  .chips {
-    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; padding: 6px;
-    border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--surface); min-height: 42px; cursor: text;
-  }
-  .chips:focus-within { outline: 2px solid var(--link); outline-offset: 1px; }
-  .chips ul { display: contents; }
-  .chips li { list-style: none; display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px 3px 9px; border-radius: 4px; background: var(--chip); font-size: 14px; }
-  .chips li.fresh { box-shadow: inset 0 0 0 1px var(--r7); }
-  .chips li button { border: 0; background: none; cursor: pointer; width: 22px; height: 22px; border-radius: 3px; color: var(--ink-2); font-size: 15px; line-height: 1; }
-  .chips li button:hover { background: var(--rule); color: var(--ink); }
-  .chips input { flex: 1 1 140px; min-width: 120px; border: 0; outline: 0; background: none; padding: 4px; }
-  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; }
-  .check input { margin-top: 4px; }
-  .check .ko { display: block; font-size: 13px; }
-  .errors { margin: 12px 0 0; padding: 0; list-style: none; color: var(--warn); font-size: 14px; }
-
-  .actions {
-    position: sticky; bottom: 0; z-index: 2; margin-top: 24px;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
-    padding: 14px 0; background: var(--paper); border-top: 1px solid var(--rule);
-  }
-  .actions .status { flex: 1 1 220px; font-size: 14px; color: var(--ink-2); }
-  .actions .status .ko { display: block; font-size: 13px; }
-
-  /* ── Empty and error states ─────────────── */
-  .empty { max-width: 60ch; padding: 40px 0; }
-  .empty p { margin: 0; font-size: 16px; }
-  .empty .ko { margin-top: 4px; font-size: 14px; }
-  .empty .btn { margin-top: 16px; }
-
-  /* ── Toast ──────────────────────────────── */
-  .toast {
-    position: fixed; left: 50%; bottom: 88px; z-index: 10; transform: translateX(-50%);
-    max-width: min(560px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 8px;
-    background: var(--ink); color: var(--paper); font-size: 14px; line-height: 1.45;
-    box-shadow: 0 6px 24px rgba(10, 12, 20, .25); opacity: 0; pointer-events: none; transition: opacity .18s;
-  }
-  .toast.show { opacity: 1; }
-  .toast .ko { color: inherit; opacity: .8; display: block; font-size: 13px; }
-
-  @media (max-width: 900px) {
-    .layout { display: block; }
-    .rail { display: none; }
-    .jumps { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 2px; scrollbar-width: none; }
-    .jumps button { flex: none; border: 1px solid var(--rule-strong); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
-  }
-  @media (max-width: 560px) {
-    .masthead-inner { padding: 20px 16px 0; }
-    main { padding: 0 16px 96px; }
-    .masthead h1 { font-size: 26px; }
-    .datebar .when h2 { font-size: 21px; }
-    .sum-en { font-size: 16px; }
-    .name-row { flex-direction: column; align-items: stretch; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .toast { transition: none; }
-    html { scroll-behavior: auto; }
-  }
-</style>
-</head>
-<body>
-<header class="masthead">
-  <div class="masthead-inner">
-    <div>
-      <p class="home"><a id="home-link" href="/" hidden>Homepage</a></p>
-      <h1 id="site-title">Daily papers</h1>
-      <p class="ko">매일 아침 고른 arXiv 논문</p>
-    </div>
-    <nav class="views" role="tablist" aria-label="Views">
-      <button role="tab" id="tab-papers" aria-controls="view-papers" aria-selected="true" data-view="papers">
-        <span>Papers</span><span class="ko">논문</span>
-      </button>
-      <button role="tab" id="tab-topics" aria-controls="view-topics" aria-selected="false" data-view="topics">
-        <span>Topics<span class="unsaved" hidden></span><span class="sr-only unsaved-label" hidden> (unsaved changes)</span></span>
-        <span class="ko">주제</span>
-      </button>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section id="view-papers" role="tabpanel" aria-labelledby="tab-papers">
-    <div id="digest" aria-live="polite"></div>
-  </section>
-
-  <section id="view-topics" role="tabpanel" aria-labelledby="tab-topics" hidden>
-    <div class="editor-intro">
-      <p>Change your topics and keywords here, then save. Saving opens a prefilled GitHub issue in your digest repository; select Create there and the change applies from the next morning's digest.</p>
-      <p class="ko">여기서 주제와 키워드를 바꾸고 저장하세요. 저장하면 내용이 채워진 GitHub 이슈 창이 열리고, 거기서 Create를 누르면 다음 날 아침 추천부터 반영돼요.</p>
-      <p class="repo-note" id="repo-note" hidden>Saving needs the digest repository name, which is added when GitHub Actions publishes this page.<span class="ko">저장하려면 저장소 이름이 필요해요. GitHub Actions가 이 페이지를 올릴 때 자동으로 채워져요.</span></p>
-    </div>
-    <form id="editor" novalidate onsubmit="return false"></form>
-    <div class="actions">
-      <p class="status" id="status"></p>
-      <button type="button" class="btn" id="add-topic">Add topic</button>
-      <button type="button" class="btn" id="discard" disabled>Discard changes</button>
-      <button type="button" class="btn primary" id="save">Save to GitHub</button>
-    </div>
-  </section>
+*{box-sizing:border-box}body{margin:0;color:#17243a;background:white;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:880px;margin:auto;padding:26px 26px 80px}
+header,.line,.term,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #dce3ee;padding:0 0 20px}
+strong{font-weight:750}a,summary{cursor:pointer;color:#245dde;text-decoration:none}a:hover,summary:hover{text-decoration:underline}
+h1{font:normal 43px/1.1 Georgia,serif;margin:28px 0 10px;letter-spacing:-1.2px}
+h3{font-size:14px;margin:20px 0 6px;color:#35455d}
+button,input,select{color:#274365;font:inherit;font-size:13px;background:white;border:1px solid #d2ddeb;border-radius:7px;padding:7px 10px;max-width:100%}
+button,select{cursor:pointer}button:hover,.suggest{color:#245dde;border-color:#9ab7f5;background:#f2f6ff}
+button.primary{color:white;background:#225cdb;border-color:#225cdb}button:disabled{opacity:.55;cursor:default}
+small,.muted{color:#60718a;font-size:13px}
+#keys{margin:16px 0}.term{padding:7px 0;border-bottom:1px solid #edf1f7;flex-wrap:nowrap}
+.name{width:32%;font-size:14px;overflow-wrap:anywhere}.meter{flex:1;background:#e6ecf4;height:7px;border-radius:9px;overflow:hidden}
+.fill{height:100%;border-radius:9px}.count{width:48px;font-size:13px;text-align:center}.paused{color:#758399}
+.term button{min-width:60px;padding:5px 7px}.term .remove{min-width:26px;font-size:17px;padding:2px 6px;color:#7c5260}
+#savebar{background:#f0f5ff;border-radius:10px;padding:14px;margin:14px 0;position:sticky;bottom:8px;z-index:1}
+#articles{max-width:744px;margin:0 auto}#reading{border-top:1px solid #cad6e7;margin-top:32px;padding-top:24px}
+summary{display:inline-block}details{display:inline}details[open]{display:block;background:#f3f7fe;border-radius:10px;padding:12px;margin-bottom:10px}
+details[open] p{line-height:1.85}article{scroll-margin:16px}.suggest{margin:3px}#notice{color:#934510}
+@media(max-width:600px){main{padding:18px 14px}h1{font-size:35px}.term{gap:5px;display:grid;grid-template-columns:1fr 45px 50px 62px 28px}
+.name{width:100%;grid-column:1;grid-row:1}.meter{grid-column:1;grid-row:2}.count,.term button,.term select{grid-row:1/3}.term select{padding:6px 3px}
+article td{display:block;width:100%;padding:6px!important}article img{margin:auto}article h2{font-size:19px!important}}
+</style></head>
+<body><main>
+<header><strong><span style="color:#235edf">●</span>　Paper digest</strong><div class="line"><a id="home">Home</a>　<select aria-label="Archive" id="date"></select></div></header>
+<section id="settings"><h1>Keyword focus</h1>
+<div class="muted">Picks / daily target　·　<span style="color:#087c70">● 80–100%</span>　<span style="color:#5753d7">● 50–79%</span>　<span style="color:#a35b13">● Below 50%</span></div>
+<div id="keys"></div>
+<form id="add"><select id="topic" aria-label="Topic"></select><input id="keyword" required maxlength="80" placeholder="New keyword" aria-label="New keyword"><button>+ Add keyword</button><button type="button" id="new">+ New topic</button></form>
+<p class="muted">Targets start at 3. Paused terms stay off until resumed. Changes apply after GitHub confirmation.</p>
+<p id="notice" role="status"></p>
+<div hidden id="savebar"><button class="primary" id="save">Save via GitHub ↗</button> <button id="undo">Discard</button>　<small id="status">Unsaved changes</small></div>
+</section>
+<div class="line" id="reading"><strong style="font:30px Georgia">Reading list</strong><span class="muted" id="total"></span></div>
+<div id="articles"></div>
 </main>
-
-<datalist id="arxiv-cats">
-  <option value="cond-mat.str-el">Strongly correlated electrons</option>
-  <option value="cond-mat.mtrl-sci">Materials science</option>
-  <option value="cond-mat.supr-con">Superconductivity</option>
-  <option value="cond-mat.mes-hall">Mesoscale and nanoscale physics</option>
-  <option value="cond-mat.quant-gas">Quantum gases</option>
-  <option value="cond-mat.stat-mech">Statistical mechanics</option>
-  <option value="cond-mat.soft">Soft condensed matter</option>
-  <option value="cond-mat.dis-nn">Disordered systems and neural networks</option>
-  <option value="cond-mat.other">Other condensed matter</option>
-  <option value="quant-ph">Quantum physics</option>
-  <option value="physics.optics">Optics</option>
-  <option value="physics.app-ph">Applied physics</option>
-  <option value="physics.atom-ph">Atomic physics</option>
-  <option value="physics.chem-ph">Chemical physics</option>
-  <option value="physics.comp-ph">Computational physics</option>
-  <option value="physics.ins-det">Instrumentation and detectors</option>
-  <option value="physics.acc-ph">Accelerator physics</option>
-  <option value="cs.CL">Computation and language</option>
-  <option value="cs.LG">Machine learning</option>
-  <option value="cs.AI">Artificial intelligence</option>
-  <option value="cs.CV">Computer vision</option>
-  <option value="cs.ET">Emerging technologies</option>
-  <option value="stat.ML">Machine learning (statistics)</option>
-  <option value="eess.SP">Signal processing</option>
-  <option value="hep-th">High energy physics, theory</option>
-</datalist>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
-"use strict";
-
-const LIMITS = { topics: 12, keywords: 25, categories: 8, name: 60, keyword: 80, description: 1500 };
-const CATEGORY_RE = /^[a-z]+(-[a-z]+)?(\.[A-Za-z]+(-[A-Za-z]+)?)?$/;
-const MAX_URL = 7500;
-
-const state = {
-  site: {}, dates: [], saved: [], draft: [], current: null, fresh: new Set(), loadError: null,
-};
-
-/* ── helpers ─────────────────────────────── */
-function h(tag, attrs, ...children) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v == null || v === false) continue;
-    if (k === "class") el.className = v;
-    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else if (v === true) el.setAttribute(k, "");
-    else el.setAttribute(k, v);
+const $=id=>document.getElementById(id)
+const make=(tag,text,cls)=>{let n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+const button=(text,fn,cls)=>{let b=make("button",text,cls);b.onclick=fn;return b}
+const demo=window.sample
+const get=async file=>{let r=await fetch('data/'+file+'.json',{cache:'no-store'});if(!r.ok)throw Error(file);return r.json()}
+let data,topics,original,site,base
+const error=s=>$('notice').textContent=s
+function changed(){error('');$('savebar').hidden=JSON.stringify(topics)===original;$('status').textContent='Unsaved changes';draw()}
+function draw(){
+ let menu=$('topic'),selected=menu.value
+ $('keys').replaceChildren();menu.replaceChildren()
+ for(let t of topics){
+  menu.add(new Option(t.name,t.name))
+  let head=make('h3',t.name,'line')
+  head.append(button('Edit topic',()=>edit(t)))
+  $('keys').append(head)
+  for(let k of t.keywords){
+   let opt=t.settings[k],n=data.topics.filter(g=>g.name===t.name).flatMap(g=>g.papers).filter(p=>p.focus===k).length
+   let row=make('div','','term'+(opt.paused?' paused':'')),meter=make('div','','meter'),fill=make('div','','fill'),r=n/opt.count
+   fill.style.width=Math.min(100,r*100)+'%';fill.style.background=opt.paused?'#b3bfd0':r>=.8?'#087c70':r>=.5?'#5753d7':'#a35b13';meter.append(fill)
+   let sel=make('select','');sel.setAttribute('aria-label','Daily target for '+k)
+   for(let i=1;i<=10;i++)sel.add(new Option(i,i,false,i===opt.count))
+   sel.onchange=()=>{opt.count=Number(sel.value);changed()}
+   let remove=button('×',()=>{
+    if(t.keywords.length===1&&topics.length===1)return error('Keep one keyword or pause it.')
+    if(!confirm('Remove '+k+(t.keywords.length===1?' and its topic':'')+'?'))return
+    t.keywords=t.keywords.filter(v=>v!==k);delete t.settings[k];topics=topics.filter(x=>x.keywords.length);changed()
+   },'remove');remove.setAttribute('aria-label','Remove '+k)
+   row.append(make('span',k,'name'),meter,make('span',n+' / '+opt.count,'count'),sel,button(opt.paused?'Resume':'Pause',()=>{opt.paused=!opt.paused;changed()}),remove)
+   $('keys').append(row)
   }
-  for (const c of children.flat()) {
-    if (c == null || c === false) continue;
-    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
-  }
-  return el;
+ }
+ if(topics.some(t=>t.name===selected))menu.value=selected
+ document.querySelectorAll('.suggest').forEach(b=>{
+  let t=topics.find(v=>v.name===b.dataset.topic),k=b.dataset.key
+  b.disabled=!!t?.keywords.some(v=>v.toLowerCase()===k.toLowerCase())
+  b.textContent=(b.disabled?'Tracked · ':'+ Add ')+k
+  b.onclick=()=>{add(t,k);$('settings').scrollIntoView()}
+ })
 }
-const bi = (tag, en, ko, cls) => [h(tag, { class: cls }, en), h(tag, { class: "ko" + (cls ? " " + cls : "") }, ko)];
-const key = s => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-const clone = x => JSON.parse(JSON.stringify(x));
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
-async function getJSON(path) {
-  const r = await fetch(path, { cache: "no-cache" });
-  if (!r.ok) throw new Error(`${path} returned HTTP ${r.status}`);
-  return r.json();
+function edit(t){
+ let name=prompt('Topic name',t.name)?.trim()
+ if(!name||name.length>60||topics.some(v=>v!==t&&v.name.toLowerCase()===name.toLowerCase()))return
+ let desc=prompt('Research focus',t.description||'');if(desc===null)return
+ let cats=prompt('arXiv categories, comma separated. Leave blank for automatic selection.',t.categories.join(', '));if(cats===null)return
+ Object.assign(t,{name,description:desc,categories:cats.split(',').map(s=>s.trim()).filter(Boolean)});changed()
 }
-
-function parseDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
-function fmtDate(s, locale) {
-  return parseDate(s).toLocaleDateString(locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+function add(t,k){
+ if(!t)return error('Choose an existing topic above.')
+ if(!k||t.keywords.length>=25||t.keywords.some(v=>v.toLowerCase()===k.toLowerCase()))return error('Choose a unique keyword. Limit 25 per topic.')
+ t.keywords.push(k);t.settings={...t.settings,[k]:{count:3,paused:false}};changed()
 }
-function fmtShort(s) { return parseDate(s).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
-
-let toastTimer;
-function toast(en, ko) {
-  const el = document.getElementById("toast");
-  el.replaceChildren(document.createTextNode(en), h("span", { class: "ko" }, ko));
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 4200);
+$('add').onsubmit=ev=>{ev.preventDefault();add(topics.find(t=>t.name===$('topic').value),$('keyword').value.trim());$('keyword').value=''}
+$('new').onclick=()=>{
+ let name=prompt('Topic name')?.trim()
+ if(!name||name.length>60||topics.length>=12||topics.some(t=>t.name.toLowerCase()===name.toLowerCase()))return error('Choose a unique topic, up to 60 characters. Limit 12 topics.')
+ let k=prompt('First keyword')?.trim();if(!k||k.length>80)return
+ let t={name,keywords:[],settings:{},categories:[]};topics.push(t);add(t,k)
 }
-
-/* ── routing ─────────────────────────────── */
-function showView(view) {
-  for (const v of ["papers", "topics"]) {
-    document.getElementById("view-" + v).hidden = v !== view;
-    document.getElementById("tab-" + v).setAttribute("aria-selected", String(v === view));
-  }
+$('undo').onclick=()=>{topics=JSON.parse(original);changed()}
+$('save').onclick=()=>{
+ if(demo||!site.repo){$('status').textContent='Preview only · no changes sent';return}
+ const body='Confirm with Create to update the next digest.\n\n~~~json\n'+JSON.stringify({action:'replace',base,topics})+'\n~~~'
+ const url='https://github.com/'+site.repo+'/issues/new?'+new URLSearchParams({title:'[topics] Update keyword settings',body:body.replaceAll('~~~',String.fromCharCode(96).repeat(3))})
+ if(url.length>7400){navigator.clipboard.writeText(body.replaceAll('~~~',String.fromCharCode(96).repeat(3))).then(()=>{ $('status').textContent='Settings copied. Paste into the issue and select Create.';location.href=url.split('&body=')[0]}).catch(()=>error('Clipboard unavailable. Use smaller topic descriptions.'));return}
+ window.open(url,'_blank','noopener');$('status').textContent='Select Create in GitHub. Reload after the workflow finishes.'
 }
-
-function route() {
-  const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash === "topics") { showView("topics"); return; }
-  showView("papers");
-  const date = state.dates.some(d => d.date === hash) ? hash : (state.dates[0] && state.dates[0].date);
-  if (date !== state.current) loadDate(date);
+async function init(){
+ let index,config
+ ;[site,index,config]=demo?[demo.site,demo.index,demo.config]:await Promise.all(['site','index','topics'].map(get))
+ topics=config.topics;original=JSON.stringify(topics);base=config.base
+ $('home').hidden=!site.home;if(site.home)$('home').href=site.home
+ for(let d of index.dates)$('date').add(new Option(d.date,d.date))
+ let day=new URLSearchParams(location.search).get('date')
+ if(!index.dates.some(d=>d.date===day))day=index.dates[0]?.date
+ $('date').onchange=()=>{if($('savebar').hidden||confirm('Discard unsaved changes?'))location.search='?date='+$('date').value;else $('date').value=day}
+ if(day){
+  $('date').value=day
+  let path='digests/'+day
+  let view
+  ;[data,view]=demo?[demo.data,demo.view]:await Promise.all([get(path),get(path+'.view')])
+  $('articles').innerHTML=view.html
+  $('total').textContent=data.n_papers+' picks · '+data.n_scanned+' candidates'
+ }else{data={topics:[]};$('total').textContent='Waiting for the first digest'}
+ draw()
+ function jump(){let n=$(decodeURIComponent(location.hash.slice(1)));if(n){if(n.tagName==='DETAILS')n.open=true;n.scrollIntoView()}}
+ window.onhashchange=jump;jump()
 }
-
-document.querySelectorAll(".views button").forEach(b => b.addEventListener("click", () => {
-  location.hash = b.dataset.view === "topics" ? "topics" : (state.current || "");
-}));
-
-/* ── papers view ─────────────────────────── */
-async function loadDate(date) {
-  const root = document.getElementById("digest");
-  state.current = date || null;
-  if (state.loadError) {
-    root.replaceChildren(h("div", { class: "empty" },
-      bi("p", `The digest data could not be loaded (${state.loadError}). This page needs to be served by GitHub Pages or another web server, not opened as a file.`,
-              "추천 데이터를 불러오지 못했어요. 이 페이지는 파일로 바로 열지 말고 GitHub Pages 같은 웹 서버에서 열어야 해요.")));
-    return;
-  }
-  if (!date) {
-    root.replaceChildren(h("div", { class: "empty" },
-      bi("p", "No digests yet. The first one appears here after the next morning run, on weekdays at 9:07 AM Chicago time.",
-              "아직 추천 기록이 없어요. 평일 아침 9시 7분(시카고 시간) 실행이 끝나면 여기에 첫 추천이 올라와요."),
-      h("button", { class: "btn", type: "button", onclick: () => { location.hash = "topics"; } }, "Review topics")));
-    return;
-  }
-  try {
-    renderDigest(await getJSON(`data/digests/${date}.json`));
-  } catch (e) {
-    root.replaceChildren(h("div", { class: "empty" },
-      bi("p", `The digest for ${date} could not be loaded (${e.message}).`, `${date} 추천을 불러오지 못했어요.`)));
-  }
-}
-
-function strip(score) {
-  const cells = Array.from({ length: 10 }, (_, i) => h("i", { class: i < score ? "on" : null }));
-  return h("span", { class: "score", role: "img", "aria-label": `Relevance ${score} of 10` },
-    h("span", { class: "strip", "aria-hidden": "true" }, cells), h("span", { "aria-hidden": "true" }, String(score)));
-}
-
-function dateNav(date) {
-  const i = state.dates.findIndex(d => d.date === date);
-  const older = state.dates[i + 1], newer = state.dates[i - 1];
-  const select = h("select", { "aria-label": "Choose a date", onchange: e => { location.hash = e.target.value; } },
-    state.dates.map(d => h("option", { value: d.date, selected: d.date === date }, `${d.date}  (${d.n_papers})`)));
-  return h("div", { class: "datenav" },
-    h("button", { type: "button", "aria-label": "Older digest", disabled: !older, onclick: () => { location.hash = older.date; } }, "‹"),
-    select,
-    h("button", { type: "button", "aria-label": "Newer digest", disabled: !newer, onclick: () => { location.hash = newer.date; } }, "›"));
-}
-
-function renderDigest(d) {
-  const root = document.getElementById("digest");
-  const topics = d.topics || [];
-  const sections = topics.map((t, i) => renderTopic(t, i));
-  const jumpTo = i => document.getElementById(`topic-${i}`).scrollIntoView({ block: "start" });
-
-  root.replaceChildren(
-    h("div", { class: "datebar" },
-      h("div", { class: "when" },
-        h("h2", {}, fmtDate(d.date, "en-US")),
-        h("p", { class: "ko" }, fmtDate(d.date, "ko-KR")),
-        ...bi("p", `${plural(d.n_papers, "paper")} across ${plural(topics.length, "topic")}, picked from ${d.n_scanned} new arXiv papers.`,
-                   `새 arXiv 논문 ${d.n_scanned}편을 ${topics.length}개 주제로 살펴보고 ${d.n_papers}편을 골랐어요.`, "tally")),
-      dateNav(d.date),
-      h("div", { class: "legend" }, h("span", { class: "bar", "aria-hidden": "true" }), "Relevance 0 to 10", h("span", { class: "ko" }, "관련도"))),
-    h("div", { class: "jumps", "aria-label": "Jump to topic" },
-      topics.map((t, i) => h("button", { type: "button", onclick: () => jumpTo(i) }, `${t.name} (${t.papers.length})`))),
-    h("div", { class: "layout" },
-      h("nav", { class: "rail", "aria-label": "Topics in this digest" },
-        h("ol", {}, topics.map((t, i) => h("li", {},
-          h("button", { type: "button", onclick: () => jumpTo(i) }, h("span", {}, t.name), h("span", { class: "count" }, t.papers.length)))))),
-      h("div", {}, sections)));
-}
-
-function renderTopic(t, i) {
-  const header = h("header", {},
-    h("h3", {}, t.name),
-    ...bi("p", `${plural(t.papers.length, "paper")} picked from ${t.n_scanned} new`, `새 논문 ${t.n_scanned}편 중 ${t.papers.length}편`, "meta"),
-    h("ul", { class: "searched", "aria-label": "Keywords searched" }, (t.keywords || []).map(k => h("li", {}, k))));
-
-  const notes = [];
-  if (t.error) notes.push(...bi("p", "Could not reach arXiv for this topic that day.", "이날은 이 주제의 논문을 arXiv에서 가져오지 못했어요.", "note"));
-  else if (!t.papers.length) notes.push(...bi("p", "No new papers matched this topic that day.", "이날은 이 주제에 맞는 새 논문이 없었어요.", "note"));
-  else if (t.used_fallback) notes.push(...bi("p", "Few papers scored highly, so runner-ups are included.", "관련도가 아주 높은 논문이 적어서 차순위 논문도 넣었어요.", "note"));
-
-  const papers = t.papers.map(p => h("article", { class: "paper" },
-    h("div", { class: "line1" },
-      strip(p.score),
-      h("span", {}, (p.categories || []).slice(0, 3).join(", ")),
-      h("span", {}, fmtShort(p.published))),
-    h("h4", {}, h("a", { href: p.url }, p.title)),
-    h("p", { class: "authors" }, authorsShort(p.authors || [])),
-    h("p", { class: "sum-en", lang: "en" }, p.summary_en),
-    p.summary_ko ? h("p", { class: "ko sum-ko", lang: "ko" }, p.summary_ko) : null,
-    h("p", { class: "links" },
-      h("a", { href: p.url }, "Abstract"),
-      h("a", { href: p.pdf }, "PDF"),
-      h("a", { href: `https://arxiv.org/bibtex/${encodeURIComponent(p.id)}` }, "BibTeX"))));
-
-  return h("section", { class: "topic", id: `topic-${i}`, "aria-label": t.name },
-    header, notes, papers, renderSuggestions(t));
-}
-
-function authorsShort(a) { return a.slice(0, 3).join(", ") + (a.length > 3 ? " et al." : ""); }
-
-function suggestionButton(topicName, keyword) {
-  const btn = h("button", { type: "button", class: "btn small" });
-  const sync = () => {
-    const t = state.draft.find(x => key(x.name) === key(topicName));
-    const inDraft = t && t.keywords.some(k => key(k) === key(keyword));
-    const inSaved = (state.saved.find(x => key(x.name) === key(topicName)) || { keywords: [] }).keywords.some(k => key(k) === key(keyword));
-    btn.disabled = !t || inDraft;
-    btn.textContent = !t ? "No topic" : inSaved ? "In topics" : inDraft ? "Added" : "Add";
-    btn.setAttribute("aria-label", btn.disabled ? `${keyword}: ${btn.textContent}` : `Add ${keyword} to ${topicName}`);
-  };
-  btn.addEventListener("click", () => {
-    const t = state.draft.find(x => key(x.name) === key(topicName));
-    if (!t) return;
-    t.keywords.push(keyword);
-    state.fresh.add(key(topicName) + "::" + key(keyword));
-    renderEditor();
-    toast(`Added “${keyword}” to ${t.name}. Open Topics and save to apply it.`,
-          `“${keyword}”를 ${t.name}에 넣었어요. Topics에서 저장하면 적용돼요.`);
-  });
-  btn._sync = sync;
-  sync();
-  return btn;
-}
-
-function renderSuggestions(t) {
-  const list = t.suggested_keywords || [];
-  if (!list.length) return null;
-  return h("aside", { class: "suggest", "aria-label": `Keywords to try for ${t.name}` },
-    ...bi("h4", "Keywords to try tomorrow", "내일 써볼 만한 키워드"),
-    h("ul", {}, list.map(s => h("li", {},
-      suggestionButton(t.name, s.keyword),
-      h("span", { class: "kw" }, s.keyword),
-      ...bi("p", s.reason_en, s.reason_ko, "why")))));
-}
-
-function refreshSuggestionButtons() {
-  document.querySelectorAll(".suggest button").forEach(b => b._sync && b._sync());
-}
-
-/* ── topics editor ───────────────────────── */
-function chipField({ values, label, noun, placeholder, list, topicName }) {
-  const wrap = h("div", { class: "chips", onclick: e => { if (e.target === wrap) input.focus(); } });
-  const ul = h("ul", { "aria-label": label });
-  const input = h("input", { type: "text", placeholder, list: list || null, "aria-label": `Add ${noun}`, autocomplete: "off" });
-
-  const draw = () => {
-    ul.replaceChildren(...values.map((v, i) => h("li", {
-        class: state.fresh.has(key(topicName()) + "::" + key(v)) ? "fresh" : null },
-      v,
-      h("button", { type: "button", "aria-label": `Remove ${v}`, onclick: () => { values.splice(i, 1); draw(); changed(); input.focus(); } }, "×"))));
-  };
-  const add = raw => {
-    let added = false;
-    for (const part of raw.split(",")) {
-      const v = part.replace(/\s+/g, " ").trim();
-      if (v && !values.some(x => key(x) === key(v))) { values.push(v); added = true; }
-    }
-    input.value = "";
-    if (added) { draw(); changed(); }
-  };
-  input.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === ",") { e.preventDefault(); add(input.value); }
-    else if (e.key === "Backspace" && !input.value && values.length) { values.pop(); draw(); changed(); }
-  });
-  input.addEventListener("blur", () => { if (input.value.trim()) add(input.value); });
-  input.addEventListener("paste", e => {
-    const text = (e.clipboardData || window.clipboardData).getData("text");
-    if (text.includes(",") || text.includes("\n")) { e.preventDefault(); add(text.replace(/\n/g, ",")); }
-  });
-  draw();
-  wrap.append(ul, input);
-  return wrap;
-}
-
-function topicFieldset(t, i) {
-  const id = `t${i}`;
-  const nameInput = h("input", { type: "text", id: `${id}-name`, value: t.name, maxlength: LIMITS.name,
-    oninput: e => { t.name = e.target.value; changed(); } });
-  const desc = h("textarea", { id: `${id}-desc`, rows: 2, maxlength: LIMITS.description,
-    oninput: e => { t.description = e.target.value; changed(); } });
-  desc.value = t.description || "";
-  const prefilter = h("input", { type: "checkbox", id: `${id}-pre`, checked: t.prefilter !== false,
-    onchange: e => { t.prefilter = e.target.checked; changed(); } });
-
-  return h("fieldset", { class: "topic-edit" },
-    h("legend", {}, `Topic ${i + 1} of ${state.draft.length}`),
-    h("div", { class: "name-row" },
-      h("div", { class: "field" },
-        h("label", { for: `${id}-name` }, "Topic name", h("span", { class: "ko" }, "주제 이름")), nameInput),
-      h("button", { type: "button", class: "btn quiet", onclick: () => removeTopic(i) }, "Remove topic")),
-    h("div", { class: "field" },
-      h("label", { for: `${id}-desc` }, "What you care about here (optional)", h("span", { class: "ko" }, "이 주제에서 관심 있는 것 (선택)")),
-      ...bi("p", "Claude reads this when it scores papers. Naming what you don't want helps too.",
-                 "Claude가 논문 점수를 매길 때 참고해요. 관심 없는 것도 적으면 더 정확해져요.", "hint"),
-      desc),
-    h("div", { class: "field" },
-      h("span", { class: "label" }, "Keywords", h("span", { class: "ko" }, "키워드")),
-      ...bi("p", "Press Enter after each one.", "하나씩 입력하고 Enter를 누르세요.", "hint"),
-      chipField({ values: t.keywords, label: "Keywords", noun: "keyword", placeholder: "Add a keyword", topicName: () => t.name })),
-    h("div", { class: "field" },
-      h("span", { class: "label" }, "arXiv categories", h("span", { class: "ko" }, "arXiv 카테고리")),
-      ...bi("p", "Leave this empty and Claude will choose when you save.", "비워 두면 저장할 때 Claude가 골라요.", "hint"),
-      chipField({ values: t.categories, label: "arXiv categories", noun: "category", placeholder: "cond-mat.str-el", list: "arxiv-cats", topicName: () => t.name })),
-    h("label", { class: "check", for: `${id}-pre` }, prefilter,
-      h("span", {}, "Only score papers that mention one of the keywords (recommended)",
-        h("span", { class: "ko" }, "키워드가 들어간 논문만 평가하기 (권장)"))),
-    h("ul", { class: "errors", id: `${id}-errors` }));
-}
-
-function renderEditor() {
-  const form = document.getElementById("editor");
-  form.replaceChildren(...state.draft.map(topicFieldset));
-  changed();
-}
-
-function removeTopic(i) {
-  const t = state.draft[i];
-  if (!confirm(`Remove the topic “${t.name || "untitled"}”?\n“${t.name || "이름 없는"}” 주제를 지울까요?`)) return;
-  state.draft.splice(i, 1);
-  renderEditor();
-}
-
-document.getElementById("add-topic").addEventListener("click", () => {
-  if (state.draft.length >= LIMITS.topics) { toast(`You can have up to ${LIMITS.topics} topics.`, `주제는 ${LIMITS.topics}개까지 만들 수 있어요.`); return; }
-  state.draft.push({ name: "", description: "", keywords: [], categories: [], prefilter: true });
-  renderEditor();
-  document.getElementById(`t${state.draft.length - 1}-name`).focus();
-});
-
-document.getElementById("discard").addEventListener("click", () => {
-  state.draft = clone(state.saved);
-  state.fresh.clear();
-  renderEditor();
-});
-
-function normalize(topics) {
-  return topics.map(t => {
-    const out = { name: t.name.replace(/\s+/g, " ").trim() };
-    const desc = (t.description || "").trim();
-    if (desc) out.description = desc;
-    out.keywords = t.keywords.slice();
-    out.categories = t.categories.slice();
-    if (t.prefilter === false) out.prefilter = false;
-    return out;
-  });
-}
-
-function changed() {
-  const dirty = JSON.stringify(normalize(state.draft)) !== JSON.stringify(normalize(state.saved));
-  document.querySelector(".views .unsaved").hidden = !dirty;
-  document.querySelector(".views .unsaved-label").hidden = !dirty;
-  document.getElementById("discard").disabled = !dirty;
-  const status = document.getElementById("status");
-  status.replaceChildren(...(dirty
-    ? [document.createTextNode("You have unsaved changes."), h("span", { class: "ko" }, "저장하지 않은 변경 사항이 있어요.")]
-    : [document.createTextNode("These are the topics in use."), h("span", { class: "ko" }, "지금 쓰이고 있는 주제예요.")]));
-  refreshSuggestionButtons();
-}
-
-function validate() {
-  const all = [];
-  const seen = new Set();
-  if (!state.draft.length) all.push(["Add at least one topic.", -1]);
-  state.draft.forEach((t, i) => {
-    const errs = [];
-    const name = t.name.replace(/\s+/g, " ").trim();
-    if (!name) errs.push("Give this topic a name.");
-    else if (seen.has(key(name))) errs.push("Another topic already has this name.");
-    seen.add(key(name));
-    if (!t.keywords.length) errs.push("Add at least one keyword.");
-    if (t.keywords.length > LIMITS.keywords) errs.push(`Use at most ${LIMITS.keywords} keywords.`);
-    if (t.keywords.some(k => k.length > LIMITS.keyword)) errs.push(`Keep each keyword under ${LIMITS.keyword} characters.`);
-    if (t.categories.length > LIMITS.categories) errs.push(`Use at most ${LIMITS.categories} categories.`);
-    const bad = t.categories.filter(c => !CATEGORY_RE.test(c));
-    if (bad.length) errs.push(`${bad.join(", ")} is not an arXiv category code (examples: cond-mat.str-el, quant-ph).`);
-    const list = document.getElementById(`t${i}-errors`);
-    if (list) list.replaceChildren(...errs.map(e => h("li", {}, e)));
-    errs.forEach(e => all.push([e, i]));
-  });
-  return all;
-}
-
-document.getElementById("save").addEventListener("click", async () => {
-  const repo = state.site.repo;
-  if (!repo) { toast("Saving needs the digest repository name, which is added when GitHub Actions publishes this page.", "저장하려면 GitHub Actions로 이 페이지를 올려야 해요."); return; }
-  const errors = validate();
-  if (errors.length) {
-    const first = errors.find(([, i]) => i >= 0);
-    if (first) document.getElementById(`t${first[1]}-errors`).scrollIntoView({ block: "center" });
-    toast("Fix the highlighted problems, then save again.", "표시된 문제를 고친 뒤 다시 저장하세요.");
-    return;
-  }
-  const request = { action: "replace", topics: normalize(state.draft) };
-  const json = JSON.stringify(request, null, 2);
-  const intro = "Select **Create** to apply this change. It takes effect from the next digest.\n**Create**를 누르면 적용되고, 다음 추천부터 반영돼요.\n\n";
-  const title = "[topics] Update topics";
-  let url = `https://github.com/${repo}/issues/new?` + new URLSearchParams({ title, body: intro + "```json\n" + json + "\n```\n" });
-  if (url.length > MAX_URL) {
-    try { await navigator.clipboard.writeText("```json\n" + json + "\n```"); } catch (e) { /* shown below */ }
-    url = `https://github.com/${repo}/issues/new?` + new URLSearchParams({ title, body: "Paste the copied topics here, then select Create.\n복사된 주제를 여기에 붙여넣고 Create를 누르세요.\n\n" });
-    toast("Your topics were copied. Paste them into the issue, then select Create.", "주제를 복사했어요. 이슈 창에 붙여넣고 Create를 누르세요.");
-  } else {
-    toast("GitHub opened in a new tab. Select Create there to apply your changes.", "새 탭에 GitHub가 열렸어요. 거기서 Create를 누르면 적용돼요.");
-  }
-  window.open(url, "_blank", "noopener");
-});
-
-/* ── start ───────────────────────────────── */
-(async function init() {
-  const [site, index, topics] = await Promise.allSettled([
-    getJSON("data/site.json"), getJSON("data/index.json"), getJSON("data/topics.json"),
-  ]);
-  state.site = site.status === "fulfilled" ? site.value : {};
-  if (index.status === "fulfilled") state.dates = index.value.dates || [];
-  else state.loadError = index.reason.message;
-  const saved = topics.status === "fulfilled" ? (topics.value.topics || []) : [];
-  state.saved = saved.map(t => ({ name: t.name, description: t.description || "", keywords: t.keywords || [],
-                                  categories: t.categories || [], prefilter: t.prefilter !== false }));
-  state.draft = clone(state.saved);
-
-  if (state.site.title) {
-    document.getElementById("site-title").textContent = state.site.title;
-    document.title = state.site.title;
-  }
-  document.getElementById("repo-note").hidden = Boolean(state.site.repo);
-  if (state.site.home) {
-    const home = document.getElementById("home-link");
-    home.href = state.site.home;
-    home.hidden = false;
-  }
-  renderEditor();
-  route();
-  window.addEventListener("hashchange", route);
-})();
-</script>
-</body>
-</html>
+init().catch(err=>error('Could not load the digest. Refresh after publishing. '+err.message))
+</script></body></html>

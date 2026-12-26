@@ -9,7 +9,7 @@ on:
   workflow_dispatch: {}   # adds a manual "Run workflow" button in the Actions tab
 
 permissions:
-  contents: write         # needed to commit seen.json back to the repository
+  contents: write         # needed to commit seen.json and the digest archive back to the repository
 
 concurrency:
   group: paper-digest
@@ -18,13 +18,16 @@ concurrency:
 jobs:
   digest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -34,12 +37,27 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          HOMEPAGE_ENABLED: ${{ secrets.HOMEPAGE_TOKEN != '' || secrets.SITE_TOKEN != '' }}   # adds homepage links to the email
         run: python paper_digest.py
 
-      - name: Save seen.json
-        # Commit the list of already-scored papers so the next run skips them
+      - name: Save state and archive
+        # seen.json lets the next run skip papers it already scored; site/data holds the homepage archive
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seen.json
-          git diff --cached --quiet || (git commit -m "Update seen papers" && git push)
+          git add tracking.json seen.json site/data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update seen papers and digest archive"
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+            sleep 3
+          done
+          exit 1
+
+  publish:
+    needs: digest
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish.yml
+    secrets: inherit

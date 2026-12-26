@@ -9,7 +9,7 @@
         {% if p.authors.size > 3 %}{{ p.authors | slice: 0, 3 | join: ", " | escape }} et al.{% else %}{{ p.authors | join: ", " | escape }}{% endif %}
       </p>
       {% if p.summary %}<p class="note">{{ p.summary | escape }}</p>{% endif %}
-      {% if p.summary_ko %}<p class="note" lang="ko">{{ p.summary_ko | escape }}</p>{% endif %}
+      {% if p.summary_ko %}<details><summary>Translate to Korean</summary><p class="note" lang="ko">{{ p.summary_ko | escape }}</p></details>{% endif %}
       <p class="meta">{% if p.topic %}{{ p.topic | escape }}, {% endif %}<a href="{{ p.pdf }}">PDF</a>, {{ p.categories | join: ", " }}</p>
     </div>
   </li>

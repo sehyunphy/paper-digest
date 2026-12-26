@@ -1,17 +1,5 @@
-# Digest topics. Each topic gets its own 2-3 paper recommendations every morning.
-# 추천 주제 목록이에요. 주제마다 매일 아침 2~3편씩 추천해요.
-#
-# Edit this file directly, or use the Topics tab on your homepage, which opens a GitHub issue
-# that updates this file for you. Changes take effect from the next run.
-# 이 파일을 직접 고치거나 홈페이지의 Topics 탭에서 고치면 돼요. 다음 실행부터 반영돼요.
-#
-#   name         topic name shown in the email and on the homepage
-#   description  optional: what you care about within this topic (helps Claude judge relevance)
-#   keywords     search terms for this topic
-#   categories   arXiv categories to search (https://arxiv.org/category_taxonomy)
-#   prefilter    omitted or true: only score papers whose title or abstract contains a keyword
-#                false: score every new paper in the categories (more recall, higher cost)
-
+# Daily targets default to three papers per keyword. Edit in the dashboard.
+# Example topic property: settings: {ARPES: {count: 3, paused: false}}
 topics:
   - name: ARPES
     description: Angle-resolved photoemission spectroscopy of quantum materials, especially time-resolved

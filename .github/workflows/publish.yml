@@ -1,0 +1,79 @@
+name: Publish homepage
+
+# Copies the digest archive and the topic editor to your GitHub Pages homepage.
+# Runs after each digest and each topic update; you can also run it by hand from the Actions tab.
+on:
+  workflow_call: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.token.outputs.ready }}
+    steps:
+      - id: token
+        env:
+          TOKEN: ${{ secrets.HOMEPAGE_TOKEN || secrets.SITE_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Neither HOMEPAGE_TOKEN nor SITE_TOKEN is set, so the homepage was not updated. See README step 6."
+          fi
+
+  publish:
+    needs: check
+    if: needs.check.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: homepage-publish
+      cancel-in-progress: false
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}   # the branch tip, including what the previous job just committed
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install PyYAML
+
+      - name: Read homepage settings
+        id: cfg
+        run: python topics.py homepage >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.enabled == 'true'
+        with:
+          repository: ${{ steps.cfg.outputs.repo }}
+          ref: ${{ steps.cfg.outputs.branch }}
+          token: ${{ secrets.HOMEPAGE_TOKEN || secrets.SITE_TOKEN }}
+          path: _homepage
+
+      - name: Build and push
+        if: steps.cfg.outputs.enabled == 'true'
+        env:
+          OUT_PATH: ${{ steps.cfg.outputs.path }}
+        run: |
+          python topics.py build-site "_homepage/$OUT_PATH" --root _homepage
+          cd _homepage
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Homepage is already up to date."; exit 0; fi
+          git commit -m "Update paper digest"
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+            sleep 3
+          done
+          exit 1

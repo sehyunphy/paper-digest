@@ -1,0 +1,21 @@
+timezone: America/Chicago
+research_profile: |
+  I study nonequilibrium quantum materials, high-temperature superconductivity,
+  trARPES, time-resolved X-ray diffraction and cavity engineering.
+arxiv:
+  lookback_days: 5
+  max_candidates_per_topic: 150
+  categories: [cond-mat.str-el, cond-mat.supr-con, cond-mat.mtrl-sci]
+claude:
+  score_model: claude-sonnet-4-6
+  summary_model: claude-sonnet-4-6
+digest:
+  min_score: 7
+  figures_per_paper: 1
+  figure_budget_seconds: 480
+  send_when_empty: false
+email:
+  to: ["replace@example.com"]
+homepage:
+  enabled: true
+  path: papers
