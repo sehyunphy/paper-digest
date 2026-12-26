@@ -55,9 +55,19 @@
    "title": "Predicting Chain-of-Thought Correctness from Trajectory Geometry",
    "journal": "Transactions on Machine Learning Research, 2026",
    "url": "https://arxiv.org/abs/2612.40886"
+  },
+  {
+   "title": "Waterproof River: An AI Tutor for Waterproof",
+   "journal": "EPTCS 460, 2026, pp. 98-118",
+   "url": "https://arxiv.org/abs/2612.41392"
+  },
+  {
+   "title": "CoreCalc: A Core Sequent Calculus Tool",
+   "journal": "EPTCS 460, 2026, pp. 83-97",
+   "url": "https://arxiv.org/abs/2612.41391"
   }
  ],
- "generated_at": "2026-12-26T17:09-06:00",
+ "generated_at": "2026-12-26T17:27-06:00",
  "n_scanned": 127,
  "n_papers": 8,
  "topics": [
