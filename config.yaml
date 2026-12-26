@@ -1,35 +1,41 @@
 # ─────────────────────────────────────────────
 # Research profile: the main criterion Claude uses to judge relevance.
 # The more specific, the better the picks. List both what you care about and what you don't.
-# The text below is an example; replace it with your own research (Korean or English both work).
 # ─────────────────────────────────────────────
 research_profile: |
-  나는 대규모 언어모델(LLM)의 추론 능력을 연구하는 박사과정 학생이다.
+  PhD Student @ University of Chicago
 
-  주요 관심사:
-    - LLM의 수학/논리 추론 능력 평가와 벤치마크
-    - chain-of-thought, test-time compute scaling
-    - 추론 과정의 faithfulness, 오류 분석
-
-  관심 없는 것:
-    - 특정 도메인(의료, 법률 등)에 LLM을 단순 적용한 논문
-    - 이미지/비디오 생성 모델
-
-  최근 인상 깊게 읽은 논문 (비슷한 결을 찾는 데 도움이 됨):
-    - "Let's Verify Step by Step" (process reward model)
+  Interests:
+    - Quantum Material (Time-resolved ARPES, Time-resolved XRD)
+        - ultrafast and nonequilibrium dynamics, light-induced phases, pump-probe spectroscopy
+    - Cavity-enhanced Superconductivity
+        - cavity QED materials, light-matter coupling in correlated systems
+    - AI-driven acceleration of quantum material research
+        - machine learning for spectroscopy/diffraction data, autonomous experiments
 
 timezone: America/Chicago   # date shown in the email subject
 
 arxiv:
   # Category list: https://arxiv.org/category_taxonomy
-  categories: [cs.CL, cs.LG, cs.AI]
+  categories:
+    - cond-mat.supr-con     # Superconductivity
+    - cond-mat.str-el       # Strongly correlated electrons
+    - cond-mat.mtrl-sci     # Materials science (incl. ML for materials)
+    - cond-mat.mes-hall     # Mesoscale & nanoscale physics (2D, topological materials)
 
   # Core keywords: Claude gives extra weight to papers that actually study these topics.
   keywords:
-    - reasoning
-    - chain-of-thought
-    - process reward model
-    - test-time compute
+    - time-resolved ARPES
+    - trARPES
+    - ultrafast
+    - pump-probe
+    - time-resolved X-ray diffraction
+    - light-induced superconductivity
+    - cavity
+    - Floquet
+    - photoinduced phase transition
+    - machine learning
+    - autonomous experiment
 
   # If true, only papers whose title/abstract contain a keyword get scored
   # (lower cost, but more relevant papers may be missed)
@@ -51,6 +57,13 @@ digest:
   min_score: 7            # papers at or above this score (0-10) count as recommended
   fallback_min_score: 5   # if fewer than 2 reach 7, fill with runner-ups scoring 5+
   send_when_empty: false  # skip the email on days with no new papers (e.g. arXiv holidays)
+
+website:
+  # Publishes each day's picks to your GitHub Pages site (needs the SITE_TOKEN secret)
+  enabled: true
+  data_file: site/_data/daily_papers.json
+  keep_days: 120
+  summary_language: en
 
 email:
   smtp_host: smtp.gmail.com
