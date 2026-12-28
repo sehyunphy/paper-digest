@@ -4,7 +4,7 @@ on:
   schedule:
     # Weekdays (Mon-Fri) at 9:07 AM Chicago time. GitHub handles daylight saving automatically.
     # Avoid minute 0: GitHub's scheduler is busiest at the top of the hour, so runs there get delayed more.
-    - cron: "7 9 * * 1-5"
+    - cron: "0 9 * * *"
       timezone: "America/Chicago"
   workflow_dispatch: {}   # adds a manual "Run workflow" button in the Actions tab
 
