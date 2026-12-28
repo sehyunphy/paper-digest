@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 from contextlib import ExitStack
 from email.message import EmailMessage
-import topics, figures, views, paper_digest as app
+import topics, figures, views, fellowships, paper_digest as app
 import pymupdf as fitz
 from PIL import Image
 
@@ -48,8 +48,20 @@ class Tests(unittest.TestCase):
                     ),
                 ),
                 (figures, dict(MEDIA=data / "media")),
+                (
+                    fellowships,
+                    dict(
+                        PATH=root / "fellowships.yaml",
+                        STATE=root / "fellowship_state.json",
+                        PAGES=data / "private-links",
+                        fetch_page=lambda url: "Deadline: see the call",
+                    ),
+                ),
             ]:
                 stack.enter_context(patch.multiple(module, **paths))
+            fellowships.PATH.write_text(
+                "programs: [{name: Grant X, url: 'https://example.org/x', deadline: '2020-03-31'}]"
+            )
             topics.CONFIG_PATH.write_text("email: {to: [test@example.org]}")
             t = topics.validate_topic(
                 dict(
@@ -124,6 +136,9 @@ class Tests(unittest.TestCase):
             html = msg.get_body(("html",)).get_content()
             self.assertNotIn("번역", html)
             self.assertIn("private-links/keywords.md", html)
+            self.assertIn("Grant X", html)
+            self.assertIn("issues/new?template=fellowship.yml", html)
+            self.assertIn("Grant X", (data / "private-links/fellowships.md").read_text("utf-8"))
             self.assertIn(
                 "private-links/"
                 + views.ko_path(
@@ -154,6 +169,7 @@ class Tests(unittest.TestCase):
             self.assertFalse((root / "out/data/private-links").exists())
             d = json.loads(next((data / "digests").glob("*.json")).read_text())
             self.assertEqual(d["n_papers"], 3)
+            self.assertNotIn("fellowships", d)
             export = json.loads(next((data / "public-days").glob("*.json")).read_text())
             self.assertEqual(len(export["papers"]), 3)
             for paper in export["papers"]:

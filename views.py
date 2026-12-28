@@ -183,6 +183,10 @@ def build_html(d, home, repo, preview=False, web=False):
                     f'<tr><td width="45%">{e(k)}</td><td width="37%">{bar(n/o["count"],True)}</td><td align="right">{text}</td></tr>'
                 )
         add("</table>")
+        if d.get("fellowships"):
+            from fellowships import email_html
+
+            add(email_html(d["fellowships"], date, repo))
     if d.get("news"):
         add(
             '<section style="padding:16px;background:#eff8f7;margin:18px 0"><b>Publication news</b>'
@@ -290,6 +294,10 @@ def build_text(d):
             + " "
             + item["url"]
         )
+    if d.get("fellowships"):
+        from fellowships import text_lines
+
+        lines += text_lines(d["fellowships"])
     for i, p in enumerate(rank(d), 1):
         lines.append(
             f'#{i} {p.get("focus","")} · {p["score"]}/10\n{p["title"]}\n{p["summary_en"]}\n{p["url"]}'
