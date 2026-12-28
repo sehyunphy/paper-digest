@@ -693,6 +693,11 @@ def main() -> None:
         "n_papers": sum(len(t["papers"]) for t in results),
         "topics": results,
     }
+    import fellowships
+
+    digest["fellowships"] = fellowships.daily(
+        client, cfg, today, os.environ.get("GITHUB_REPOSITORY") or None, args.dry_run
+    )
     has_content = (
         news or digest["n_papers"] > 0 or digest_cfg.get("send_when_empty", False)
     )
@@ -741,6 +746,7 @@ def main() -> None:
     else:
         log.info("Nothing to recommend today, so no email was sent.")
 
+    digest.pop("fellowships")  # kept in its own files, not in the paper archive
     if args.dry_run:
         PREVIEW_JSON.write_text(
             json.dumps(digest, ensure_ascii=False, indent=1), encoding="utf-8"
