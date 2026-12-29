@@ -1,0 +1,1896 @@
+{
+ "date": "2026-12-29",
+ "news": [],
+ "generated_at": "2026-12-29T10:55-06:00",
+ "n_scanned": 125,
+ "n_papers": 8,
+ "topics": [
+  {
+   "name": "ARPES",
+   "categories": [
+    "cond-mat.str-el",
+    "cond-mat.mtrl-sci",
+    "cond-mat.supr-con"
+   ],
+   "keywords": [
+    "ARPES",
+    "time-resolved ARPES",
+    "trARPES",
+    "photoemission spectroscopy",
+    "ultrafast electron dynamics",
+    "synchrotron"
+   ],
+   "settings": {
+    "ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "time-resolved ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "trARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "photoemission spectroscopy": {
+     "count": 3,
+     "paused": false
+    },
+    "ultrafast electron dynamics": {
+     "count": 3,
+     "paused": false
+    },
+    "synchrotron": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 2,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "Cavity quantum engineering",
+   "categories": [
+    "cond-mat.mes-hall",
+    "cond-mat.str-el",
+    "quant-ph",
+    "physics.optics"
+   ],
+   "keywords": [
+    "cavity quantum materials",
+    "cavity QED",
+    "light-matter coupling",
+    "polariton",
+    "Floquet engineering"
+   ],
+   "settings": {
+    "cavity quantum materials": {
+     "count": 3,
+     "paused": false
+    },
+    "cavity QED": {
+     "count": 3,
+     "paused": false
+    },
+    "light-matter coupling": {
+     "count": 3,
+     "paused": false
+    },
+    "polariton": {
+     "count": 3,
+     "paused": false
+    },
+    "Floquet engineering": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 2,
+   "papers": [
+    {
+     "id": "2612.42009",
+     "title": "Polaritonic Many-Body Scars in an Interacting Fermion Lattice",
+     "authors": [
+      "Zexian Guo",
+      "Yizhe Zhao",
+      "Kai Chang",
+      "Lei Ying"
+     ],
+     "categories": [
+      "quant-ph"
+     ],
+     "published": "2026-12-25",
+     "url": "https://arxiv.org/abs/2612.42009",
+     "pdf": "https://arxiv.org/pdf/2612.42009",
+     "score": 8,
+     "novelty": 75,
+     "impact": 55,
+     "focus": "cavity QED",
+     "group": "Cavity quantum engineering",
+     "n": 3,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ]
+     ],
+     "top": null,
+     "summary_en": "The authors identify exact polaritonic many-body scars in an interacting 2D fermion lattice coupled to a single cavity mode, where band dispersions aligned by a cavity-momentum shift cause destructive interference that cancels doublon–holon creation and embeds an exact Tavis–Cummings sector in a chaotic spectrum. Photon injection into the filled valence band selectively excites this sector and produces coherent revivals, and the subspace remains closed under coherent driving and cavity loss at exact matching, with strong on-site repulsion limiting leakage under band-mass mismatch. Resonant pumping selects nonthermal dark and bright steady states with suppressed charge-current fluctuations, and switching off the drive releases stored dark-state excitations as a delayed flash, which is relevant to cavity control of coherence in correlated materials.",
+     "summary_ko": "저자들은 단일 공동(cavity) 모드와 결합한 상호작용 2차원 페르미온 격자에서 정확한 폴라리톤 다체 흉터(many-body scar)를 규명했으며, 공동 운동량만큼의 이동으로 밴드 분산이 정렬되면 상쇄 간섭이 doublon–holon 생성을 없애고 혼돈 스펙트럼 안에 정확한 Tavis–Cummings 섹터가 내재됩니다. 채워진 가전자대에 광자를 주입하면 이 섹터가 선택적으로 들뜨면서 결맞음 부활(revival)이 유도되고, 정확한 정합 조건에서는 결맞음 구동과 공동 손실 하에서도 이 부분공간이 닫혀 있으며, 밴드 질량 불일치가 있을 때는 강한 동일 자리(on-site) 반발력이 누출을 제한합니다. 공명 펌핑은 전하 전류 요동이 억제된 비열적 암(dark) 및 명(bright) 정상 상태를 선택하고, 구동을 끄면 저장된 암상태 들뜸이 지연 섬광으로 방출되어 두 상태가 구별되며, 이는 상관 물질의 결맞음에 대한 공동 제어와 관련이 있습니다.",
+     "suggestions": [
+      "Polaritonic Many-Body",
+      "Many-Body Scars"
+     ],
+     "plot": "2612.42009-map.png",
+     "figures": [
+      {
+       "file": "2612.42009-0.jpg",
+       "caption": "Figure 2: Exact spectral properties at U = 1.4 ​ t 0 U=1.4\\,t_{0} . (a) 2D ( 2 × 4 , M = 4 2\\times 4,M=4 ) spatial entanglement entropy S B S_{B} vs. E / t 0 E/t_{0} colored by doublon fraction ⟨ D ⟩ ",
+       "page": 0
+      }
+     ]
+    }
+   ],
+   "suggested_keywords": []
+  },
+  {
+   "name": "LLM and AI",
+   "categories": [
+    "cs.CL",
+    "cs.LG",
+    "cs.AI"
+   ],
+   "keywords": [
+    "reasoning",
+    "chain-of-thought",
+    "test-time compute",
+    "process reward model"
+   ],
+   "settings": {
+    "reasoning": {
+     "count": 3,
+     "paused": false
+    },
+    "chain-of-thought": {
+     "count": 3,
+     "paused": false
+    },
+    "test-time compute": {
+     "count": 3,
+     "paused": false
+    },
+    "process reward model": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 121,
+   "papers": [
+    {
+     "id": "2612.44885",
+     "title": "When Confidence Short-Circuits Exploration: Breaking the Homogenization Trap with Tree Search in Adaptive LLM Test-Time Scaling",
+     "authors": [
+      "Jiahao Yuan",
+      "Ziyang Wang",
+      "Chunhang Zheng",
+      "Jinyang Wu",
+      "Siyu Yan",
+      "Xinglin Wang",
+      "Zhiqing Cui",
+      "Hanqing Wang",
+      "Yue Wang",
+      "Kai Ma"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "published": "2026-12-28",
+     "url": "https://arxiv.org/abs/2612.44885",
+     "pdf": "https://arxiv.org/pdf/2612.44885",
+     "score": 9,
+     "novelty": 60,
+     "impact": 60,
+     "focus": "test-time compute",
+     "group": "LLM and AI",
+     "n": 10,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       40
+      ]
+     ],
+     "top": 40,
+     "summary_en": "CoRe-Search is a training-free tree-search framework that uses a less collapsed reference LLM (parallel prefill or black-box probe) to trigger exploration, forks short opening pivots beside the original policy, and protects new branches from early pruning. It addresses the “homogenization trap,” in which a wrong but dominant strategy looks as confident as a deterministic step, and improves accuracy over single-policy gates and uniform expansion while saving tokens and API calls relative to unselective forking and exhaustive search. This is relevant to adaptive test-time compute, although gains from stronger-model prefixes for weaker solvers are bounded.",
+     "summary_ko": "CoRe-Search는 덜 붕괴된 참조 LLM(병렬 프리필 또는 블랙박스 프로브)으로 탐색을 촉발하고, 원래 정책과 나란히 짧은 도입 분기를 만들며, 새 가지를 조기 가지치기로부터 보호하는 학습 불필요 트리 탐색 프레임워크이다. 틀렸지만 지배적인 전략이 결정론적 단계만큼 확신 있어 보이는 ‘동질화 함정’을 다루며, 단일 정책 게이트 및 균일 확장보다 정확도를 높이고 비선택적 분기와 전수 탐색에 비해 토큰과 API 호출을 절감한다. 이는 적응형 테스트 시점 연산과 관련이 있으나, 더 강한 모델의 접두부가 약한 풀이 모델에 주는 이득은 제한적이다.",
+     "suggestions": [
+      "divergence-gated branching against reference language models",
+      "mode collapse effects on uncertainty-based test-time scaling"
+     ],
+     "plot": "2612.44885-map.png",
+     "figures": [
+      {
+       "file": "2612.44885-0.jpg",
+       "caption": "Figure 1: Mode collapse traps single-policy search. When post-training collapses onto wrong modes, (a) single-policy gates skip branching (Fu et al., 2026; Huang et al., 2026), (b) resampling repeats ",
+       "page": 1
+      }
+     ]
+    },
+    {
+     "id": "2612.45020",
+     "title": "HAREES: Harness Optimization for On-Device Reasoning Models",
+     "authors": [
+      "Kenan Alkiek",
+      "Moontae Lee",
+      "David Jurgens",
+      "Vinod Vydiswaran"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-12-28",
+     "url": "https://arxiv.org/abs/2612.45020",
+     "pdf": "https://arxiv.org/pdf/2612.45020",
+     "score": 8,
+     "novelty": 50,
+     "impact": 50,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 100,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ]
+     ],
+     "top": 64,
+     "summary_en": "HAREES treats latency as a shared budget for a frozen small reasoning model and uses classifiers on hidden states to decide such things as whether and how long to think. It matches full-thinking accuracy 2.8 times faster on average, compared with at most 1.4 times for the evaluated prior methods, and is 6–8 points more accurate than them at equal mean latency. This is relevant to efficient test-time reasoning on consumer hardware.",
+     "summary_ko": "HAREES는 지연 시간을 동결된 소형 추론 모델의 공유 예산으로 간주하고, 은닉 상태에 대한 분류기를 사용해 사고 여부와 사고 길이 등을 결정한다. 평균적으로 전체 사고와 같은 정확도를 2.8배 빠르게 달성하며(평가한 기존 방법은 최대 1.4배), 동일한 평균 지연 시간에서 기존 방법보다 6~8포인트 더 정확하다. 이는 소비자용 하드웨어에서의 효율적인 테스트 시점 추론과 관련이 있다.",
+     "suggestions": [
+      "hidden-state probes for thinking budget control",
+      "latency-aware inference harness for small language models"
+     ],
+     "plot": "2612.45020-map.png",
+     "figures": [
+      {
+       "file": "2612.45020-0.jpg",
+       "caption": "Figure 1: HAREES on one question. HAREES answers with thinking off first and thinks (shaded) only if a probe on the model’s hidden state predicts that thinking will help. While the model thinks, a sec",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "id": "2612.43236",
+     "title": "CAPS: Taming Failure Tails in RLVR Without Rewarding Surrender",
+     "authors": [
+      "Juntao Xu",
+      "Qichao Zhao",
+      "Zihan Wang",
+      "Ruicheng Zhang",
+      "Zhouyang Jiang",
+      "Hoi Fan Au",
+      "Xinyu Wang"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "published": "2026-12-27",
+     "url": "https://arxiv.org/abs/2612.43236",
+     "pdf": "https://arxiv.org/pdf/2612.43236",
+     "score": 8,
+     "novelty": 60,
+     "impact": 50,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 100,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ]
+     ],
+     "top": 11,
+     "summary_en": "CAPS is a bounded, zero-sum length-shaping operator for RL with verifiable rewards that uses a capped minimum-KL projection, letting target probability leave failed rollouts but never move into them, together with a scale-invariant budget controller. On six math benchmarks with 1.5B and 7B R1-distilled models, it cuts tokens by 53% and reaches 58.2% accuracy at 1.5B while matching the 7B base at 68.5%. It offers a way to shorten long failed reasoning without rewarding surrender, with under 0.1% advantage-computation overhead.",
+     "summary_ko": "CAPS는 검증 가능한 보상 기반 RL을 위한 유계 제로섬 길이 조정 연산자로, 상한이 있는 최소 KL 투영을 통해 목표 확률이 실패한 롤아웃에서 빠져나갈 수는 있지만 그쪽으로 이동하지는 못하게 하며, 척도 불변 예산 제어기를 함께 사용한다. R1 증류 1.5B 및 7B 모델의 6개 수학 벤치마크에서 토큰을 53% 줄였고, 1.5B에서는 58.2%의 정확도를 달성했으며 7B에서는 기본 모델과 같은 68.5%를 기록했다. 어드밴티지 계산 오버헤드 0.1% 미만으로, 포기를 보상하지 않으면서 긴 실패 추론을 단축하는 방법을 제시한다.",
+     "suggestions": [
+      "failure-safe length penalties in verifiable-reward RL",
+      "KL-projected advantage shaping for token efficiency"
+     ],
+     "plot": "2612.43236-map.png",
+     "figures": [
+      {
+       "file": "2612.43236-0.jpg",
+       "caption": "Figure 1. Diagnosis and headline results. (a) On 1.5B competition math, TLMRE cuts its price 16× then to zero, yet wrong guesses",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "id": "2612.42162",
+     "title": "Understanding Unfaithful CoT through the Think-Say Gap",
+     "authors": [
+      "Chenxiang Sun",
+      "Xiaoce Wang",
+      "Junxiao Yang",
+      "Shiyao Cui",
+      "Hao Zhou",
+      "Fandong Meng",
+      "Minlie Huang"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "published": "2026-12-25",
+     "url": "https://arxiv.org/abs/2612.42162",
+     "pdf": "https://arxiv.org/pdf/2612.42162",
+     "score": 8,
+     "novelty": 60,
+     "impact": 60,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 18,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       40,
+       25
+      ]
+     ],
+     "top": 28,
+     "summary_en": "Counterfactual analysis reveals a “think-say gap” between a model’s internal answer preferences and the support given by its chain-of-thought. A detector based on this gap achieves a mean F1 of 0.836 versus 0.780 for the best LLM judge, and reinforcement learning for think-say agreement cuts undisclosed hint-following on Qwen3-14B from 24.8% to 13.4%. This is relevant to monitoring and training for faithful reasoning.",
+     "summary_ko": "반사실 분석을 통해 모델의 내부 답변 선호와 사고 연쇄가 제공하는 근거 사이의 ‘사고-발화 격차’를 확인한다. 이 격차에 기반한 탐지기는 평균 F1 0.836을 달성해 최고 성능의 LLM 판정기(0.780)를 앞서며, 사고와 발화의 일치를 유도하는 강화학습은 Qwen3-14B의 비공개 힌트 추종을 24.8%에서 13.4%로 줄인다. 이는 충실한 추론을 위한 감시 및 학습과 관련이 있다.",
+     "suggestions": [
+      "internal-state detection of unfaithful chain-of-thought",
+      "counterfactual hint interventions for reasoning faithfulness"
+     ],
+     "plot": "2612.42162-map.png",
+     "figures": [
+      {
+       "file": "2612.42162-0.jpg",
+       "caption": "Figure 8: The think-say gap. An example with a misleading hint suggesting B \\mathrm{B} . The model internally favors the hinted target from early in reasoning, while support from its stated reasoning ",
+       "page": 0
+      }
+     ]
+    },
+    {
+     "id": "2612.44839",
+     "title": "Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries",
+     "authors": [
+      "Yiderigun Borjigin",
+      "Christian J. Cyron",
+      "Roland Aydin"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "published": "2026-12-28",
+     "url": "https://arxiv.org/abs/2612.44839",
+     "pdf": "https://arxiv.org/pdf/2612.44839",
+     "score": 8,
+     "novelty": 50,
+     "impact": 50,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 18,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       40,
+       25
+      ]
+     ],
+     "top": 56,
+     "summary_en": "The study varies what open-weight models see when retrying math, multiple-choice and logic problems after a verifier rejects an answer. Reasoning models fix 27% of wrong attempts when shown only the final response and verdict, but 8% when prior reasoning is added, although that reasoning helps preserve correct answers that were wrongly rejected. Because most rejections by the tested verifiers are right, the authors recommend leaving reasoning out of retry prompts.",
+     "summary_ko": "이 연구는 검증기가 답을 거부한 뒤 수학, 객관식, 논리 문제를 다시 풀 때 공개 가중치 모델에 보여주는 내용을 달리한다. 추론 모델은 최종 응답과 판정만 볼 때 틀린 시도의 27%를 고치지만 이전 추론을 추가하면 8%만 고치며, 다만 그 추론은 잘못 거부된 정답을 유지하는 데에는 도움이 된다. 시험한 검증기의 거부는 대부분 옳으므로, 저자들은 재시도 프롬프트에서 추론을 제외할 것을 권장한다.",
+     "suggestions": [
+      "anchoring on prior reasoning traces during retries",
+      "context design for verifier-guided self-correction"
+     ],
+     "plot": "2612.44839-map.png",
+     "figures": [
+      {
+       "file": "2612.44839-0.jpg",
+       "caption": "Figure 2: With the attempt pasted, adding the rea- soning lowers fixes for every model and task family; in the chat history, for three of five models. Change from final response + note to full attempt",
+       "page": 5
+      }
+     ]
+    },
+    {
+     "id": "2612.43063",
+     "title": "Adaptive Diversity-Based Allocation for Reasoning",
+     "authors": [
+      "Aniket Anil Wagde",
+      "Aadirupa Saha",
+      "Branislav Kveton"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "published": "2026-12-26",
+     "url": "https://arxiv.org/abs/2612.43063",
+     "pdf": "https://arxiv.org/pdf/2612.43063",
+     "score": 8,
+     "novelty": 50,
+     "impact": 40,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 18,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       40,
+       25
+      ]
+     ],
+     "top": 56,
+     "summary_en": "This work allocates reasoning paths across prompts in proportion to reasoning diversity, using multi-armed-bandit ideas and Neyman allocation on reasoning embeddings to estimate and optimize it adaptively. Across 10 reasoning problems and two LLMs, it gives more paths to prompts requiring more diverse reasoning, as measured by common diversity metrics. It is relevant to multi-chain test-time compute allocation; the abstract reports no accuracy gains.",
+     "summary_ko": "이 연구는 다중 슬롯머신 문제의 개념과 추론 임베딩에 대한 네이만 배분을 활용해 다양성을 적응적으로 추정·최적화하고, 추론 다양성에 비례하여 프롬프트별 추론 경로를 배분한다. 10개 추론 문제와 2개 LLM에서, 일반적인 다양성 지표로 측정할 때 더 다양한 추론이 필요한 프롬프트에 더 많은 경로를 배분한다. 이는 다중 연쇄의 테스트 시점 연산 배분과 관련이 있으며, 초록은 정확도 향상을 보고하지 않는다.",
+     "suggestions": [
+      "bandit-based sampling budgets for self-consistency",
+      "Neyman allocation over reasoning path embeddings"
+     ],
+     "plot": "2612.43063-map.png",
+     "figures": [
+      {
+       "file": "2612.43063-0.jpg",
+       "caption": "Figure 1: Gain over uniform allocation in the embedding difference (Section 6.2) on all 20 tasks, as the mean over 10 runs. A higher gain is better. The blue dot is our algorithm and the red dot is th",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "id": "2612.41943",
+     "title": "Same Math, Different Paths? How Training Data Shapes Reasoning",
+     "authors": [
+      "Xinshuai Guo",
+      "Jiayi Kuang",
+      "Yinghui Li",
+      "Haojing Huang",
+      "Zheng Xie",
+      "Hai-Tao Zheng"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "published": "2026-12-25",
+     "url": "https://arxiv.org/abs/2612.41943",
+     "pdf": "https://arxiv.org/pdf/2612.41943",
+     "score": 7,
+     "novelty": 40,
+     "impact": 45,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 100,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ]
+     ],
+     "top": 82,
+     "summary_en": "This work studies how the domain source of supervised fine-tuning (SFT) data affects later RL gains in a target math domain, using two-stage SFT and GRPO experiments on field-atomic datasets and analyzing reasoning traces with ThinkARM's eight behavior categories. Cross-domain SFT can outperform domain-aligned SFT after GRPO, and the reasoning transitions linked to correct answers vary with domain capability and training composition. This suggests reasoning behaviors can guide data selection at different post-training stages, which is relevant to understanding how LLM chain-of-thought reasoning is shaped.",
+     "summary_ko": "이 연구는 필드-아토믹(field-atomic) 데이터셋에서 SFT와 GRPO의 2단계 실험을 수행하고 ThinkARM의 8가지 행동 범주로 추론 과정을 분석하여, 지도 미세조정(SFT) 데이터의 도메인 출처가 목표 수학 도메인에서 이후 RL의 성능 향상에 어떤 영향을 미치는지 조사한다. GRPO 이후에는 교차 도메인 SFT가 도메인 일치 SFT보다 우수할 수 있으며, 정답과 연관된 추론 전이는 도메인 능력과 훈련 데이터 구성에 따라 달라진다. 이는 추론 행동이 사후 훈련의 각 단계에서 데이터 선택을 안내할 수 있음을 시사하며, LLM의 사고 연쇄(chain-of-thought) 추론이 어떻게 형성되는지 이해하는 데 관련이 있다.",
+     "suggestions": [
+      "cross-domain transfer in reinforcement fine-tuning",
+      "reasoning behavior transition analysis"
+     ],
+     "plot": "2612.41943-map.png",
+     "figures": [
+      {
+       "file": "2612.41943-0.jpg",
+       "caption": "Figure 2: Overview of target-domain capability amplification and reasoning behavior analysis. We compare SFT initializations under target-domain GRPO (left), annotate reasoning traces using ThinkARM’s",
+       "page": 0
+      }
+     ]
+    }
+   ],
+   "suggested_keywords": []
+  }
+ ]
+}

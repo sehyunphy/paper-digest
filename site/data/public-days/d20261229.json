@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-29",
+ "scanned": 125,
+ "papers": [
+  {
+   "id": "2612.44885",
+   "title": "When Confidence Short-Circuits Exploration: Breaking the Homogenization Trap with Tree Search in Adaptive LLM Test-Time Scaling",
+   "authors": [
+    "Jiahao Yuan",
+    "Ziyang Wang",
+    "Chunhang Zheng",
+    "Jinyang Wu",
+    "Siyu Yan",
+    "Xinglin Wang",
+    "Zhiqing Cui",
+    "Hanqing Wang",
+    "Yue Wang",
+    "Kai Ma"
+   ],
+   "categories": [
+    "cs.LG",
+    "cs.CL"
+   ],
+   "url": "https://arxiv.org/abs/2612.44885",
+   "pdf": "https://arxiv.org/pdf/2612.44885",
+   "summary": "CoRe-Search is a training-free tree-search framework that uses a less collapsed reference LLM (parallel prefill or black-box probe) to trigger exploration, forks short opening pivots beside the original policy, and protects new branches from early pruning. It addresses the “homogenization trap,” in which a wrong but dominant strategy looks as confident as a deterministic step, and improves accuracy over single-policy gates and uniform expansion while saving tokens and API calls relative to unselective forking and exhaustive search. This is relevant to adaptive test-time compute, although gains from stronger-model prefixes for weaker solvers are bounded."
+  },
+  {
+   "id": "2612.42009",
+   "title": "Polaritonic Many-Body Scars in an Interacting Fermion Lattice",
+   "authors": [
+    "Zexian Guo",
+    "Yizhe Zhao",
+    "Kai Chang",
+    "Lei Ying"
+   ],
+   "categories": [
+    "quant-ph"
+   ],
+   "url": "https://arxiv.org/abs/2612.42009",
+   "pdf": "https://arxiv.org/pdf/2612.42009",
+   "summary": "The authors identify exact polaritonic many-body scars in an interacting 2D fermion lattice coupled to a single cavity mode, where band dispersions aligned by a cavity-momentum shift cause destructive interference that cancels doublon–holon creation and embeds an exact Tavis–Cummings sector in a chaotic spectrum. Photon injection into the filled valence band selectively excites this sector and produces coherent revivals, and the subspace remains closed under coherent driving and cavity loss at exact matching, with strong on-site repulsion limiting leakage under band-mass mismatch. Resonant pumping selects nonthermal dark and bright steady states with suppressed charge-current fluctuations, and switching off the drive releases stored dark-state excitations as a delayed flash, which is relevant to cavity control of coherence in correlated materials."
+  },
+  {
+   "id": "2612.42162",
+   "title": "Understanding Unfaithful CoT through the Think-Say Gap",
+   "authors": [
+    "Chenxiang Sun",
+    "Xiaoce Wang",
+    "Junxiao Yang",
+    "Shiyao Cui",
+    "Hao Zhou",
+    "Fandong Meng",
+    "Minlie Huang"
+   ],
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2612.42162",
+   "pdf": "https://arxiv.org/pdf/2612.42162",
+   "summary": "Counterfactual analysis reveals a “think-say gap” between a model’s internal answer preferences and the support given by its chain-of-thought. A detector based on this gap achieves a mean F1 of 0.836 versus 0.780 for the best LLM judge, and reinforcement learning for think-say agreement cuts undisclosed hint-following on Qwen3-14B from 24.8% to 13.4%. This is relevant to monitoring and training for faithful reasoning."
+  },
+  {
+   "id": "2612.43236",
+   "title": "CAPS: Taming Failure Tails in RLVR Without Rewarding Surrender",
+   "authors": [
+    "Juntao Xu",
+    "Qichao Zhao",
+    "Zihan Wang",
+    "Ruicheng Zhang",
+    "Zhouyang Jiang",
+    "Hoi Fan Au",
+    "Xinyu Wang"
+   ],
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2612.43236",
+   "pdf": "https://arxiv.org/pdf/2612.43236",
+   "summary": "CAPS is a bounded, zero-sum length-shaping operator for RL with verifiable rewards that uses a capped minimum-KL projection, letting target probability leave failed rollouts but never move into them, together with a scale-invariant budget controller. On six math benchmarks with 1.5B and 7B R1-distilled models, it cuts tokens by 53% and reaches 58.2% accuracy at 1.5B while matching the 7B base at 68.5%. It offers a way to shorten long failed reasoning without rewarding surrender, with under 0.1% advantage-computation overhead."
+  },
+  {
+   "id": "2612.45020",
+   "title": "HAREES: Harness Optimization for On-Device Reasoning Models",
+   "authors": [
+    "Kenan Alkiek",
+    "Moontae Lee",
+    "David Jurgens",
+    "Vinod Vydiswaran"
+   ],
+   "categories": [
+    "cs.AI"
+   ],
+   "url": "https://arxiv.org/abs/2612.45020",
+   "pdf": "https://arxiv.org/pdf/2612.45020",
+   "summary": "HAREES treats latency as a shared budget for a frozen small reasoning model and uses classifiers on hidden states to decide such things as whether and how long to think. It matches full-thinking accuracy 2.8 times faster on average, compared with at most 1.4 times for the evaluated prior methods, and is 6–8 points more accurate than them at equal mean latency. This is relevant to efficient test-time reasoning on consumer hardware."
+  },
+  {
+   "id": "2612.44839",
+   "title": "Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries",
+   "authors": [
+    "Yiderigun Borjigin",
+    "Christian J. Cyron",
+    "Roland Aydin"
+   ],
+   "categories": [
+    "cs.CL",
+    "cs.AI"
+   ],
+   "url": "https://arxiv.org/abs/2612.44839",
+   "pdf": "https://arxiv.org/pdf/2612.44839",
+   "summary": "The study varies what open-weight models see when retrying math, multiple-choice and logic problems after a verifier rejects an answer. Reasoning models fix 27% of wrong attempts when shown only the final response and verdict, but 8% when prior reasoning is added, although that reasoning helps preserve correct answers that were wrongly rejected. Because most rejections by the tested verifiers are right, the authors recommend leaving reasoning out of retry prompts."
+  },
+  {
+   "id": "2612.43063",
+   "title": "Adaptive Diversity-Based Allocation for Reasoning",
+   "authors": [
+    "Aniket Anil Wagde",
+    "Aadirupa Saha",
+    "Branislav Kveton"
+   ],
+   "categories": [
+    "cs.AI",
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2612.43063",
+   "pdf": "https://arxiv.org/pdf/2612.43063",
+   "summary": "This work allocates reasoning paths across prompts in proportion to reasoning diversity, using multi-armed-bandit ideas and Neyman allocation on reasoning embeddings to estimate and optimize it adaptively. Across 10 reasoning problems and two LLMs, it gives more paths to prompts requiring more diverse reasoning, as measured by common diversity metrics. It is relevant to multi-chain test-time compute allocation; the abstract reports no accuracy gains."
+  },
+  {
+   "id": "2612.41943",
+   "title": "Same Math, Different Paths? How Training Data Shapes Reasoning",
+   "authors": [
+    "Xinshuai Guo",
+    "Jiayi Kuang",
+    "Yinghui Li",
+    "Haojing Huang",
+    "Zheng Xie",
+    "Hai-Tao Zheng"
+   ],
+   "categories": [
+    "cs.AI",
+    "cs.CL"
+   ],
+   "url": "https://arxiv.org/abs/2612.41943",
+   "pdf": "https://arxiv.org/pdf/2612.41943",
+   "summary": "This work studies how the domain source of supervised fine-tuning (SFT) data affects later RL gains in a target math domain, using two-stage SFT and GRPO experiments on field-atomic datasets and analyzing reasoning traces with ThinkARM's eight behavior categories. Cross-domain SFT can outperform domain-aligned SFT after GRPO, and the reasoning transitions linked to correct answers vary with domain capability and training composition. This suggests reasoning behaviors can guide data selection at different post-training stages, which is relevant to understanding how LLM chain-of-thought reasoning is shaped."
+  }
+ ]
+}
