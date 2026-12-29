@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: write           # starts the daily digest when its own schedule was missed
 
 concurrency:
   group: todo
@@ -38,3 +39,17 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           PLANNER_TOKEN: ${{ secrets.PLANNER_TOKEN }}
+
+      - name: Start today's digest if it is late
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          today=$(TZ=America/Chicago date +%F)
+          hour=$(TZ=America/Chicago date +%-H)
+          if [ "$hour" -lt 9 ] || [ "$hour" -ge 22 ] || [ "$(cat last_sent.txt 2>/dev/null)" = "$today" ]; then exit 0; fi
+          # Stop after three failures in a day, and never start a second one next to a running digest
+          failed=$(gh run list --workflow digest.yml --status failure --created ">=$today" --json databaseId -q length)
+          active=$(gh run list --workflow digest.yml -L 10 --json status -q '[.[] | select(.status != "completed")] | length')
+          if [ "$failed" -lt 3 ] && [ "$active" -eq 0 ]; then gh workflow run digest.yml --ref main -f auto=true; fi

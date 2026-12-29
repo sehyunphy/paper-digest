@@ -2,11 +2,16 @@ name: Daily digest
 
 on:
   schedule:
-    # Weekdays (Mon-Fri) at 9:07 AM Chicago time. GitHub handles daylight saving automatically.
-    # Avoid minute 0: GitHub's scheduler is busiest at the top of the hour, so runs there get delayed more.
-    - cron: "0 9 * * *"
+    # Every day from 9:02 AM Chicago time. GitHub can delay or drop scheduled runs, so there are several
+    # tries. The first one that starts sends the digest and the rest stop at the check below.
+    - cron: "2,17,32,47 9-11 * * *"
       timezone: "America/Chicago"
-  workflow_dispatch: {}   # adds a manual "Run workflow" button in the Actions tab
+  workflow_dispatch:      # adds a manual "Run workflow" button in the Actions tab, which always sends
+    inputs:
+      auto:
+        description: "Skip if today's digest was already sent"
+        type: boolean
+        default: false
 
 permissions:
   contents: write         # needed to commit seen.json and the digest archive back to the repository
@@ -19,34 +24,56 @@ jobs:
   digest:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      send: ${{ steps.check.outputs.send }}
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main        # the newest state, also when this run waited behind another one
+
+      - name: Check whether today's digest was sent
+        id: check
+        env:
+          AUTO: ${{ github.event_name == 'schedule' || inputs.auto }}
+        run: |
+          if [ "$AUTO" = true ] && [ "$(cat last_sent.txt 2>/dev/null)" = "$(TZ=America/Chicago date +%F)" ]; then
+            echo "Already sent today."
+            echo "send=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "send=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.send == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install dependencies
+        if: steps.check.outputs.send == 'true'
         run: pip install -r requirements.txt
 
       - name: Run digest
+        if: steps.check.outputs.send == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           PLANNER_TOKEN: ${{ secrets.PLANNER_TOKEN }}   # private to-do list
           HOMEPAGE_ENABLED: ${{ secrets.HOMEPAGE_TOKEN != '' || secrets.SITE_TOKEN != '' }}   # adds homepage links to the email
-        run: python paper_digest.py
+        run: |
+          python paper_digest.py
+          TZ=America/Chicago date +%F > last_sent.txt
 
       - name: Save state and archive
+        if: steps.check.outputs.send == 'true'
         # seen.json lets the next run skip papers it already scored; site/data holds the homepage archive
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tracking.json seen.json fellowship_state.json site/data
+          git add last_sent.txt tracking.json seen.json fellowship_state.json site/data
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update seen papers and digest archive"
           for attempt in 1 2 3; do
@@ -59,6 +86,7 @@ jobs:
 
   publish:
     needs: digest
+    if: needs.digest.outputs.send == 'true'
     permissions:
       contents: read
     uses: ./.github/workflows/publish.yml
