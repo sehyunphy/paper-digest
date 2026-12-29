@@ -240,7 +240,7 @@ Blue is the application window, orange is due within 30 days, and pale dashed ba
 - **Requirements**: Full-time faculty, research staff, graduate students and postdocs at accredited research institutions.
 - **Fit**: Eligible · PhD students at accredited institutions qualify. No nationality limit is stated on the page.
 - **Award**: Amazon Web Services (AWS) · Up to $5,000 in AWS credits for students
-- [Set deadline](https://github.com/sehyunphy/paper-digest/issues/new?title=%5Bfellowship%5D+Set+deadline+AWS+Cloud+Credit+for+Research&body=Select+%2A%2ACreate%2A%2A+to+apply+this+change.+It+takes+effect+from+the+next+digest.%0A%60%60%60json%0A%7B%0A++%22action%22%3A+%22set_deadline%22%2C%0A++%22id%22%3A+%22f91d4d0509%22%2C%0A++%22opens%22%3A+%22%22%2C%0A++%22deadline%22%3A+%22YYYY-MM-DD%22%0A%7D%0A%60%60%60%0A) · [Remove](https://github.com/sehyunphy/paper-digest/issues/new?title=%5Bfellowship%5D+Remove+AWS+Cloud+Credit+for+Research&body=Select+%2A%2ACreate%2A%2A+to+apply+this+change.+It+takes+effect+from+the+next+digest.%0A%60%60%60json%0A%7B%0A++%22action%22%3A+%22remove%22%2C%0A++%22id%22%3A+%22f91d4d0509%22%0A%7D%0A%60%60%60%0A)
+- [Set deadline](https://github.com/sehyunphy/paper-digest/issues/new?title=%5Bfellowship%5D+Set+deadline+AWS+Cloud+Credit+for+Research&body=Select+%2A%2ACreate%2A%2A+to+apply+this+change.+It+takes+effect+from+the+next+digest.%0A%60%60%60json%0A%7B%0A++%22action%22%3A+%22set_deadline%22%2C%0A++%22id%22%3A+%22f91d4d0509%22%2C%0A++%22opens%22%3A+%22%22%2C%0A++%22deadline%22%3A+%22YYYY-MM-DD%22%0A%7D%0A%60%60%60%0A) · [Remove](https://github.com/sehyunphy/paper-digest/issues/new?title=%5Bfellowship%5D+Remove+AWS+Cloud+Credit+for+Research&body=Select+%2A%2ACreate%2A%2A+to+apply+this+change.+It+takes+effect+from+the+next+digest.%0A%60%60%60json%0A%7B%0A++%22action%22%3A+%22remove%22%2C%0A++%22id%22%3A+%22f91d4d0509%22%0A%7D%0A%60%60%60%0A) · Page checked 2026-12-28
 
 ### Rolling · [G-Research Early Career Grant](https://www.gresearch.com/nextgen/grants/)
 - **Dates**: Rolling (Reviewed on the last Thursday of each month)
@@ -289,6 +289,14 @@ Blue is the application window, orange is due within 30 days, and pale dashed ba
 - **Fit**: Check · Focused on AI safety, so spectroscopy analysis alone is a weak fit. Credits, not cash.
 - **Award**: OpenAI · Up to $1,000 in API credits
 - [Set deadline](https://github.com/sehyunphy/paper-digest/issues/new?title=%5Bfellowship%5D+Set+deadline+OpenAI+Researcher+Access+Program&body=Select+%2A%2ACreate%2A%2A+to+apply+this+change.+It+takes+effect+from+the+next+digest.%0A%60%60%60json%0A%7B%0A++%22action%22%3A+%22set_deadline%22%2C%0A++%22id%22%3A+%22f81df0724a%22%2C%0A++%22opens%22%3A+%22%22%2C%0A++%22deadline%22%3A+%22YYYY-MM-DD%22%0A%7D%0A%60%60%60%0A) · [Remove](https://github.com/sehyunphy/paper-digest/issues/new?title=%5Bfellowship%5D+Remove+OpenAI+Researcher+Access+Program&body=Select+%2A%2ACreate%2A%2A+to+apply+this+change.+It+takes+effect+from+the+next+digest.%0A%60%60%60json%0A%7B%0A++%22action%22%3A+%22remove%22%2C%0A++%22id%22%3A+%22f81df0724a%22%0A%7D%0A%60%60%60%0A) · Page checked 2026-12-28
+
+### Date TBA · [Quad Fellowship](https://www.quadfellowship.org/)
+- **Dates**: Date TBA
+- **Recommendation**: Not stated
+- **Requirements**: The page describes a scholarship for the next generation of scientists and technologists but states no specific eligibility rules.
+- **Fit**: Check · The page does not say whether Korean citizens or first-year PhD students may apply; verify the official eligibility rules.
+- **Award**: Initiative of the governments of Australia, India, Japan, and the United States; administered by the Institute of International Education (IIE)
+- [Set deadline](https://github.com/sehyunphy/paper-digest/issues/new?title=%5Bfellowship%5D+Set+deadline+Quad+Fellowship&body=Select+%2A%2ACreate%2A%2A+to+apply+this+change.+It+takes+effect+from+the+next+digest.%0A%60%60%60json%0A%7B%0A++%22action%22%3A+%22set_deadline%22%2C%0A++%22id%22%3A+%22f5889bbf2b%22%2C%0A++%22opens%22%3A+%22%22%2C%0A++%22deadline%22%3A+%22YYYY-MM-DD%22%0A%7D%0A%60%60%60%0A) · [Remove](https://github.com/sehyunphy/paper-digest/issues/new?title=%5Bfellowship%5D+Remove+Quad+Fellowship&body=Select+%2A%2ACreate%2A%2A+to+apply+this+change.+It+takes+effect+from+the+next+digest.%0A%60%60%60json%0A%7B%0A++%22action%22%3A+%22remove%22%2C%0A++%22id%22%3A+%22f5889bbf2b%22%0A%7D%0A%60%60%60%0A)
 
 ## Checked, but not open to you now
 

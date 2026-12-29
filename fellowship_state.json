@@ -1,5 +1,26 @@
 {
  "found": {
+  "f5889bbf2b": {
+   "added": "2026-12-28",
+   "amount": "",
+   "annual": true,
+   "deadline": null,
+   "deadline_basis": "",
+   "deadline_status": "unknown",
+   "eligibility": "The page describes a scholarship for the next generation of scientists and technologists but states no specific eligibility rules.",
+   "fit": "check",
+   "fit_reason": "The page does not say whether Korean citizens or first-year PhD students may apply; verify the official eligibility rules.",
+   "id": "f5889bbf2b",
+   "letters": null,
+   "letters_note": "",
+   "locked": false,
+   "name": "Quad Fellowship",
+   "opens": null,
+   "repeats": [],
+   "source": "quantum science PhD fellowship open to international students",
+   "sponsor": "Initiative of the governments of Australia, India, Japan, and the United States; administered by the Institute of International Education (IIE)",
+   "url": "https://www.quadfellowship.org/"
+  },
   "f91d4d0509": {
    "added": "2026-12-28",
    "amount": "Up to $5,000 in AWS credits for students",
@@ -67,7 +88,7 @@
    "error": "HTTPError"
   },
   "f5f2c807d2": {
-   "error": "ValueError"
+   "error": "ConnectionError"
   },
   "f609ab3006": {
    "error": "HTTPError"
@@ -102,6 +123,10 @@
   },
   "f89bc94ebe": {
    "hash": "ca41c354d87b80ff6d50",
+   "ok": "2026-12-28"
+  },
+  "f91d4d0509": {
+   "hash": "e969fff18adfb846b7a8",
    "ok": "2026-12-28"
   },
   "f96b4e09d3": {
@@ -147,8 +172,9 @@
    "ok": "2026-12-28"
   },
   "feb0f72bfa": {
-   "hash": "a6e44d61a5beba5abb36",
-   "ok": "2026-12-28"
+   "hash": "e5bc5b2f05b5c07b8a51",
+   "ok": "2026-12-28",
+   "read": "2026-12-28"
   },
   "ff6db60eb4": {
    "hash": "9384b80df5931fd2a773",
@@ -157,6 +183,7 @@
  },
  "searched": {
   "Korean graduate student scholarship in the US": "2026-12-28",
-  "condensed matter physics graduate student travel award": "2026-12-28"
+  "condensed matter physics graduate student travel award": "2026-12-28",
+  "quantum science PhD fellowship open to international students": "2026-12-28"
  }
 }
