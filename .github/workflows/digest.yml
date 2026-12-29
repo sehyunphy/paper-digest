@@ -1,4 +1,4 @@
-name: Daily paper digest
+name: Daily digest
 
 on:
   schedule:
@@ -37,6 +37,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          PLANNER_TOKEN: ${{ secrets.PLANNER_TOKEN }}   # private to-do list
           HOMEPAGE_ENABLED: ${{ secrets.HOMEPAGE_TOKEN != '' || secrets.SITE_TOKEN != '' }}   # adds homepage links to the email
         run: python paper_digest.py
 

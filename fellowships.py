@@ -179,7 +179,7 @@ def current(book: dict, state: dict, today: str) -> list[dict]:
                     p["deadline"] = add_year(p["deadline"])
                     p["opens"] = add_year(p["opens"]) if p["opens"] else None
                 p["deadline_status"] = "estimated"
-                p["deadline_basis"] = f"지난 마감 {past} 기준 예상"
+                p["deadline_basis"] = f"Projected from the {past} deadline"
             else:
                 p["closed"] = True
         p["days"] = (date.fromisoformat(p["deadline"]) - date.fromisoformat(today)).days if p["deadline"] else None
@@ -260,7 +260,7 @@ def read_program(client, cfg: dict, profile: str, url: str, text: str, today: st
             "stated (0 only if the page says none are needed). Dates are YYYY-MM-DD. deadline is the next or most "
             "recent application deadline for a PhD student; deadline_quote is the exact text of the page stating "
             "it, copied character for character including the year. is_program is false for news, login, error or "
-            "listing pages. Write eligibility, fit_reason and letters_note as one or two short Korean sentences. "
+            "listing pages. Write every field in English, translating Korean pages except deadline_quote. Keep eligibility, fit_reason and letters_note to one or two short sentences. "
             "fit: eligible only when the stated rules clearly allow this applicant, ineligible when they clearly "
             f"exclude them, otherwise check. Today is {today}.\nApplicant: {profile}"
         ),
@@ -406,22 +406,22 @@ WINDOW, SOON, GUESS, TRACK = "#5b7fe0", "#ea632a", "#b9c6e8", "#e8eaf2"
 
 def dday(p: dict) -> str:
     if p["closed"]:
-        return "마감"
+        return "Closed"
     if p["days"] is None:
-        return "상시" if p["deadline_status"] == "rolling" else "일정 미정"
+        return "Rolling" if p["deadline_status"] == "rolling" else "Date TBA"
     return "D-DAY" if p["days"] == 0 else f'D-{p["days"]}'
 
 
 def when(p: dict) -> str:
     if not p["deadline"]:
         return dday(p)
-    return p["deadline"] + (" 예상" if p["deadline_status"] == "estimated" else "")
+    return p["deadline"] + (" (est.)" if p["deadline_status"] == "estimated" else "")
 
 
 def letters(p: dict) -> str:
     if p["letters"] is None:
-        return "추천서 확인 필요"
-    return f'추천서 {p["letters"]}통' if p["letters"] else "추천서 불필요"
+        return "Letters: not stated"
+    return f'{p["letters"]} letter{"s" if p["letters"] > 1 else ""}' if p["letters"] else "No letters"
 
 
 def color(p: dict) -> str:
@@ -442,7 +442,7 @@ def months(today: str) -> list[tuple[float, str]]:
     y, m, out = first.year, first.month, []
     for _ in range(12):
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-        out.append(((date(y, m, 1) - first).days / AXIS_DAYS, f"{m}월"))
+        out.append(((date(y, m, 1) - first).days / AXIS_DAYS, f"{date(y, m, 1):%b}"))
     return [x for x in out if 0.02 < x[0] < 0.985]
 
 
@@ -459,17 +459,17 @@ def email_html(rows: list[dict], today: str, repo: str | None, limit: int = 8) -
 
     soon = upcoming(rows)
     out = [
-        '<section lang="ko" style="margin:22px 0;padding:16px;border:1px solid #dae1ed;border-radius:10px">'
-        '<b style="font-size:17px">Fellowship 마감 일정</b>'
-        '<div style="font-size:12px;color:#617087;margin:4px 0 10px">막대는 오늘부터 12개월. 파랑 접수 기간, 주황 30일 이내, 연한 색 예상 날짜. 시작일을 모르면 오늘부터 표시.</div>'
+        '<section style="margin:22px 0;padding:16px;border:1px solid #dae1ed;border-radius:10px">'
+        '<b style="font-size:17px">Fellowship deadlines</b>'
+        '<div style="font-size:12px;color:#617087;margin:4px 0 10px">Each bar covers the next 12 months. Blue: application window. Orange: due within 30 days. Pale: estimated from the last cycle. Bars start today when the opening date is unknown.</div>'
     ]
     for p in rows:
         if p["change"]:
-            out.append(f'<div style="font-size:13px;color:#934510">일정 변경: {escape(p["name"])} → {escape(p["change"]["to"])}</div>')
+            out.append(f'<div style="font-size:13px;color:#934510">Date changed: {escape(p["name"])} → {escape(p["change"]["to"])}</div>')
         elif p["is_new"]:
-            out.append(f'<div style="font-size:13px;color:#245dde">새로 찾음: {escape(p["name"])} ({escape(when(p))})</div>')
+            out.append(f'<div style="font-size:13px;color:#245dde">New: {escape(p["name"])} ({escape(when(p))})</div>')
     if not soon:
-        out.append('<p style="font-size:14px">12개월 안에 날짜가 정해진 프로그램이 없습니다.</p>')
+        out.append('<p style="font-size:14px">No dated programs in the next 12 months.</p>')
     cell = lambda w, c: f'<td width="{w:.1f}%" bgcolor="{c}" style="height:9px;font-size:1px;line-height:9px;padding:0">&nbsp;</td>' if w >= 0.1 else ""
     for p in soon[:limit]:
         a, b = span(p, today)
@@ -478,35 +478,35 @@ def email_html(rows: list[dict], today: str, repo: str | None, limit: int = 8) -
             f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;margin:4px 0"><tr>{cell(a*100, TRACK)}{cell((b-a)*100, color(p))}{cell((1-b)*100, TRACK)}</tr></table>'
             f'<div style="font-size:12px;color:#48546a">{escape(when(p))} · {escape(letters(p))}'
             + (f' · {escape(p["amount"])}' if p["amount"] else "")
-            + (" · 자격 확인 필요" if p["fit"] == "check" else "")
+            + (" · Check eligibility" if p["fit"] == "check" else "")
             + "</div>"
         )
     rest = sum(p["fit"] != "ineligible" and not p["closed"] for p in rows) - len(soon[:limit])
     if repo:
         out.append(
             '<p style="font-size:14px;margin:16px 0 0">'
-            + href(private_url(repo, "fellowships.md"), f"지원 요건과 전체 일정 (외 {rest}개)")
+            + href(private_url(repo, "fellowships.md"), f"Requirements and full timeline ({rest} more)")
             + "　"
-            + href(add_url(repo), "+ 사이트 주소·키워드 추가")
+            + href(add_url(repo), "+ Add a site or keyword")
             + "</p>"
         )
     return "".join(out) + "</section>"
 
 
 def text_lines(rows: list[dict], limit: int = 8) -> list[str]:
-    return ["Fellowship 마감 일정"] + [
+    return ["Fellowship deadlines"] + [
         f'{dday(p)} · {p["name"]} · {when(p)} · {letters(p)} {p["url"]}' for p in upcoming(rows)[:limit]
     ]
 
 
 def timeline_svg(rows: list[dict], today: str) -> str:
-    soon, left, width, step = upcoming(rows), 330, 560, 26
+    soon, left, width, step = upcoming(rows), 330, 530, 26
     height = 66 + step * len(soon)
     clip = lambda s, n: s if len(s) <= n else s[: n - 1] + "…"
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {height}" font-family="Arial,\'Malgun Gothic\',\'Apple SD Gothic Neo\',sans-serif" font-size="12">'
         f'<rect width="1000" height="{height}" fill="#ffffff"/>'
-        f'<text x="{left}" y="20" fill="#ea632a" font-weight="bold">오늘 {today}</text>'
+        f'<text x="{left}" y="20" fill="#ea632a" font-weight="bold">Today {today}</text>'
     ]
     for frac, label in months(today):
         x = left + frac * width
@@ -520,7 +520,7 @@ def timeline_svg(rows: list[dict], today: str) -> str:
         out.append(
             f'<text x="{left-12}" y="{y+13}" fill="#17243a" text-anchor="end">{escape(clip(p["name"], 48))}</text>'
             f'<rect x="{left+a*width:.1f}" y="{y+3}" width="{(b-a)*width:.1f}" height="13" rx="3" fill="{color(p)}"{dash}/>'
-            f'<text x="{left+width+10}" y="{y+13}" fill="#35455d">{dday(p)} · {p["deadline"][5:]}{" 예상" if p["deadline_status"] == "estimated" else ""}</text>'
+            f'<text x="{left+width+10}" y="{y+13}" fill="#35455d">{dday(p)} · {p["deadline"][5:]}{" (est.)" if p["deadline_status"] == "estimated" else ""}</text>'
         )
     out.append(f'<line x1="{left}" x2="{left}" y1="26" y2="{height-14}" stroke="#ea632a" stroke-width="2"/></svg>')
     return "".join(out)
@@ -545,40 +545,40 @@ def render_page(book: dict, rows: list[dict], today: str, repo: str) -> None:
             repo, f'{PREFIX} Set deadline {p["name"][:60]}',
             {"action": "set_deadline", "id": p["id"], "opens": p["opens"] or "", "deadline": p["deadline"] or "YYYY-MM-DD"},
         )
-        fit = {"eligible": "지원 가능", "check": "확인 필요", "ineligible": "지원 불가"}[p["fit"]]
-        checked = "자동 확인 불가, 사이트에서 직접 확인" if p["unreadable"] else f'페이지 확인 {p["checked"]}' if p["checked"] else ""
+        fit = {"eligible": "Eligible", "check": "Check", "ineligible": "Not eligible"}[p["fit"]]
+        checked = "Cannot be checked automatically, see the site" if p["unreadable"] else f'Page checked {p["checked"]}' if p["checked"] else ""
         lines = [
             f'### {dday(p)} · {md_link(p["name"], p["url"])}',
-            f'- **일정**: {(p["opens"] + " ~ ") if p["opens"] else ""}{when(p)}' + (f' ({md(p["deadline_basis"])})' if p["deadline_basis"] else ""),
-            f'- **추천서**: {letters(p).removeprefix("추천서 ")}' + (f' · {md(p["letters_note"])}' if p["letters_note"] else ""),
-            f'- **지원 요건**: {md(p["eligibility"] or "확인 필요")}',
-            f'- **내 조건**: {fit}' + (f' · {md(p["fit_reason"])}' if p["fit_reason"] else ""),
+            f'- **Dates**: {(p["opens"] + " ~ ") if p["opens"] else ""}{when(p)}' + (f' ({md(p["deadline_basis"])})' if p["deadline_basis"] else ""),
+            f'- **Recommendation**: {letters(p).removeprefix("Letters: ").capitalize()}' + (f' · {md(p["letters_note"])}' if p["letters_note"] else ""),
+            f'- **Requirements**: {md(p["eligibility"] or "See the site")}',
+            f'- **Fit**: {fit}' + (f' · {md(p["fit_reason"])}' if p["fit_reason"] else ""),
         ]
         if p["amount"] or p["sponsor"]:
-            lines.append("- **지원 내용**: " + " · ".join(md(x) for x in (p["sponsor"], p["amount"]) if x))
-        lines.append(f"- {md_link('마감일 수정', dated)} · {md_link('목록에서 제거', remove)}" + (f" · {checked}" if checked else ""))
+            lines.append("- **Award**: " + " · ".join(md(x) for x in (p["sponsor"], p["amount"]) if x))
+        lines.append(f"- {md_link('Set deadline', dated)} · {md_link('Remove', remove)}" + (f" · {checked}" if checked else ""))
         return "\n".join(lines)
 
     soon = upcoming(rows)
     ids = {p["id"] for p in soon}
     other = [p for p in rows if p["id"] not in ids and p["fit"] != "ineligible" and not p["closed"]]
     out = [
-        "# Fellowship 일정",
-        f"{today} 기준. **{md_link('+ 사이트 주소나 키워드 추가', add_url(repo))}** · {md_link('파일 직접 편집', f'https://github.com/{repo}/edit/main/fellowships.yaml')} · [논문 키워드](keywords.md)",
-        "![마감 타임라인](fellowships-timeline.svg)",
-        "파랑은 접수 기간, 주황은 마감 30일 이내, 연한 점선은 지난 회차로 예상한 날짜입니다. 시작일을 모르는 곳은 막대가 오늘부터 시작하므로, 이미 접수 중이라는 뜻은 아닙니다.",
-        "## 12개월 안에 마감",
-        *([entry(p) for p in soon] or ["없음"]),
-        "## 상시 접수·일정 미정",
-        *([entry(p) for p in other] or ["없음"]),
-        "## 확인했지만 지금은 지원할 수 없는 곳",
-        "\n".join(f'- {md_link(p["name"], p["url"])}: {md(p["fit_reason"])}' for p in rows if p["fit"] == "ineligible") or "없음",
-        "## 자동 검색 키워드",
-        "키워드마다 매주 한 번 새 프로그램을 찾습니다.",
+        "# Fellowship timeline",
+        f"As of {today}. **{md_link('+ Add a site or keyword', add_url(repo))}** · {md_link('Edit the file', f'https://github.com/{repo}/edit/main/fellowships.yaml')} · [Paper keywords](keywords.md)",
+        "![Deadline timeline](fellowships-timeline.svg)",
+        "Blue is the application window, orange is due within 30 days, and pale dashed bars are estimated from the last cycle. When the opening date is unknown the bar starts today, which does not mean applications are open.",
+        "## Due within 12 months",
+        *([entry(p) for p in soon] or ["None"]),
+        "## Rolling or date to be announced",
+        *([entry(p) for p in other] or ["None"]),
+        "## Checked, but not open to you now",
+        "\n".join(f'- {md_link(p["name"], p["url"])}: {md(p["fit_reason"])}' for p in rows if p["fit"] == "ineligible") or "None",
+        "## Search keywords",
+        "Each keyword is searched once a week for new programs.",
         "\n".join(
-            f"- {md(k)} · {md_link('제거', issue_url(repo, f'{PREFIX} Remove keyword', {'action': 'remove_keyword', 'keyword': k}))}"
+            f"- {md(k)} · {md_link('Remove', issue_url(repo, f'{PREFIX} Remove keyword', {'action': 'remove_keyword', 'keyword': k}))}"
             for k in book["keywords"]
-        ) or "없음",
+        ) or "None",
     ]
     (PAGES / "fellowships.md").write_text("\n\n".join(out) + "\n", encoding="utf-8")
 
@@ -613,7 +613,7 @@ def parse_form(body: str) -> dict:
     out = {}
     for label, value in zip(parts[1::2], parts[2::2]):
         value = value.strip()
-        key = "items" if "키워드" in label else "name" if "이름" in label else "deadline" if "마감" in label else None
+        key = "items" if "keyword" in label.lower() else "name" if "Name" in label else "deadline" if "Deadline" in label else None
         if key and value != "_No response_":
             out[key] = value
     return out
@@ -626,37 +626,37 @@ def apply(body: str, client, cfg: dict, today: str) -> tuple[dict, str]:
         action = req.get("action")
         if action == "remove_keyword":
             if req.get("keyword") not in book["keywords"]:
-                raise TopicError("이미 없는 키워드입니다.")
+                raise TopicError("That keyword is not on the list.")
             book["keywords"].remove(req["keyword"])
-            return book, f'키워드 **{md(req["keyword"])}** 를 제거했습니다.\n'
+            return book, f'Removed the keyword **{md(req["keyword"])}**.\n'
         row = next((p for p in current(book, state, today) if p["id"] == req.get("id")), None)
         if not row:
-            raise TopicError("목록에 없는 프로그램입니다.")
+            raise TopicError("That program is not on the list.")
         if action == "remove":
             book["programs"] = [p for p in book["programs"] if p["id"] != row["id"]]
             book["dismissed"].append(row["id"])
-            return book, f'**{md(row["name"])}** 을(를) 제거했습니다. 자동 검색에서도 다시 추가되지 않습니다.\n'
+            return book, f'Removed **{md(row["name"])}**. Searches will not add it again.\n'
         if action == "set_deadline":
             deadline, opens = iso(req.get("deadline")), iso(req.get("opens"))
             if not deadline or (opens and opens > deadline):
-                raise TopicError("마감일을 YYYY-MM-DD로 적어 주세요. 시작일은 마감일보다 빨라야 합니다.")
-            edited = normalize(dict(row, opens=opens, deadline=deadline, deadline_status="confirmed", deadline_basis="직접 입력", locked=True))
+                raise TopicError("Enter the deadline as YYYY-MM-DD. The opening date must come before it.")
+            edited = normalize(dict(row, opens=opens, deadline=deadline, deadline_status="confirmed", deadline_basis="Set by you", locked=True))
             book["programs"] = [p for p in book["programs"] if p["id"] != row["id"]] + [edited]
-            return book, f'**{md(row["name"])}** 마감일을 {deadline}(으)로 저장했습니다. 자동 업데이트로 바뀌지 않습니다.\n'
-        raise TopicError("알 수 없는 요청입니다.")
+            return book, f'Saved {deadline} as the deadline for **{md(row["name"])}**. The daily check will not change it.\n'
+        raise TopicError("Unknown request.")
 
     form = parse_form(body)
     items = list(dict.fromkeys(x.strip(" -*\t") for x in form.get("items", "").splitlines() if x.strip(" -*\t")))
     if not items:
-        raise TopicError("사이트 주소나 키워드를 한 줄에 하나씩 적어 주세요.")
+        raise TopicError("Enter site addresses or keywords, one per line.")
     if len(items) > 10:
-        raise TopicError("한 번에 10개까지 추가할 수 있습니다.")
+        raise TopicError("Add at most 10 items at a time.")
     deadline = iso(form.get("deadline"))
     urls = [x for x in items if re.match(r"https?://", x, re.I)]
     if (deadline or form.get("name")) and len(items) != 1:
-        raise TopicError("이름이나 마감일은 항목을 하나만 추가할 때 적어 주세요.")
+        raise TopicError("Enter a name or deadline only when adding a single item.")
     if (deadline or form.get("name")) and not urls:
-        raise TopicError("이름과 마감일은 사이트 주소와 함께 적어 주세요.")
+        raise TopicError("A name or deadline needs a site address.")
     notes, have = [], {p["id"] for p in current(book, state, today)}
 
     def put(p):
@@ -664,15 +664,15 @@ def apply(body: str, client, cfg: dict, today: str) -> tuple[dict, str]:
         have.add(p["id"])
         book["dismissed"] = [x for x in book["dismissed"] if x != p["id"]]
         extra = f' · {md(p["eligibility"])}' if p["eligibility"] else ""
-        shown = p["deadline"] or {"rolling": "상시"}.get(p["deadline_status"], "일정 미정")
-        shown += " (예상)" if p["deadline_status"] == "estimated" else ""
+        shown = p["deadline"] or {"rolling": "Rolling"}.get(p["deadline_status"], "Date TBA")
+        shown += " (est.)" if p["deadline_status"] == "estimated" else ""
         notes.append(f'- {md_link(p["name"], p["url"])} · {shown} · {letters(p)}{extra}')
 
     for item in items:
         if item in urls:
             url = web_url(item)
             if make_id(url) in have:
-                notes.append(f"- 이미 있음: {url}")
+                notes.append(f"- Already on the list: {url}")
                 continue
             found = None
             try:
@@ -683,33 +683,33 @@ def apply(body: str, client, cfg: dict, today: str) -> tuple[dict, str]:
             if form.get("name"):
                 p["name"] = form["name"].splitlines()[0][:160]
             if deadline:
-                p.update(deadline=deadline, deadline_status="confirmed", deadline_basis="직접 입력", locked=True)
+                p.update(deadline=deadline, deadline_status="confirmed", deadline_basis="Set by you", locked=True)
                 if p["opens"] and p["opens"] > deadline:
                     p["opens"] = None
-            put(dict(p, source="직접 추가"))
+            put(dict(p, source="added by you"))
             if not found:
-                notes.append("  - 페이지에서 요건을 읽지 못했습니다. 사이트에서 직접 확인해 주세요.")
+                notes.append("  - The page could not be read. Check the requirements on the site.")
         else:
             if len(item) > 100:
-                raise TopicError("키워드는 100자까지입니다.")
+                raise TopicError("Keywords can have at most 100 characters.")
             if item.casefold() in (k.casefold() for k in book["keywords"]):
-                notes.append(f"- 이미 있는 키워드: {md(item)}")
+                notes.append(f"- Already a keyword: {md(item)}")
                 continue
             if len(book["keywords"]) >= 15:
-                raise TopicError("키워드는 15개까지입니다. 하나를 제거한 뒤 추가해 주세요.")
+                raise TopicError("The limit is 15 keywords. Remove one first.")
             book["keywords"].append(item)
-            notes.append(f"- 키워드 **{md(item)}** 추가, 매주 자동 검색")
+            notes.append(f"- Added the keyword **{md(item)}**, searched weekly")
             try:
                 known = [p["url"] for p in current(book, state, today)]
                 fresh = [p for p in discover(client, cfg, book, item, known, today) if p["id"] not in have]
                 for p in fresh:
                     put(p)
                 if not fresh:
-                    notes.append("  - 지금은 새로 찾은 프로그램이 없습니다.")
+                    notes.append("  - No new programs found this time.")
             except Exception as e:
                 log.warning("Search for %r failed: %s", item, e)
-                notes.append("  - 지금은 검색하지 못했습니다. 다음 자동 검색에서 다시 시도합니다.")
-    return book, "**Fellowship 목록을 업데이트했습니다.**\n\n" + "\n".join(notes) + "\n"
+                notes.append("  - The search failed. The next scheduled search will try again.")
+    return book, "**Fellowship list updated.**\n\n" + "\n".join(notes) + "\n"
 
 
 def main() -> int:
@@ -728,12 +728,12 @@ def main() -> int:
         try:
             book, message = apply(os.environ.get("ISSUE_BODY", ""), anthropic.Anthropic(max_retries=3), cfg, today)
         except TopicError as e:
-            Path(args.result).write_text(f"**추가하지 못했습니다.** {e}\n", encoding="utf-8")
+            Path(args.result).write_text(f"**Could not apply this request.** {e}\n", encoding="utf-8")
             print(e, file=sys.stderr)
             return 1
         save(book)
         if repo:
-            message += f"\n[전체 일정 보기](https://github.com/{repo}/blob/main/site/data/private-links/fellowships.md)\n"
+            message += f"\n[Open the full timeline](https://github.com/{repo}/blob/main/site/data/private-links/fellowships.md)\n"
         Path(args.result).write_text(message, encoding="utf-8")
     if repo:
         book = load()

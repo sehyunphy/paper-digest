@@ -1,12 +1,12 @@
-name: Fellowship 추가
-description: 관심 있는 fellowship 사이트 주소나 키워드를 추가합니다.
-title: "[fellowship] 추가"
+name: Add a fellowship
+description: Track a fellowship site or search keyword.
+title: "[fellowship] Add"
 body:
   - type: textarea
     id: items
     attributes:
-      label: 사이트 주소 또는 키워드
-      description: 한 줄에 하나씩, 10개까지. 주소는 마감일·요건·추천서를 읽어 목록에 넣고, 키워드는 바로 검색한 뒤 매주 다시 찾습니다.
+      label: Site addresses or keywords
+      description: One per line, up to 10. An address is read for its deadline, requirements and letters. A keyword is searched now and then weekly.
       placeholder: |
         https://www.example.org/fellowship
         superconductivity travel grant
@@ -15,11 +15,11 @@ body:
   - type: input
     id: name
     attributes:
-      label: 이름 (선택)
-      description: 주소를 하나만 추가할 때
+      label: Name (optional)
+      description: Only when adding a single address
   - type: input
     id: deadline
     attributes:
-      label: 마감일 (선택)
-      description: 직접 정할 때만. 주소를 하나만 추가할 때 YYYY-MM-DD
+      label: Deadline (optional)
+      description: YYYY-MM-DD. Only to set it yourself for a single address
       placeholder: "2027-03-31"

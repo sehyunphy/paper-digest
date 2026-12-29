@@ -62,6 +62,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ ! -s fellowship_result.md ]; then
-            echo "**추가하지 못했습니다.** Actions 로그에서 원인을 확인해 주세요." > fellowship_result.md
+            echo "**Could not apply this request.** Open the Actions log for this run to see why." > fellowship_result.md
           fi
           gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file fellowship_result.md
