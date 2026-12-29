@@ -31,8 +31,8 @@ The tests use mocks. A dry run calls the real APIs and may incur model charges. 
 ## Fellowships
 
 - The email shows the next eight deadlines on a 12-month bar that starts today. `site/data/private-links/fellowships.md` has the full timeline, requirements, recommendation letters and edit links. Both are rebuilt by every digest run.
-- To add one, open **Issues > New issue > Fellowship 추가** and enter site addresses or keywords, one per line. An address is read once for its deadline, eligibility and letters. A keyword is searched immediately and then weekly. Only issues from the repository owner are applied. You can also edit `fellowships.yaml`.
-- Every run fetches each official page. Claude reads a page only when its deadline or eligibility text changed, at most 8 pages a day and each page at most every 3 days. A date is marked confirmed only when the page contains the quoted date. Dates marked 예상 are projected from the previous cycle. Requirements are not rewritten automatically, so check the official page before applying.
-- Some sites block automated reading. Those entries say 자동 확인 불가 and keep their last known date. Set a deadline by hand with 마감일 수정.
+- To add one, open **Issues > New issue > Add a fellowship** and enter site addresses or keywords, one per line. An address is read once for its deadline, eligibility and letters. A keyword is searched immediately and then weekly. Only issues from the repository owner are applied. You can also edit `fellowships.yaml`.
+- Every run fetches each official page. Claude reads a page only when its deadline or eligibility text changed, at most 8 pages a day and each page at most every 3 days. A date is marked confirmed only when the page contains the quoted date. Dates marked (est.) are projected from the previous cycle. Requirements are not rewritten automatically, so check the official page before applying.
+- Some sites block automated reading. Those entries say they cannot be checked automatically and keep their last known date. Set a deadline by hand with Set deadline.
 - Page reads and searches use `claude.summary_model` and are billed to your API key. Web search has its own charge. Remove keywords to lower the cost.
 - `fellowships.yaml` and the timeline page are visible to anyone who can see this repository.

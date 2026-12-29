@@ -11,7 +11,7 @@ URL = "https://example.org/award"
 def page(**k):
     base = dict(
         is_program=True, name="Award", sponsor="S", amount="$1", opens="", deadline="2027-03-31",
-        deadline_quote="Apply by March 31, 2027", eligibility="대학원생", rolling=False, fit="eligible",
+        deadline_quote="Apply by March 31, 2027", eligibility="Graduate students", rolling=False, fit="eligible",
         fit_reason="", letters=2, letters_note="",
     )
     return {**base, **k}
@@ -97,17 +97,17 @@ class Tests(unittest.TestCase):
     def test_form(self):
         self.book()
         form = lambda items, name="_No response_", day="_No response_": (
-            f"### 사이트 주소 또는 키워드\n\n{items}\n\n### 이름 (선택)\n\n{name}\n\n### 마감일 (선택)\n\n{day}\n"
+            f"### Site addresses or keywords\n\n{items}\n\n### Name (optional)\n\n{name}\n\n### Deadline (optional)\n\n{day}\n"
         )
         with patch.object(f, "fetch_page", side_effect=OSError):
-            book, note = f.apply(form(URL, "내 장학금", "2027-05-01"), client(), {}, TODAY)
-        self.assertIn("요건을 읽지 못했습니다", note)
+            book, note = f.apply(form(URL, "My award", "2027-05-01"), client(), {}, TODAY)
+        self.assertIn("could not be read", note)
         f.save(book)
         row = self.rows()[0]
-        self.assertEqual((row["name"], row["deadline"], row["locked"]), ("내 장학금", "2027-05-01", True))
+        self.assertEqual((row["name"], row["deadline"], row["locked"]), ("My award", "2027-05-01", True))
         with patch.object(f, "fetch_page", return_value="Apply by March 31, 2027"):
             book, note = f.apply(form("laser\n" + URL), client("https://example.org/b", page(name="B")), {}, TODAY)
-        self.assertIn("이미 있음", note)
+        self.assertIn("Already on the list", note)
         self.assertEqual((book["keywords"], len(book["programs"])), (["laser"], 2))
         for bad in ("", "http://", "\n".join(f"k{i}" for i in range(11))):
             with self.assertRaises(f.TopicError):

@@ -12,70 +12,78 @@ keywords:
   - quantum science PhD fellowship open to international students
 dismissed: []
 programs:
-  - name: KSEA-KUSCO 대학원 장학금
+  - name: KSEA-KUSCO Graduate Scholarship
     sponsor: KSEA / KUSCO
     url: https://award.ksea.org/scholarships/scholarships-for-graduates
-    amount: $2,000 (20명)
+    amount: $2,000 (20 awards)
     deadline: '2027-03-31'
     deadline_status: estimated
-    deadline_basis: 2026년 마감 3월 31일 기준. 2026년 공고는 2월 19일
-    eligibility: 미국 대학에 재학 중인 한국계 과학·공학·의학 대학원생. 유료 KSEA 회원이어야 하고 기존 수혜자는 제외.
+    deadline_basis: Based on the March 31, 2026 deadline. The 2026 call was announced on February 19
+    eligibility: Science, engineering or medicine graduate students of Korean heritage enrolled in the
+      US. Paid KSEA membership required. Past recipients are excluded.
     fit: eligible
-    fit_reason: 재학생 대상이고 학년 제한 언급 없음. 지원 전 KSEA 가입 필요.
+    fit_reason: Open to enrolled students, and no year limit is stated. Join KSEA before applying.
     letters: 2
-    letters_note: 최소 1통은 대학 교수
-  - name: Korean Honor Scholarship (재미한인장학기금)
-    sponsor: 주미한국대사관 / 시카고 한국교육원
+    letters_note: At least one from a university professor
+  - name: Korean Honor Scholarship
+    sponsor: Embassy of Korea / Korean Education Center in Chicago
     url: https://www.chicagokec.org/post/2026-korean-honor-scholarship-khs-%EC%9E%AC%EB%AF%B8%ED%95%9C%EC%9D%B8%EC%9E%A5%ED%95%99%EA%B8%B0%EA%B8%88-%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EC%95%88%EB%82%B4
     amount: $1,500 / $3,000 / $5,000
     opens: '2027-04-27'
     deadline: '2027-06-25'
     deadline_status: estimated
-    deadline_basis: 2026년 접수 4월 27일~6월 26일 기준
-    eligibility: 미국 대학·대학원 full-time 한인 학생(유학생 포함). 직전 1년 성적 GPA 3.0/4.0 이상, 같은 과정에서 수혜 이력이 없어야 함.
+    deadline_basis: Based on the April 27 to June 26, 2026 window
+    eligibility: Full-time Korean students at US universities, international students included. GPA 3.0/4.0
+      over the past year and no earlier award at the same degree level.
     fit: eligible
-    fit_reason: 유학생과 대학원생 모두 대상. 2026 가을·2027 봄 성적이 필요.
+    fit_reason: Open to international and graduate students. Needs autumn 2026 and spring 2027 grades.
     letters: 1
-    letters_note: 소속 학교 교수
-  - name: KASF 중서부 지부 장학금
+    letters_note: From a professor at your university
+  - name: KASF Midwest Chapter Scholarship
     sponsor: Korean American Scholarship Foundation
     url: https://www.kasf.org/apply-mwrc/
-    amount: $500-$5,000 (KASF 전체 범위)
+    amount: $500-$5,000 (range across KASF)
     deadline: '2027-06-30'
     deadline_status: estimated
-    deadline_basis: KASF FAQ의 매년 6월 30일 기준
-    eligibility: 한국계이며 일리노이 등 중서부 학교의 full-time 학생. GPA 3.0 이상, 재정적 필요 입증.
+    deadline_basis: Based on the yearly June 30 deadline in the KASF FAQ
+    eligibility: Full-time students of Korean heritage at schools in Illinois and other Midwest states.
+      GPA 3.0 or higher and financial need.
     fit: eligible
-    fit_reason: 유학생 지원 가능. 재정적 필요를 심사하므로 stipend를 받는 박사과정생은 불리할 수 있음.
-    letters_note: 추천서는 필요하지만 공식 페이지에서 통수를 확인하지 못함
-  - name: KSEA 시카고랜드 지부 장학금
+    fit_reason: International students can apply. Financial need is judged, so a PhD stipend may count
+      against you.
+    letters_note: Letters are required, but the number was not found on the official page
+  - name: KSEA Chicagoland Chapter Scholarship
     sponsor: KSEA Chicagoland Chapter
     url: https://chicagoland.ksea.org/programs/scholarship
     deadline_status: unknown
-    eligibility: 현재 페이지는 시카고 지역 고등학교 졸업반과 학부생만 대상.
+    eligibility: The current page covers only high school seniors and undergraduates in the Chicago area.
     fit: check
-    fit_reason: 대학원생은 현재 대상이 아님. 대학원생 모집이 생기는지 페이지 변경을 확인하는 용도. 대학원생은 전국 KSEA-KUSCO 장학금에 지원.
+    fit_reason: Graduate students are not covered now. Tracked in case that changes. Graduate students
+      apply to the national KSEA-KUSCO scholarship.
     letters: 1
-  - name: UKC 2027 발표자 여비 지원
+  - name: UKC 2027 Presenter Travel Support
     sponsor: KSEA
     url: https://ukc2027.ksea.org/
-    amount: 최대 $400 (지난 회차)
+    amount: Up to $400 (last cycle)
     deadline: '2027-06-01'
     deadline_status: estimated
-    deadline_basis: UKC 2026 초록 마감 6월 1일 기준
-    eligibility: 구두·포스터 발표 제1저자이며 유료 KSEA 회원. UKC 2027은 8월 11-14일 라스베이거스.
+    deadline_basis: Based on the June 1 abstract deadline for UKC 2026
+    eligibility: First author of an oral or poster presentation with paid KSEA membership. UKC 2027 is
+      August 11-14 in Las Vegas.
     fit: check
-    fit_reason: 2027년 여비 지원은 아직 공지되지 않음.
+    fit_reason: Travel support for 2027 has not been announced.
   - name: G-Research Early Career Grant
     sponsor: G-Research
     url: https://www.gresearch.com/nextgen/grants/
-    amount: 최대 £2,000
+    amount: Up to £2,000
     deadline_status: rolling
-    deadline_basis: 매월 마지막 목요일 심사
-    eligibility: 미국·유럽·캐나다·브라질 대학에 등록된 물리·공학 등 정량 분야 대학원생. 학회 여비와 연구 장비 지원.
+    deadline_basis: Reviewed on the last Thursday of each month
+    eligibility: Graduate students in physics, engineering and other quantitative fields enrolled in the
+      US, Europe, Canada or Brazil. Covers conference travel and equipment.
     fit: eligible
-    fit_reason: 미국 대학 재학생이면 국적과 무관. 2027년 4월 APS Summit 여비로도 신청 가능.
-    letters_note: 추천서 언급 없음
+    fit_reason: Enrollment at a US university is enough, whatever your nationality. Could fund travel
+      to the April 2027 APS Summit.
+    letters_note: No mention of letters
   - name: APS Ovshinsky Student Travel Award (DMP)
     sponsor: APS Division of Materials Physics
     url: https://engage.aps.org/dmp/honors/prizes-awards/student-travel-awards
@@ -83,130 +91,138 @@ programs:
     opens: '2027-08-31'
     deadline: '2027-10-25'
     deadline_status: estimated
-    deadline_basis: 2027 Summit 회차 2026년 8월 31일~10월 25일 기준. 2028 Summit 대상
-    eligibility: DMP 후원 세션에 참가하는 학생. 성과 기준 선발.
+    deadline_basis: Based on the August 31 to October 25, 2026 window for the 2027 Summit. For the 2028
+      Summit
+    eligibility: Students taking part in DMP-sponsored sessions, selected on merit.
     fit: eligible
-    fit_reason: 국적 제한 언급 없음. DMP 세션으로 초록을 내야 함.
+    fit_reason: No nationality limit is mentioned. Submit your abstract to a DMP session.
     letters: 1
-    letters_note: 지도교수
+    letters_note: From your advisor
   - name: APS FGSA Travel Award
     sponsor: APS Forum on Graduate Student Affairs
     url: https://engage.aps.org/fgsa/honors/prizes-awards
-    amount: 최대 $1,000
+    amount: Up to $1,000
     opens: '2027-08-31'
     deadline: '2027-10-25'
     deadline_status: estimated
-    deadline_basis: 2027 Summit 회차 2026년 8월 31일~10월 25일 기준
-    eligibility: APS·FGSA 회원으로 Summit에서 발표하는 대학원생. First-Time 상은 첫 참가자만.
+    deadline_basis: Based on the August 31 to October 25, 2026 window for the 2027 Summit
+    eligibility: Graduate students presenting at the Summit who belong to APS and FGSA. The First-Time
+      award is for first attendees only.
     fit: eligible
-    fit_reason: 국적이 아니라 소속 기관 위치로 구분. 2027 Summit에 참가하면 First-Time 상은 불가.
+    fit_reason: Based on where your institution is, not nationality. Attending the 2027 Summit rules out
+      the First-Time award.
     letters: 0
-    letters_note: CV 2쪽, 목적진술서 1쪽
+    letters_note: 2-page CV and 1-page statement
   - name: APS FIP Distinguished Student Program
     sponsor: APS Forum on International Physics
     url: https://engage.aps.org/fip/honors/prizes-awards/ds-program
-    amount: 여비·숙박·등록비 환급
+    amount: Travel, lodging and registration
     deadline: '2027-10-25'
     deadline_status: estimated
-    deadline_basis: 2027 Summit 회차 2026년 10월 25일 기준
-    eligibility: 미국 시민이 아닌 대학원생으로 APS·FIP 회원이며 Summit 초록이 채택된 사람.
+    deadline_basis: Based on the October 25, 2026 deadline for the 2027 Summit
+    eligibility: Graduate students who are not US citizens, belong to APS and FIP, and have an accepted
+      Summit abstract.
     fit: eligible
-    fit_reason: 국제학생 대상. $2,500 Excellence Prize는 미국 밖 재학생만 가능.
+    fit_reason: Meant for international students. The $2,500 Excellence Prize is only for students outside
+      the US.
     letters: 1
-    letters_note: 최소 1통
+    letters_note: At least one
   - name: APS DCMP Graduate Student Travel Award
     sponsor: APS Division of Condensed Matter Physics
     url: https://engage.aps.org/dcmp/honors/prizes-awards/student-travel-awards
-    amount: 최대 $1,000
+    amount: Up to $1,000
     opens: '2027-10-01'
     deadline: '2027-11-08'
     deadline_status: estimated
-    deadline_basis: 2027 Summit 회차 2026년 10월 1일~11월 8일 기준
-    eligibility: DCMP 후원 세션에서 구두 발표하는 대학원생.
+    deadline_basis: Based on the October 1 to November 8, 2026 window for the 2027 Summit
+    eligibility: Graduate students giving a talk in a DCMP-sponsored session.
     fit: eligible
-    fit_reason: 연구 분야와 일치. 국적 제한 언급 없음.
-    letters_note: 지원 서한 필수, 통수 미기재
+    fit_reason: Matches your field. No nationality limit is mentioned.
+    letters_note: Support letters required, number not stated
   - name: APS Braslau Family Travel Grant
     sponsor: American Physical Society
     url: https://www.aps.org/funding-recognition/grant/braslau-family-travel-grant
-    amount: 등록비 면제 + 최대 $1,750
+    amount: Registration waiver + up to $1,750
     opens: '2027-10-19'
     deadline: '2027-11-23'
     deadline_status: estimated
-    deadline_basis: 2027 Summit 회차 2026년 11월 23일 기준
-    eligibility: Summit에서 발표하는 학생과 초기 경력 물리학자. 국제학생 가능.
+    deadline_basis: Based on the November 23, 2026 deadline for the 2027 Summit
+    eligibility: Students and early-career physicists presenting at the Summit. International students
+      can apply.
     fit: eligible
-    fit_reason: 첫 발표자와 다른 지원이 없는 사람을 우대해 저년차에 유리.
+    fit_reason: Favors first-time presenters and people without other support, which helps early PhD students.
     letters: 1
-    letters_note: 지도교수 지원 진술 500단어 이내
+    letters_note: Advisor statement, up to 500 words
   - name: APS DLS Student Travel Grant (CLEO)
     sponsor: APS Division of Laser Science
     url: https://engage.aps.org/dls/honors/prizes-awards/travel-grant
-    amount: 최대 $1,000
+    amount: Up to $1,000
     opens: '2027-02-17'
     deadline: '2027-03-15'
     deadline_status: estimated
-    deadline_basis: CLEO 2026 회차 2월 17일~3월 15일 기준. CLEO 2027 일정은 미정
-    eligibility: 학생과 지도교수가 모두 DLS 회원이어야 함.
+    deadline_basis: Based on the February 17 to March 15 window for CLEO 2026. CLEO 2027 dates are not
+      posted
+    eligibility: Both student and advisor must be DLS members.
     fit: check
-    fit_reason: 지도교수의 DLS 회원 여부 확인 필요.
+    fit_reason: Check whether your advisor is a DLS member.
   - name: ACA Travel Grant 2027
     sponsor: American Crystallographic Association
     url: https://www.amercrystalassn.org/travel-support
     deadline: '2027-03-31'
     deadline_status: confirmed
     deadline_basis: ACA 2027 calendar
-    eligibility: ACA 연례학회에 참가하는 학생과 포스닥. 발표자를 우선 선발.
+    eligibility: Students and postdocs attending the ACA annual meeting. Presenters are preferred.
     fit: eligible
-    fit_reason: X선 회절 연구와 맞고 국적 제한 언급 없음.
-    letters_note: 추천서 언급 없음
+    fit_reason: Fits X-ray diffraction work. No nationality limit is mentioned.
+    letters_note: No mention of letters
   - name: Optica FiO+LS Chang Travel Grant
     sponsor: Optica Foundation
     url: https://www.optica.org/foundation/opportunities/scholarships/incubic_milton_travel_grant_fio/
-    amount: $1,000 (7명)
+    amount: $1,000 (7 awards)
     deadline: '2027-05-26'
     deadline_status: estimated
-    deadline_basis: 2026년 논문 마감 5월 26일 기준
-    eligibility: FiO+LS 논문이 채택된 Optica 학생회원. 논문 제출 때 신청을 선택해야 함.
+    deadline_basis: Based on the May 26, 2026 paper deadline
+    eligibility: Optica student members with an accepted FiO+LS paper. Opt in when submitting the paper.
     fit: eligible
-    fit_reason: 초고속 광학 발표에 적합. 논문 채택이 전제.
+    fit_reason: Fits ultrafast optics work. Needs an accepted paper.
     letters: 1
-    letters_note: PI 또는 학과장
+    letters_note: From your PI or department chair
   - name: SPIE Student Conference Support
     sponsor: SPIE
     url: https://spie.org/membership/student-hub/student-conference-support
-    amount: 미국 내 최대 $700
+    amount: Up to $700 within the US
     opens: '2027-05-10'
     deadline: '2027-06-09'
     deadline_status: confirmed
-    deadline_basis: Optics + Photonics 2027 회차
-    eligibility: SPIE 학생회원으로 채택 논문의 발표저자. Proceedings 원고 제출 필수.
+    deadline_basis: Optics + Photonics 2027 round
+    eligibility: SPIE student members presenting an accepted paper. A proceedings manuscript is required.
     fit: check
-    fit_reason: 채택된 SPIE 논문이 있어야 함.
-    letters_note: 추천서 언급 없음
+    fit_reason: Needs an accepted SPIE paper.
+    letters_note: No mention of letters
   - name: 'Boulder School 2027: Machine Learning and Condensed Matter'
     sponsor: Boulder School
     url: https://www.colorado.edu/conference/bss/2027/boulder-school-2027
-    amount: 숙소·평일 식사 + 여비 최대 $500 (등록비 $400)
+    amount: Lodging, weekday meals + up to $500 travel ($400 fee)
     deadline: '2027-01-15'
     deadline_status: confirmed
     deadline_basis: 'Deadline: January 15, 2027'
-    eligibility: 응집물질 분야 대학원생. 7월 5-30일, 3주 이상 참가.
+    eligibility: Condensed matter graduate students. July 5-30, for at least 3 weeks.
     fit: eligible
-    fit_reason: 미국 대학 소속이라 여비 대상. 올해 주제가 머신러닝과 응집물질이라 관심 분야와 맞음.
+    fit_reason: US university students can get travel support. This year’s topic matches your interests.
     letters: 1
-    letters_note: 추천인에게 업로드 요청 메일이 감
+    letters_note: Your referee gets an upload link by email
   - name: GQS PhD Fellowship 2027/28
     sponsor: Citadel / Citadel Securities
     url: https://www.citadel.com/careers/programs-and-events/gqs-phd-fellowship/
-    amount: 최대 $150,000 (3명)
+    amount: Up to $150,000 (3 awards)
     deadline: '2027-01-31'
     deadline_status: confirmed
-    deadline_basis: 공식 페이지 검색 발췌 기준. UChicagoGRAD 안내는 2월 21일로 다름
-    eligibility: 미국 등 지정 국가 대학의 정량 분야 박사과정생.
+    deadline_basis: From search excerpts of the official page. The UChicagoGRAD page says February 21
+    eligibility: PhD students in quantitative fields at universities in the US and other listed countries.
     fit: check
-    fit_reason: 시민권 제한은 보이지 않음. 물리 실험이 정량 분야로 인정되는지 확인 필요.
-    letters_note: 추천서 언급 확인 못 함
+    fit_reason: No citizenship limit was seen. Check whether experimental physics counts as a quantitative
+      field.
+    letters_note: No mention of letters was found
   - name: SPIE Optics and Photonics Education Scholarship
     sponsor: SPIE
     url: https://spie.org/membership/student-hub/scholarships/optics-and-photonics-education-scholarships
@@ -214,23 +230,25 @@ programs:
     deadline: '2027-02-15'
     deadline_status: confirmed
     deadline_basis: due 15 February 2027, 5 pm PST
-    eligibility: 광학·포토닉스 관련 과정에 1년 내내 재학하는 SPIE 학생회원(연 $20).
+    eligibility: SPIE student members ($20 a year) enrolled for the full year in an optics or photonics
+      related program.
     fit: check
-    fit_reason: 초고속 분광은 관련 분야로 설명 가능하지만 소속 과정이 인정되는지 확인 필요. 국적 제한 없음.
+    fit_reason: Ultrafast spectroscopy is related, but check that your degree program counts. No nationality
+      limit.
     letters: 2
-    letters_note: 2통이 도착해야 제출 가능
+    letters_note: Both must arrive before you can submit
   - name: SBB STEM Scholarship
     sponsor: SBB Research Group Foundation
     url: https://www.sbbscholarship.com/more-information
-    amount: $2,500 (분기당 3명)
+    amount: $2,500 (3 per quarter)
     opens: '2026-12-01'
     deadline: '2027-02-28'
     deadline_status: confirmed
-    deadline_basis: 매년 2/28, 5/31, 8/31, 11/30
-    eligibility: 미국 대학 full-time STEM 학생, 누적 GPA 3.5/4.0 이상.
+    deadline_basis: Every year on 2/28, 5/31, 8/31 and 11/30
+    eligibility: Full-time STEM students at US universities with a cumulative GPA of 3.5/4.0 or higher.
     fit: eligible
-    fit_reason: 시민권 요건 언급 없음. GPA만 확인.
-    letters_note: 추천서 언급 없음. 에세이와 성적표
+    fit_reason: No citizenship requirement is mentioned. Check your GPA.
+    letters_note: No mention of letters. Essay and transcript
     repeats:
       - 02-28
       - 05-31
@@ -239,29 +257,31 @@ programs:
   - name: Sigma Xi Grants in Aid of Research
     sponsor: Sigma Xi
     url: https://www.sigmaxi.org/programs/grants-in-aid-of-research
-    amount: $500-$5,000 (비회원 최대 $1,000)
+    amount: $500-$5,000 (up to $1,000 for nonmembers)
     opens: '2026-12-15'
     deadline: '2027-03-15'
     deadline_status: confirmed
-    deadline_basis: 매년 3/15, 10/1
-    eligibility: 학위과정 학생. 연구 장비·소모품과 현장 출장비만 가능, 학회 여비와 급여는 불가.
+    deadline_basis: Every year on 3/15 and 10/1
+    eligibility: Degree students. Covers research equipment, supplies and travel to research sites, not
+      conferences or salary.
     fit: eligible
-    fit_reason: 시민권·거주 요건이 없다고 명시. 방사광 빔타임 출장비로 쓸 수 있는지 문의해 볼 만함.
-    letters_note: 추천 양식 필수, 통수 미기재
+    fit_reason: States that US citizenship or residence is not required. Ask whether synchrotron beamtime
+      travel qualifies.
+    letters_note: Recommendation form required, number not stated
     repeats:
       - 03-15
       - 10-01
   - name: AVS National Student Awards 2027
     sponsor: AVS
     url: https://www.avs.org/awards-and-recognition/national-student-awards-procedures/
-    amount: 상금 + 학회 여비 환급
+    amount: Cash award + conference travel
     deadline: '2027-05-05'
     deadline_status: confirmed
     deadline_basis: May 5, 2027, 11:59 PM ET
-    eligibility: 발표 초록이 있는 대학원생. 연구 성과와 학업 성적으로 선발.
+    eligibility: Graduate students with an abstract to present. Judged on research and academic record.
     fit: check
-    fit_reason: ARPES·표면 분야와 맞지만 연구 성과로 경쟁하므로 1년차에는 불리.
-    letters_note: 지도교수 온라인 추천 양식 필수
+    fit_reason: Fits ARPES and surface science, but the focus on results is hard for a first-year student.
+    letters_note: Online nomination form from your advisor
   - name: MRS Graduate Student Award (Fall 2027)
     sponsor: Materials Research Society
     url: https://www.mrs.org/advancing-careers/award-central/fall-awards/graduate-student-awards
@@ -269,162 +289,174 @@ programs:
     opens: '2027-06-01'
     deadline: '2027-08-01'
     deadline_status: estimated
-    deadline_basis: 2026년 회차 6월 1일~8월 1일 기준
-    eligibility: MRS 학회에 초록을 낸 학생.
+    deadline_basis: Based on the June 1 to August 1, 2026 window
+    eligibility: Students who submitted an abstract to the MRS meeting.
     fit: check
-    fit_reason: MRS 초록이 필요. 여비가 아니라 상금.
+    fit_reason: Needs an MRS abstract. A cash award, not travel support.
     letters: 1
-    letters_note: 지도교수 평가서 최대 2쪽
+    letters_note: Advisor evaluation, up to 2 pages
   - name: ICDD Ludo Frevel Crystallography Scholarship
     sponsor: International Centre for Diffraction Data
     url: https://www.icdd.com/ludo-frevel-scholarship/
-    amount: $3,000 + PDF-5+ 구독
+    amount: $3,000 + PDF-5+ subscription
     deadline: '2027-10-08'
     deadline_status: estimated
-    deadline_basis: 2027년분 마감 2026년 10월 8일 기준
-    eligibility: 결정학에 주된 관심이 있는 대학원생.
+    deadline_basis: Based on the October 8, 2026 deadline for 2027
+    eligibility: Graduate students with a major interest in crystallography.
     fit: eligible
-    fit_reason: 회절 연구와 맞음. 기관당 1명이라 교내 경쟁이 있을 수 있음.
+    fit_reason: Fits diffraction work. One applicant per institution, so there may be an internal selection.
     letters: 1
-    letters_note: 지도교수 1쪽
+    letters_note: One page from your advisor
   - name: National X-ray School 2027
     sponsor: Argonne National Laboratory
     url: https://www.anl.gov/education/national-xray-school
-    amount: 여비·숙박·식사
+    amount: Travel, lodging and meals
     deadline_status: unknown
-    deadline_basis: 2027년 일정은 연초 공지 예정
-    eligibility: X선 기법을 연구에 쓰는 북미 대학 대학원생. 보통 2-3년차.
+    deadline_basis: 2027 dates to be announced early in the year
+    eligibility: Graduate students at North American universities who use X-ray techniques. Usually second
+      or third year.
     fit: check
-    fit_reason: 연구와 맞지만 1년차는 통상 대상보다 이름.
+    fit_reason: Fits your research, but the first year is earlier than usual.
     letters: 3
-    letters_note: 지도교수 1통 포함
+    letters_note: One must be from your advisor
   - name: Argonne Graduate Research Program
     sponsor: Argonne National Laboratory
     url: https://www.anl.gov/education/graduate-research-program
-    amount: 시급, 3개월-1년
+    amount: Hourly pay, 3 months to 1 year
     deadline_status: rolling
-    eligibility: Argonne에서 학위 연구를 하는 대학원생.
+    eligibility: Graduate students doing thesis research at Argonne.
     fit: check
-    fit_reason: Argonne 공동 지도자가 필요. 장학금이 아니라 근무 형태.
+    fit_reason: Needs an Argonne co-advisor. This is an appointment, not a scholarship.
   - name: Google PhD Fellowship
     sponsor: Google
     url: https://research.google/programs-and-events/phd-fellowship/
-    amount: 연 $85,000, 최대 2년
+    amount: $85,000 a year for up to 2 years
     opens: '2027-03-05'
     deadline: '2027-04-30'
     deadline_status: estimated
-    deadline_basis: 2026년 회차 3월 5일~4월 30일 기준. 교내 마감은 더 빠름
-    eligibility: 미국은 대학 추천제(대학당 최대 4명). 시작 시점까지 coursework 완료.
+    deadline_basis: Based on the March 5 to April 30, 2026 window. Internal deadlines are earlier
+    eligibility: US universities nominate up to 4 students. Coursework must be finished before the fellowship
+      starts.
     fit: check
-    fit_reason: Quantum Computing 분야가 있음. 1년차는 coursework 요건이 걸림. 교내 선발 일정 문의 필요.
+    fit_reason: Has a Quantum Computing area. The coursework rule is an obstacle in the first year. Ask
+      about the internal selection dates.
     letters: 2
-    letters_note: 2-3통, 1통은 지도교수
+    letters_note: 2-3 letters, one from your advisor
   - name: Two Sigma PhD Fellowship
     sponsor: Two Sigma
     url: https://www.twosigma.com/graduate-students/phd-fellowships/
-    amount: 연 최대 $75,000 x 2년 + $10,000
+    amount: Up to $75,000 a year for 2 years + $10,000
     opens: '2027-08-14'
     deadline: '2027-09-25'
     deadline_status: estimated
-    deadline_basis: 2026년 회차 8월 14일~9월 25일 기준
-    eligibility: 물리 등 정량 분야 박사과정생. 시작 시점에 3년차 이상, 2년 이상 남아야 함.
+    deadline_basis: Based on the August 14 to September 25, 2026 window
+    eligibility: PhD students in physics and other quantitative fields. Third year or later at the start,
+      with at least 2 years left.
     fit: check
-    fit_reason: 다음 회차 시작(2028년 가을)에 3년차가 되는지 확인 필요.
+    fit_reason: Check that you will be in your third year when the next fellowship starts in autumn 2028.
     letters: 2
-    letters_note: 2차 심사 진출자만
+    letters_note: Second-round applicants only
   - name: NVIDIA Graduate Fellowship
     sponsor: NVIDIA
     url: https://research.nvidia.com/graduate-fellowships
-    amount: 최대 $60,000
+    amount: Up to $60,000
     opens: '2027-09-30'
     deadline: '2027-10-30'
     deadline_status: estimated
-    deadline_basis: 2026년 회차 9월 30일~10월 30일 기준
-    eligibility: 박사 1년차를 마친 full-time 학생. CS·EE 또는 관련 분야. 여름 인턴십 필수.
+    deadline_basis: Based on the September 30 to October 30, 2026 window
+    eligibility: Full-time students who have finished the first PhD year in CS, EE or a related field.
+      A summer internship is required.
     fit: check
-    fit_reason: 국적 제한 없음. ML 또는 양자컴퓨팅과 연결된 주제가 필요.
+    fit_reason: No nationality limit. Needs a topic linked to machine learning or quantum computing.
     letters: 2
-    letters_note: 최소 2통, 최대 3통
+    letters_note: 2 to 3 letters
   - name: Jane Street Graduate Research Fellowship
     sponsor: Jane Street
     url: https://www.janestreet.com/join-jane-street/programs-and-events/graduate-research-fellowship/
-    amount: 등록금 전액 + $50,000
+    amount: Full tuition + $50,000
     deadline: '2027-11-13'
     deadline_status: estimated
-    deadline_basis: 2026년 회차 11월 13일 기준
-    eligibility: 물리·수학·통계·EECS 또는 인접 분야 박사과정생. 1년 이상 남아야 함.
+    deadline_basis: Based on the November 13, 2026 deadline
+    eligibility: PhD students in physics, math, statistics, EECS or a related field with at least one
+      year left.
     fit: eligible
-    fit_reason: 유학생 지원을 권장한다고 명시. Molecular Engineering 학위가 인정되는지 문의 권장.
-    letters_note: 추천서 필요, 통수 미기재
+    fit_reason: International students are encouraged to apply. Ask whether a Molecular Engineering degree
+      counts.
+    letters_note: Letters required, number not stated
   - name: Microsoft Research Fellowship
     sponsor: Microsoft Research
     url: https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/
     amount: $47,000
     deadline_status: unknown
-    deadline_basis: 지난 회차 2025년 12월 16일 마감. 새 공고는 확인되지 않음
-    eligibility: 미국·한국 등 대학의 박사과정생이 직접 제안서 제출. 지정된 연구 주제에 맞아야 함.
+    deadline_basis: Last deadline was December 16, 2025. No new call was found
+    eligibility: PhD students at universities in the US, Korea and other regions submit proposals directly.
+      Must fit the listed research challenges.
     fit: check
-    fit_reason: 양자·물질 주제가 나오는지 공고 확인 필요.
+    fit_reason: Check the next call for quantum or materials topics.
   - name: Anthropic AI for Science
     sponsor: Anthropic
     url: https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program
-    amount: 최대 $20,000 API 크레딧
+    amount: Up to $20,000 in API credits
     deadline_status: rolling
-    deadline_basis: 매월 첫 번째 월요일 심사
-    eligibility: 대학·비영리 연구기관 소속 연구자. 물리도 대상 분야.
+    deadline_basis: Reviewed on the first Monday of each month
+    eligibility: Researchers at universities and nonprofit institutes. Physics is included.
     fit: check
-    fit_reason: 분광 데이터 ML 과제로 신청 가능성 있음. 학생 단독 신청 여부는 미기재. 현금 아님.
-    letters_note: 추천서 언급 없음
+    fit_reason: Could fit machine learning for spectroscopy data. It is not stated whether a student can
+      apply alone. Credits, not cash.
+    letters_note: No mention of letters
   - name: Anthropic Fellows Program
     sponsor: Anthropic
     url: https://job-boards.greenhouse.io/anthropic/jobs/5183051008
-    amount: 주 $4,615 + 컴퓨트
+    amount: $4,615 a week + compute
     deadline_status: rolling
-    deadline_basis: 상시 접수
-    eligibility: 4개월 전일제. 미국·영국·캐나다 취업허가 필요, 비자 지원 없음. Python 능숙.
+    deadline_basis: Rolling applications
+    eligibility: Four months full time. Needs work authorization in the US, UK or Canada, with no visa
+      sponsorship. Python required.
     fit: check
-    fit_reason: 유학생은 취업허가 인정 여부 확인 필요. 전일제라 학기와 병행이 어려움.
-    letters_note: 면접 후반에 추천인을 요청할 수 있음
+    fit_reason: Check whether your work authorization qualifies. Full time, so hard to combine with a
+      term.
+    letters_note: References may be requested late in the interviews
   - name: OpenAI Researcher Access Program
     sponsor: OpenAI
     url: https://openai.com/form/researcher-access-program/
-    amount: 최대 $1,000 API 크레딧
+    amount: Up to $1,000 in API credits
     deadline_status: rolling
-    deadline_basis: 3·6·9·12월 심사
-    eligibility: AI 안전·위험 완화·사회적 영향 관련 연구자.
+    deadline_basis: Reviewed in March, June, September and December
+    eligibility: Researchers working on AI safety, risk mitigation or societal impact.
     fit: check
-    fit_reason: 주제가 AI 안전 중심이라 분광 분석만으로는 적합성이 낮음. 현금 아님.
-    letters_note: 추천서 언급 없음
+    fit_reason: Focused on AI safety, so spectroscopy analysis alone is a weak fit. Credits, not cash.
+    letters_note: No mention of letters
   - name: Google Cloud Research Credits
     sponsor: Google Cloud
     url: https://support.google.com/google-cloud-higher-ed/answer/10324705?hl=en
-    amount: 최대 $1,000 크레딧
+    amount: Up to $1,000 in credits
     deadline_status: rolling
-    eligibility: 대학에서 연구하는 박사과정생.
+    eligibility: PhD students doing research at a university.
     fit: eligible
-    fit_reason: 박사과정생이 명시적으로 대상. 현금 아님.
-    letters_note: 추천서 언급 없음
+    fit_reason: PhD students are explicitly included. Credits, not cash.
+    letters_note: No mention of letters
   - name: Apple Scholars in AIML
     sponsor: Apple
     url: https://machinelearning.apple.com/updates/apple-scholars-aiml-2026
     deadline_status: unknown
     fit: ineligible
-    fit_reason: 초청 대학의 추천으로만 지원 가능하고 AI/ML 전공 대상. 일부 대학 안내에는 1년차 추천 불가로 적혀 있음.
-  - name: 국비유학생 (NIIED)
-    sponsor: 국립국제교육원
+    fit_reason: Only invited universities can nominate, and it targets AI/ML. At least one university
+      says first-year students cannot be nominated.
+  - name: Korean Government Scholarship for Study Abroad (NIIED)
+    sponsor: NIIED
     url: https://www.niied.go.kr/web/niied/contents/niied_gov_sponsored
     deadline_status: unknown
     fit: ineligible
-    fit_reason: 지원하려는 학위과정에 이미 유학 중이면 응시 불가.
-  - name: 관정 국외유학장학생 (박사)
-    sponsor: 관정이종환교육재단
+    fit_reason: Not open to people already studying abroad in the degree they would apply for.
+  - name: Kwanjeong Overseas Scholarship (PhD)
+    sponsor: Kwanjeong Educational Foundation
     url: https://www.ikef.or.kr/bbs/faq.php?fm_id=1
     deadline_status: unknown
     fit: ineligible
-    fit_reason: 신입학생만 가능, 재학생 불가.
-  - name: 일주 해외박사 장학생
-    sponsor: 일주학술문화재단
+    fit_reason: Incoming students only. Enrolled students cannot apply.
+  - name: Ilju Overseas PhD Scholarship
+    sponsor: Ilju Academy and Culture Foundation
     url: https://www.iljufoundation.org/html/foreignBusinessOutline.do
     deadline_status: unknown
     fit: ineligible
-    fit_reason: 박사과정 진학 예정자만 가능, 재학생 제외.
+    fit_reason: Only for people about to start a PhD. Enrolled students are excluded.
