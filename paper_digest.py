@@ -343,13 +343,17 @@ def write_index() -> None:
     )
 
 
-def send_email(cfg: dict, subject: str, html: str, text: str) -> None:
+def send_email(
+    cfg: dict, subject: str, html: str, text: str, reply_to: str | None = None
+) -> None:
     user = os.environ["SMTP_USER"]
     password = os.environ["SMTP_PASSWORD"]
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = cfg.get("from") or user
     msg["To"] = ", ".join(cfg["to"])
+    if reply_to:
+        msg["Reply-To"] = reply_to
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
 
@@ -611,6 +615,9 @@ def main() -> None:
             watch.setdefault(pid, {})
     news = publications(watch, today)
     client = anthropic.Anthropic(max_retries=3)
+    import planner
+
+    todo = planner.daily(client, cfg, today, args.dry_run)
     taken = set(watch) | set(seen["sent"])
     results, scored_keys = [], []
     fetch_failures = total_candidates = total_scored = active = 0
@@ -677,7 +684,7 @@ def main() -> None:
             for field in ("abstract", "matches", "journal"):
                 p.pop(field, None)
             res["papers"].append(p)
-    if active and fetch_failures == active and not news:
+    if active and fetch_failures == active and not news and not todo:
         raise RuntimeError("All active arXiv queries failed")
     if total_candidates and not total_scored:
         raise RuntimeError(
@@ -695,6 +702,8 @@ def main() -> None:
     }
     import fellowships
 
+    digest["todo"] = todo
+    digest["todo_home"] = (cfg.get("planner") or {}).get("home", "")
     digest["fellowships"] = fellowships.daily(
         client, cfg, today, os.environ.get("GITHUB_REPOSITORY") or None, args.dry_run
     )
@@ -709,8 +718,9 @@ def main() -> None:
     home_url = hp["url"] if hp and publish_on else None
     repo = os.environ.get("GITHUB_REPOSITORY") or None
 
-    if news or digest["n_papers"] or digest_cfg.get("send_when_empty", False):
-        subject = f"[Paper digest] {today} · {digest['n_papers']} papers"
+    if todo or has_content:
+        count = f"{len(planner.open_tasks(todo))} to do · " if todo else ""
+        subject = f"[Daily digest] {today} · {count}{digest['n_papers']} papers"
         enrich(digest, args.dry_run, digest_cfg)
         html = build_html(digest, home_url, repo, preview=args.dry_run)
         if args.dry_run:
@@ -741,12 +751,20 @@ def main() -> None:
                     "<h1",
                     f'<a href="{escape(archive_link)}">Open all {digest["n_papers"]} picks online</a><h1',
                 )
-            send_email(cfg["email"], subject, html, build_text(digest))
+            send_email(
+                cfg["email"],
+                subject,
+                html,
+                build_text(digest),
+                todo["address"] if todo else None,
+            )
             log.info("Email sent to %s", ", ".join(cfg["email"]["to"]))
     else:
         log.info("Nothing to recommend today, so no email was sent.")
 
-    digest.pop("fellowships")  # kept in its own files, not in the paper archive
+    # The archive is public. The to-do list is private and must never be saved here.
+    for key in ("todo", "todo_home", "fellowships"):
+        digest.pop(key)
     if args.dry_run:
         PREVIEW_JSON.write_text(
             json.dumps(digest, ensure_ascii=False, indent=1), encoding="utf-8"

@@ -65,6 +65,12 @@ website:
   keep_days: 120
   summary_language: en
 
+planner:
+  # To-do list sent by email. Stored in the private repository below (needs the PLANNER_TOKEN secret)
+  enabled: true
+  repo: sehyunphy/sho-research-log
+  home: https://sehyunphy.github.io/research-log/#todo
+
 email:
   smtp_host: smtp.gmail.com
   smtp_port: 465

@@ -156,8 +156,17 @@ def build_html(d, home, repo, preview=False, web=False):
     add = out.append
     if not web:
         add(
-            f'<main lang="en" style="max-width:700px;margin:auto;padding:20px 12px;font:15px/1.6 Arial,sans-serif;color:#17243a"><b style="color:#2258c6">PAPER DIGEST　 /　 {date}</b><h1 style="margin:8px 0">Today’s reading</h1>'
+            f'<main lang="en" style="max-width:700px;margin:auto;padding:20px 12px;font:15px/1.6 Arial,sans-serif;color:#17243a"><b style="color:#2258c6">DAILY DIGEST　 /　 {date}</b><h1 style="margin:8px 0">Today</h1>'
         )
+        if d.get("todo"):
+            from planner import email_html as todo_html
+
+            add(todo_html(d["todo"], date, d.get("todo_home", "")))
+        if d.get("fellowships"):
+            from fellowships import email_html
+
+            add(email_html(d["fellowships"], date, repo))
+        add('<h2 style="font-size:22px;margin:28px 0 6px">Reading list</h2>')
         add(
             f'{len(rows)} picks · {d["n_scanned"]} candidates · Ranked by reading priority<p>'
         )
@@ -183,10 +192,6 @@ def build_html(d, home, repo, preview=False, web=False):
                     f'<tr><td width="45%">{e(k)}</td><td width="37%">{bar(n/o["count"],True)}</td><td align="right">{text}</td></tr>'
                 )
         add("</table>")
-        if d.get("fellowships"):
-            from fellowships import email_html
-
-            add(email_html(d["fellowships"], date, repo))
     if d.get("news"):
         add(
             '<section style="padding:16px;background:#eff8f7;margin:18px 0"><b>Publication news</b>'
@@ -284,7 +289,11 @@ def build_html(d, home, repo, preview=False, web=False):
 
 
 def build_text(d):
-    lines = ["Paper digest · " + d["date"]]
+    lines = ["Daily digest · " + d["date"]]
+    if d.get("todo"):
+        from planner import text_lines as todo_lines
+
+        lines += todo_lines(d["todo"], d["date"])
     for item in d.get("news", []):
         lines.append(
             "Publication news · "

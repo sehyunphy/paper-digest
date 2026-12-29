@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 from contextlib import ExitStack
 from email.message import EmailMessage
-import topics, figures, views, fellowships, paper_digest as app
+import topics, figures, views, fellowships, planner, paper_digest as app
 import pymupdf as fitz
 from PIL import Image
 
@@ -129,6 +129,9 @@ class Tests(unittest.TestCase):
                 )
             )
             smtp = stack.enter_context(patch.object(app.smtplib, "SMTP_SSL"))
+            todo = {**planner.blank(), "address": "x+todo@example.org"}
+            planner.add_task(todo, "2026-12-20", "PRIVATE-TASK")
+            stack.enter_context(patch.object(planner, "daily", return_value=todo))
             app.main()
             msg = smtp.return_value.__enter__.return_value.send_message.call_args.args[
                 0
@@ -137,6 +140,12 @@ class Tests(unittest.TestCase):
             self.assertNotIn("번역", html)
             self.assertIn("private-links/keywords.md", html)
             self.assertIn("Grant X", html)
+            self.assertIn("PRIVATE-TASK", html)
+            self.assertIn("[Daily digest]", msg["Subject"])
+            self.assertEqual(msg["Reply-To"], "x+todo@example.org")
+            for file in root.rglob("*"):  # everything saved here ends up in a public repository
+                if file.is_file():
+                    self.assertNotIn(b"PRIVATE-TASK", file.read_bytes())
             self.assertIn("issues/new?template=fellowship.yml", html)
             self.assertIn("Grant X", (data / "private-links/fellowships.md").read_text("utf-8"))
             self.assertIn(
