@@ -1,6 +1,11 @@
 {
  "dates": [
   {
+   "date": "2026-12-30",
+   "n_papers": 9,
+   "n_scanned": 47
+  },
+  {
    "date": "2026-12-29",
    "n_papers": 8,
    "n_scanned": 125
