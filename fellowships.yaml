@@ -10,6 +10,7 @@ keywords:
   - Korean graduate student scholarship in the US
   - condensed matter physics graduate student travel award
   - quantum science PhD fellowship open to international students
+  - uchicago
 dismissed: []
 programs:
   - name: KSEA-KUSCO Graduate Scholarship
@@ -460,3 +461,16 @@ programs:
     deadline_status: unknown
     fit: ineligible
     fit_reason: Only for people about to start a PhD. Enrolled students are excluded.
+  - name: CCTL Graduate Fellows Program
+    sponsor: Chicago Center for Teaching and Learning, The University of Chicago
+    url: https://teaching.uchicago.edu/programs/graduate-fellows-program
+    deadline_status: unknown
+    eligibility: UChicago PhD students in good academic standing with at least two quarters of UChicago
+      teaching experience, who have completed or are enrolled in CCTE 50000 and can attend all training
+      and orientation.
+    fit: check
+    fit_reason: As a UChicago PhD student you may apply only once you have two quarters of UChicago teaching
+      experience and have taken or are taking CCTE 50000; a first-year may not yet meet these.
+    letters_note: No recommendation letters are listed; the application requires Director of Graduate
+      Studies verification of good standing.
+    source: uchicago
