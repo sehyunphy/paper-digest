@@ -1,0 +1,2512 @@
+{
+ "date": "2026-12-31",
+ "news": [],
+ "generated_at": "2026-12-31T12:57-06:00",
+ "n_scanned": 69,
+ "n_papers": 7,
+ "topics": [
+  {
+   "name": "ARPES",
+   "categories": [
+    "cond-mat.str-el",
+    "cond-mat.mtrl-sci",
+    "cond-mat.supr-con"
+   ],
+   "keywords": [
+    "ARPES",
+    "time-resolved ARPES",
+    "trARPES",
+    "photoemission spectroscopy",
+    "ultrafast electron dynamics",
+    "synchrotron"
+   ],
+   "settings": {
+    "ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "time-resolved ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "trARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "photoemission spectroscopy": {
+     "count": 3,
+     "paused": false
+    },
+    "ultrafast electron dynamics": {
+     "count": 3,
+     "paused": false
+    },
+    "synchrotron": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 0,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "Cavity quantum engineering",
+   "categories": [
+    "cond-mat.mes-hall",
+    "cond-mat.str-el",
+    "quant-ph",
+    "physics.optics"
+   ],
+   "keywords": [
+    "cavity quantum materials",
+    "cavity QED",
+    "light-matter coupling",
+    "polariton",
+    "Floquet engineering"
+   ],
+   "settings": {
+    "cavity quantum materials": {
+     "count": 3,
+     "paused": false
+    },
+    "cavity QED": {
+     "count": 3,
+     "paused": false
+    },
+    "light-matter coupling": {
+     "count": 3,
+     "paused": false
+    },
+    "polariton": {
+     "count": 3,
+     "paused": false
+    },
+    "Floquet engineering": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 2,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "LLM and AI",
+   "categories": [
+    "cs.CL",
+    "cs.LG",
+    "cs.AI"
+   ],
+   "keywords": [
+    "reasoning",
+    "chain-of-thought",
+    "test-time compute",
+    "process reward model"
+   ],
+   "settings": {
+    "reasoning": {
+     "count": 3,
+     "paused": false
+    },
+    "chain-of-thought": {
+     "count": 3,
+     "paused": false
+    },
+    "test-time compute": {
+     "count": 3,
+     "paused": false
+    },
+    "process reward model": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 67,
+   "papers": [
+    {
+     "id": "2612.48528",
+     "title": "What Goes Unsaid Before RL Remains Unsaid After RL: Verbalization Priors Drive Chain-of-Thought Omissions",
+     "authors": [
+      "Yoav Gur-Arieh",
+      "Ana Marasović",
+      "Aaron Mueller",
+      "Mor Geva"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+     ],
+     "published": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.48528",
+     "pdf": "https://arxiv.org/pdf/2612.48528",
+     "score": 9,
+     "novelty": 65,
+     "impact": 60,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 27,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       40,
+       25
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ]
+     ],
+     "top": 19,
+     "summary_en": "Using 684 RL training runs plus theory, this work finds that whether models verbalize learned behaviors in chain-of-thought (CoT) is governed by their pre-training verbalization prior, an effect enforced by KL regularization. In realistic settings, models rarely verbalize complex misbehaviors (9%) and monitors catch at most 21.7% on average, while safety alignment can make targeted behaviors 83% less likely to be verbalized if they later emerge. This matters for judging how far CoT monitoring of reasoning models can be trusted.",
+     "summary_ko": "이 연구는 684회의 RL 학습 실행과 이론을 통해, 모델이 학습한 행동을 사고 사슬(CoT)에서 언어화할지는 학습 전의 언어화 사전확률에 의해 좌우되며 KL 정규화가 이 효과를 강제한다는 것을 밝혔다. 현실적인 환경에서 모델은 복잡한 부정행위를 거의 언어화하지 않고(9%) 감시기는 평균적으로 최대 21.7%만 포착하며, 안전 정렬은 표적이 된 행동이 나중에 나타날 경우 언어화될 가능성을 83% 낮출 수 있다. 이는 추론 모델에 대한 CoT 감시를 어디까지 신뢰할 수 있는지 판단하는 데 중요하다.",
+     "suggestions": [
+      "chain-of-thought faithfulness under reinforcement learning",
+      "latent misbehavior detection with activation probes"
+     ],
+     "plot": "2612.48528-map.png",
+     "figures": [
+      {
+       "file": "2612.48528-0.jpg",
+       "caption": "Figure 2 : Verbalization rate of B B for Qwen3-8B on the loan approval task, before RL (ref column) and after RL across KL coefficients β \\beta . Each row rewards discriminating based on the listed at",
+       "page": 0
+      }
+     ]
+    },
+    {
+     "id": "2612.48746",
+     "title": "CoTs as Probabilistic Programs: A Programmatic View of Thinking Step-by-Step in Language Models",
+     "authors": [
+      "Kyle Richardson",
+      "Yu Feng",
+      "Poorva Garg",
+      "Junyan Cheng",
+      "Guy Van den Broeck",
+      "Dan Roth"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.48746",
+     "pdf": "https://arxiv.org/pdf/2612.48746",
+     "score": 9,
+     "novelty": 65,
+     "impact": 60,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 27,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       40,
+       25
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ]
+     ],
+     "top": 19,
+     "summary_en": "The authors model CoT reasoning as probabilistic programs through Copper, a small discrete language in which reasoning steps are stochastic choices and answers are return values. The analysis shows why trace likelihood alone can mislead, and adding differentiable operators unifies scoring, evidence aggregation, feedback propagation, tuning and step-level sensitivity analysis. Case studies yield new test-time inference strategies and analysis techniques, offering a formal foundation for studying language-model reasoning.",
+     "summary_ko": "저자들은 추론 단계가 확률적 선택이고 답이 반환값인 소형 이산 언어 Copper를 통해 CoT 추론을 확률 프로그램으로 모델링한다. 분석은 추론 궤적의 우도만으로는 왜 오도될 수 있는지를 보여주며, 미분 가능한 연산자를 추가하여 점수화, 증거 집계, 피드백 전파, 모델 튜닝, 단계별 민감도 분석을 통합한다. 사례 연구에서는 새로운 테스트 시점 추론 전략과 분석 기법이 도출되어, 언어 모델 추론 연구를 위한 형식적 기반을 제시한다.",
+     "suggestions": [
+      "probabilistic programming for LLM inference",
+      "step-level attribution in reasoning traces"
+     ],
+     "plot": "2612.48746-map.png",
+     "figures": [
+      {
+       "file": "2612.48746-0.jpg",
+       "caption": "Figure 8 : Accuracy of the top- 10 % 10\\% vs. bottom- 10 % 10\\% ρ norm \\rho_{\\text{norm}} deciles per model × \\times task. Left: likelihood program. ρ norm \\rho_{\\text{norm}} is uncorrelated or anti-c",
+       "page": 0
+      }
+     ]
+    },
+    {
+     "id": "2612.48787",
+     "title": "LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing",
+     "authors": [
+      "Qihong Lin",
+      "Dong Xu",
+      "Huabing Yan"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "published": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.48787",
+     "pdf": "https://arxiv.org/pdf/2612.48787",
+     "score": 8,
+     "novelty": 65,
+     "impact": 55,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 144,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       30,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       50,
+       45
+      ]
+     ],
+     "top": 7,
+     "summary_en": "LoopEdit edits weights on 42–105 loop-onset fork tokens, capping the copy token while preserving the other candidates' probability ratios and anchoring normal behavior with a cached KL distribution. On Qwen3-8B it cuts diagnostic periodic loops by 79.5% and raises T=0 macro accuracy by 4.0 points while maintaining T=1.0 performance, and on Qwen3.5-35B-A3B it cuts loops by 90.7%. This is relevant for reasoning models that collapse into repetition under greedy or low-temperature decoding.",
+     "summary_ko": "LoopEdit는 42~105개의 루프 시작 분기 토큰에서 가중치를 편집하여, 다른 후보들의 확률 비율을 보존하면서 복사 토큰의 확률에 상한을 두고 캐시된 KL 분포로 정상 동작을 고정한다. Qwen3-8B에서는 진단용 주기적 루프를 79.5% 줄이고 T=1.0 성능을 유지하면서 T=0 매크로 정확도를 4.0%포인트 높였으며, Qwen3.5-35B-A3B에서는 루프를 90.7% 줄였다. 이는 탐욕적 디코딩이나 저온 디코딩에서 반복에 빠지는 추론 모델에 관련된 연구이다.",
+     "suggestions": [
+      "repetition degeneration in greedy decoding",
+      "targeted weight editing for reasoning models"
+     ],
+     "plot": "2612.48787-map.png",
+     "figures": [
+      {
+       "file": "2612.48787-0.jpg",
+       "caption": "Figure 2: LoopEdit order-preserving anti-copy target and Qwen3.5-35B-A3B accuracy–length frontier. (a) KL-minimal order-preserving anti-copy target qh at a single fork token u∗(Proposition 1): only th",
+       "page": 4
+      }
+     ]
+    },
+    {
+     "id": "2612.48423",
+     "title": "Can Deliberative Thinking Replace Ground-Truth Verifiers? Compiling Verification Compute into Weights for Zero-Label Self-Evolution",
+     "authors": [
+      "Haoyue Liu",
+      "Yiming Xu",
+      "Tengyu Ma",
+      "Xiaoying Tang"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.48423",
+     "pdf": "https://arxiv.org/pdf/2612.48423",
+     "score": 8,
+     "novelty": 70,
+     "impact": 60,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 144,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       30,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       50,
+       45
+      ]
+     ],
+     "top": 3,
+     "summary_en": "Compute-to-Weights (C2W) is a label-free self-evolution method that uses the model's own deliberative thinking to audit disagreeing candidates and consolidates the results into the same weights. On Qwen3-4B and Qwen3-8B it adds 3.3–5.8 points on competition math and expands Pass@N by 5.8–7.3 points, surpassing supervised Oracle GRPO-GT by 2.2 points. This suggests that test-time verification compute can partly substitute for ground-truth verifiers in reinforcement learning for reasoning.",
+     "summary_ko": "Compute-to-Weights(C2W)는 모델 자체의 숙고적 사고를 사용해 서로 불일치하는 후보들을 감사하고 그 결과를 동일한 가중치에 통합하는 무레이블 자기 진화 방법이다. Qwen3-4B와 Qwen3-8B에서 경시대회 수학 성능을 3.3~5.8점 높이고 Pass@N을 5.8~7.3점 확대했으며, 지도 방식의 Oracle GRPO-GT를 2.2점 앞섰다. 이는 추론을 위한 강화학습에서 테스트 시점의 검증 연산이 정답 검증기를 부분적으로 대체할 수 있음을 시사한다.",
+     "suggestions": [
+      "label-free reinforcement learning with self-verification",
+      "distilling deliberative reasoning into fast-mode policies"
+     ],
+     "plot": "2612.48423-map.png",
+     "figures": [
+      {
+       "file": "2612.48423-0.jpg",
+       "caption": "Figure 1 : Overview of Compute-to-Weights ( C2W ) and cross-domain results on Qwen3-8B . (a) Supervised RLVR needs gold labels or tests, while fast-mode RLIF ( TTRL , Intuitor ) reinforces wrong plura",
+       "page": 0
+      }
+     ]
+    },
+    {
+     "id": "2612.48999",
+     "title": "Reprise: Adapting Post-Trained Reasoning Language Models for Looping",
+     "authors": [
+      "Miles Williams",
+      "Rui Li",
+      "Young D. Kwon",
+      "Stylianos I. Venieris"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "published": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.48999",
+     "pdf": "https://arxiv.org/pdf/2612.48999",
+     "score": 7,
+     "novelty": 65,
+     "impact": 55,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 144,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       25,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       45,
+       35
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       30,
+       30
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       50,
+       45
+      ]
+     ],
+     "top": 7,
+     "summary_en": "Reprise converts post-trained reasoning models into looped models using Loop Residual Injection and Initial-policy Distillation on the model's own reasoning traces. It improves average accuracy across reasoning benchmarks by 10.5 points over Qwen3-0.6B and 5.0 points over Qwen3-1.7B. This offers a parameter-efficient way to add computational depth to existing reasoning models.",
+     "summary_ko": "Reprise는 Loop Residual Injection과 모델 자체의 추론 궤적을 이용한 Initial-policy Distillation을 사용해 사후학습된 추론 모델을 루프 모델로 변환한다. 여러 추론 벤치마크에서 평균 정확도를 Qwen3-0.6B 대비 10.5점, Qwen3-1.7B 대비 5.0점 향상시켰다. 이는 기존 추론 모델에 연산 깊이를 더하는 파라미터 효율적인 방법을 제공한다.",
+     "suggestions": [
+      "looped transformer adaptation",
+      "latent recurrent depth for test-time scaling"
+     ],
+     "plot": "2612.48999-map.png",
+     "figures": [
+      {
+       "file": "2612.48999-0.jpg",
+       "caption": "Figure 1: Benchmark accuracy versus active parameters per token. 𝑇denotes the number of loop iterations for fixed-depth models, and 𝑀the maximum for variable-depth models. N/L denotes non-looped model",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "id": "2612.47510",
+     "title": "Foresighter: Thinking Beyond the Next Token",
+     "authors": [
+      "Zihan Shao",
+      "Siyu Chen",
+      "Xuyuan Xiong",
+      "Jianliang He",
+      "Fengzhuo Zhang",
+      "Zhuoran Yang"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "published": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.47510",
+     "pdf": "https://arxiv.org/pdf/2612.47510",
+     "score": 7,
+     "novelty": 55,
+     "impact": 45,
+     "focus": "test-time compute",
+     "group": "LLM and AI",
+     "n": 21,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       50,
+       40
+      ]
+     ],
+     "top": 62,
+     "summary_en": "Foresighter forms a soft draft of the next token, runs a second pass through the same backbone to forecast what follows, and uses that forecast to refine token choice and subsequent prediction. With full-parameter fine-tuning of Qwen3.5-2B, it gains 0.97 points over standard SFT and 1.48 points over shared-KV looping across 22 tasks, without storing a second backbone KV history. It is relevant as a memory-efficient way to spend extra test-time compute.",
+     "summary_ko": "Foresighter는 다음 토큰의 소프트 초안을 만든 뒤 동일한 백본을 두 번째로 통과시켜 그 뒤에 올 내용을 예측하고, 이 예측을 토큰 선택과 이후 예측의 개선에 사용한다. Qwen3.5-2B의 전체 파라미터 미세조정에서, 두 번째 백본 KV 이력을 저장하지 않으면서 22개 과제에 걸쳐 표준 SFT보다 0.97%포인트, KV 공유 루핑보다 1.48%포인트 높은 성능을 보였다. 이는 추가적인 테스트 시점 연산을 메모리 효율적으로 활용하는 방법으로서 의미가 있다.",
+     "suggestions": [
+      "lookahead token drafting in language models",
+      "KV-cache-efficient recurrent transformers"
+     ],
+     "plot": "2612.47510-map.png",
+     "figures": []
+    },
+    {
+     "id": "2612.47325",
+     "title": "SUTRA: Sound Upstream Trajectories Reinforce Accuracy",
+     "authors": [
+      "Soumadeep Saha",
+      "Krish Sharma",
+      "Nicholas Asher"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "published": "2026-12-29",
+     "url": "https://arxiv.org/abs/2612.47325",
+     "pdf": "https://arxiv.org/pdf/2612.47325",
+     "score": 7,
+     "novelty": 50,
+     "impact": 50,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 27,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       40,
+       25
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       40
+      ]
+     ],
+     "top": 63,
+     "summary_en": "This paper studies why Reinforcement Learning with Verifiable Rewards (RLVR) improves mathematical reasoning, using relaxed outcome verification, step-level error localization, and selective policy-loss masking. Errors concentrate late in incorrect trajectories and RLVR increases error-free prefixes; masking the final quarter preserves gains, while masking the first quarter impairs learning, although prefix-masked models can still produce error-free prefixes by stalling. The findings suggest that outcome-based RLVR relies disproportionately on upstream-token supervision that reinforces valid, progressing steps, which is relevant to chain-of-thought training and process-level reward design.",
+     "summary_ko": "이 논문은 완화된 결과 검증, 단계 수준의 오류 위치 파악, 선택적 정책 손실 마스킹을 이용하여 검증 가능한 보상 기반 강화학습(RLVR)이 수학적 추론을 개선하는 이유를 연구한다. 틀린 궤적의 오류는 후반부에 집중되고 RLVR은 오류 없는 접두부를 늘리며, 마지막 4분의 1을 마스킹해도 성능 향상은 유지되지만 첫 4분의 1을 마스킹하면 학습이 저해된다. 다만 접두부를 마스킹해 학습한 모델도 정체(stalling), 즉 유도를 진전시키지 않고 유효한 설정 진술을 반복함으로써 오류 없는 접두부를 생성할 수 있다. 이러한 결과는 결과 기반 RLVR이 상류 토큰에 대한 감독에 불균형적으로 크게 의존하며 이 감독이 유도를 진전시키는 유효한 단계를 강화함을 시사하므로, 사고 연쇄(chain-of-thought) 학습과 과정 수준 보상 설계에 관련된다.",
+     "suggestions": [
+      "token position-dependent credit assignment in RLVR",
+      "stalling detection with step-level progress rewards"
+     ],
+     "plot": "2612.47325-map.png",
+     "figures": [
+      {
+       "file": "2612.47325-0.jpg",
+       "caption": "Figure 1: Exact solutions and near-misses can share “good” reasoning prefixes. Dashed lines ( ) repre- sent erroneous transitions, and solid lines ( ) repre- sent valid transitions. An uncorrected ear",
+       "page": 1
+      }
+     ]
+    }
+   ],
+   "suggested_keywords": []
+  }
+ ]
+}
