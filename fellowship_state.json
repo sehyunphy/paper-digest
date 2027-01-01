@@ -45,93 +45,110 @@
  },
  "pages": {
   "f026224b67": {
-   "hash": "20ade22e3943b1af4c04",
-   "ok": "2026-12-31"
+   "hash": "2ef0ad746dccd4dbb2af",
+   "ok": "2027-01-01",
+   "read": "2027-01-01"
   },
   "f0d778e119": {
    "hash": "95d2f5498eef3d40c9f8",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f1c3aa9682": {
    "hash": "df08386df1f8fc0115c0",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f1ec2666f7": {
    "hash": "6b3ada1a79e21fd3d9c4",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f2f655d4d6": {
-   "hash": "d570de555184566513bd",
-   "ok": "2026-12-31"
+   "hash": "824b676fd5f239d7e201",
+   "ok": "2027-01-01",
+   "read": "2027-01-01"
   },
   "f3535ef701": {
    "hash": "3e77fb65f25fec668de7",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f389d5f37c": {
    "hash": "48f19359fc8e5b3c0479",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f3e1d56e56": {
    "hash": "e4bed70fbcf15219a056",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f45c43073f": {
-   "hash": "1c411927a26deca65920",
-   "ok": "2026-12-31"
+   "hash": "2bb420683da67be6ba17",
+   "live": {
+    "deadline": "2027-02-15",
+    "deadline_basis": "The application for the 2027 scholarship is due 15 February 2027.",
+    "deadline_status": "confirmed",
+    "opens": null
+   },
+   "ok": "2027-01-01",
+   "read": "2027-01-01"
   },
   "f50f40bbce": {
-   "hash": "edeca3c5d4246697d65e",
-   "ok": "2026-12-31"
+   "hash": "31896b0a628384c8f6cf",
+   "live": {
+    "deadline": "2027-05-05",
+    "deadline_basis": "May 5, 2027, at 11:59 PM ET.",
+    "deadline_status": "confirmed",
+    "opens": null
+   },
+   "ok": "2027-01-01",
+   "read": "2027-01-01"
   },
   "f5889bbf2b": {
    "hash": "e7166fe7d06795aca5ab",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f591d409ab": {
    "error": "HTTPError"
   },
   "f5f2c807d2": {
-   "error": "ConnectionError"
+   "error": "ValueError"
   },
   "f609ab3006": {
    "error": "HTTPError"
   },
   "f63a095df7": {
    "hash": "6de24cde6295ae433131",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f682aa91a8": {
    "hash": "acc036e8d47f7d53fa5b",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f6f06bc07b": {
    "hash": "89cc4438de9d3fabbe40",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f703d7f20c": {
    "hash": "13fda68fd230111a4eee",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f7e29a2316": {
-   "hash": "1aaa772a1f1ec2d5d9bb",
-   "ok": "2026-12-31"
+   "hash": "1a7c3b4780b89c9a1015",
+   "ok": "2027-01-01",
+   "read": "2027-01-01"
   },
   "f81df0724a": {
    "hash": "62bba5981adcde89070b",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f87a5c04cc": {
    "hash": "6a50e8bd559c1d3b6a4c",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f89bc94ebe": {
    "hash": "ca41c354d87b80ff6d50",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f91d4d0509": {
    "hash": "e969fff18adfb846b7a8",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "f96b4e09d3": {
    "error": "HTTPError",
@@ -140,57 +157,76 @@
   },
   "fa03c185c6": {
    "hash": "ad2bfdb211a8677eea48",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "fafa98567d": {
    "hash": "ca72041577b86925cd5a",
-   "ok": "2026-12-31",
+   "ok": "2027-01-01",
    "read": "2026-12-31"
   },
   "fb12306274": {
    "hash": "b2c247a9292f726a8754",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "fb2c908744": {
-   "hash": "e1d4d188505d10aa9916",
-   "ok": "2026-12-31"
+   "hash": "d6bf71c40ef1d7c4099e",
+   "ok": "2027-01-01",
+   "read": "2027-01-01"
+  },
+  "fb82eb6c5d": {
+   "hash": "61338dd8290e72fa9771",
+   "ok": "2027-01-01"
   },
   "fc343495e9": {
    "hash": "a0dcf801ac7b5b2f720e",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "fd21833760": {
-   "hash": "95b2b9571de3d87bd4e0",
-   "ok": "2026-12-31"
+   "hash": "072b2d13da2ffd30fef0",
+   "ok": "2027-01-01",
+   "read": "2027-01-01"
   },
   "fd3b24653d": {
    "hash": "2cf09bc3098a4e60e13e",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "fd512cdee6": {
    "error": "HTTPError"
   },
   "fe4007d805": {
    "hash": "051ac831bc78cf6e7c28",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   },
   "fe8de58a3d": {
-   "hash": "d59aefe880e4656ed7ce",
-   "ok": "2026-12-31"
+   "change": {
+    "date": "2027-01-01",
+    "from": "2027-06-09",
+    "to": "2027-01-08"
+   },
+   "hash": "9805fe9a7fd2ba8c846a",
+   "live": {
+    "deadline": "2027-01-08",
+    "deadline_basis": "Closes 8 January 2027",
+    "deadline_status": "confirmed",
+    "opens": null
+   },
+   "ok": "2027-01-01",
+   "read": "2027-01-01"
   },
   "feb0f72bfa": {
    "hash": "e5bc5b2f05b5c07b8a51",
-   "ok": "2026-12-31",
+   "ok": "2027-01-01",
    "read": "2026-12-28"
   },
   "ff6db60eb4": {
    "hash": "9384b80df5931fd2a773",
-   "ok": "2026-12-31"
+   "ok": "2027-01-01"
   }
  },
  "searched": {
   "Korean graduate student scholarship in the US": "2026-12-28",
   "condensed matter physics graduate student travel award": "2026-12-28",
-  "quantum science PhD fellowship open to international students": "2026-12-28"
+  "quantum science PhD fellowship open to international students": "2026-12-28",
+  "uchicago": "2027-01-01"
  }
 }

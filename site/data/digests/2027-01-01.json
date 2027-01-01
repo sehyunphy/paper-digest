@@ -1,0 +1,1451 @@
+{
+ "date": "2027-01-01",
+ "news": [],
+ "generated_at": "2027-01-01T09:40-06:00",
+ "n_scanned": 59,
+ "n_papers": 8,
+ "topics": [
+  {
+   "name": "ARPES",
+   "categories": [
+    "cond-mat.str-el",
+    "cond-mat.mtrl-sci",
+    "cond-mat.supr-con"
+   ],
+   "keywords": [
+    "ARPES",
+    "time-resolved ARPES",
+    "trARPES",
+    "photoemission spectroscopy",
+    "ultrafast electron dynamics",
+    "synchrotron"
+   ],
+   "settings": {
+    "ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "time-resolved ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "trARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "photoemission spectroscopy": {
+     "count": 3,
+     "paused": false
+    },
+    "ultrafast electron dynamics": {
+     "count": 3,
+     "paused": false
+    },
+    "synchrotron": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 1,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "Cavity quantum engineering",
+   "categories": [
+    "cond-mat.mes-hall",
+    "cond-mat.str-el",
+    "quant-ph",
+    "physics.optics"
+   ],
+   "keywords": [
+    "cavity quantum materials",
+    "cavity QED",
+    "light-matter coupling",
+    "polariton",
+    "Floquet engineering"
+   ],
+   "settings": {
+    "cavity quantum materials": {
+     "count": 3,
+     "paused": false
+    },
+    "cavity QED": {
+     "count": 3,
+     "paused": false
+    },
+    "light-matter coupling": {
+     "count": 3,
+     "paused": false
+    },
+    "polariton": {
+     "count": 3,
+     "paused": false
+    },
+    "Floquet engineering": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 2,
+   "papers": [
+    {
+     "id": "2612.50585",
+     "title": "On the fate of the anomalous edge modes in cavity quantum materials with many fermions",
+     "authors": [
+      "Valentina C. Barroso",
+      "Pablo S. Cornaglia",
+      "Gonzalo Usaj"
+     ],
+     "categories": [
+      "cond-mat.mes-hall",
+      "quant-ph"
+     ],
+     "published": "2026-12-31",
+     "url": "https://arxiv.org/abs/2612.50585",
+     "pdf": "https://arxiv.org/pdf/2612.50585",
+     "score": 8,
+     "novelty": 70,
+     "impact": 55,
+     "focus": "cavity quantum materials",
+     "group": "Cavity quantum engineering",
+     "n": 2,
+     "peers": [
+      [
+       20,
+       20
+      ]
+     ],
+     "top": null,
+     "summary_en": "The authors study whether the anomalous zone-boundary edge states of Floquet topological systems survive in the quantum cavity analogue, using two one-dimensional models and extending the gap-closing argument to graphene in a chiral cavity. The correspondence holds for a single particle, but with many fermions Pauli blocking and the cavity vacuum cut-off close the topological polariton gap, hiding the edge states from linear transport, although the cavity boson spectral function still reveals them in finite 1D samples. This marks an important limit on treating cavity engineering as the quantum counterpart of Floquet engineering.",
+     "summary_ko": "저자들은 두 가지 1차원 모델을 사용하여 Floquet 위상계의 영역 경계 비정상 가장자리 상태가 양자적 공동(cavity) 대응물에서도 유지되는지를 연구하고, 갭 닫힘 논의를 키랄 공동 내의 그래핀으로 확장한다. 이 대응 관계는 단일 입자에서는 성립하지만, 다수의 페르미온이 있으면 파울리 차단과 공동 진공 컷오프가 위상 폴라리톤 갭을 닫아 선형 수송 측정으로는 가장자리 상태를 검출할 수 없게 되며, 다만 유한한 1차원 시료에서는 공동 보손의 스펙트럼 함수가 여전히 그 존재를 드러낸다. 이는 공동 공학을 Floquet 공학의 양자적 대응물로 간주하는 데 중요한 한계가 있음을 보여준다.",
+     "suggestions": [
+      "many-body Pauli blocking in cavity-induced topological gaps"
+     ],
+     "plot": "2612.50585-map.png",
+     "figures": [
+      {
+       "file": "2612.50585-0.jpg",
+       "caption": "Figure 13: Edge spectral function A edge ​ ( k , ε ) A_{\\rm edge}(k,\\varepsilon) of a zigzag graphene ribbon ( W = 320 W=320 ) coupled to a circularly polarized cavity mode, obtained with the Fan–Migd",
+       "page": 0
+      }
+     ]
+    }
+   ],
+   "suggested_keywords": []
+  },
+  {
+   "name": "LLM and AI",
+   "categories": [
+    "cs.CL",
+    "cs.LG",
+    "cs.AI"
+   ],
+   "keywords": [
+    "reasoning",
+    "chain-of-thought",
+    "test-time compute",
+    "process reward model"
+   ],
+   "settings": {
+    "reasoning": {
+     "count": 3,
+     "paused": false
+    },
+    "chain-of-thought": {
+     "count": 3,
+     "paused": false
+    },
+    "test-time compute": {
+     "count": 3,
+     "paused": false
+    },
+    "process reward model": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 56,
+   "papers": [
+    {
+     "id": "2612.50540",
+     "title": "BB-GRPO: An Uncentered Brevity Bonus for Chain-of-Thought Compression",
+     "authors": [
+      "Anar Lavrenov"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "published": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.50540",
+     "pdf": "https://arxiv.org/pdf/2612.50540",
+     "score": 8,
+     "novelty": 70,
+     "impact": 60,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 34,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       40,
+       25
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       40
+      ]
+     ],
+     "top": 12,
+     "summary_en": "BB-GRPO adds a non-centered, non-negative brevity bonus to correct traces, scaled by how much shorter each is than the longest correct trace in its group, and computes both bonus and policy loss on reasoning tokens only. With Qwen3.5-4B and LoRA under an 8,192-token budget, two runs raised MATH-500 accuracy from 50.0% to 91.6–93.2% and cut median reasoning length from 7,475 to 508–534 tokens, offering a way to compress chain-of-thought without the late-training degradation seen in some baselines.",
+     "summary_ko": "BB-GRPO는 정답 추론 과정에 중심화하지 않은 비음수 간결성 보너스를 더하며, 이 보너스는 같은 그룹에서 가장 긴 정답 과정보다 얼마나 짧은지에 비례하고, 보너스와 정책 손실은 추론 토큰에 대해서만 계산한다. 8,192 토큰 예산에서 Qwen3.5-4B와 LoRA를 사용한 두 번의 실행에서 MATH-500 정확도가 50.0%에서 91.6–93.2%로 높아지고 추론 길이 중앙값이 7,475에서 508–534 토큰으로 줄었으며, 이는 일부 기준 방법에서 나타나는 학습 후반부의 성능 저하 없이 chain-of-thought를 압축하는 방법을 제시한다.",
+     "suggestions": [
+      "length-penalized reinforcement learning for LLMs",
+      "GRPO advantage shaping"
+     ],
+     "plot": "2612.50540-map.png",
+     "figures": [
+      {
+       "file": "2612.50540-0.jpg",
+       "caption": "Figure 1: BB-GRPO (λ = 0.25) and vanilla GRPO on the MATH-500 algebra subset (n = 96) under three training generation caps. Evaluation uses a 2,048-token budget for the 768 and 2,048 rows and an 8,192",
+       "page": 3
+      }
+     ]
+    },
+    {
+     "id": "2612.50663",
+     "title": "Supervise What You Certify: Stop-Harm Prediction for Early Stopping in Reasoning Models",
+     "authors": [
+      "Jie Wang",
+      "Hongxiang Peng",
+      "Longyi Liu",
+      "Gene Wen",
+      "Yuxing Han"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "published": "2026-12-31",
+     "url": "https://arxiv.org/abs/2612.50663",
+     "pdf": "https://arxiv.org/pdf/2612.50663",
+     "score": 7,
+     "novelty": 50,
+     "impact": 45,
+     "focus": "reasoning",
+     "group": "LLM and AI",
+     "n": 169,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       35,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       30
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       40,
+       45
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       30,
+       25
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       35,
+       30
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       65,
+       55
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       30,
+       30
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       35,
+       35
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       20,
+       40
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       40
+      ]
+     ],
+     "top": 60,
+     "summary_en": "StopHarm trains a lightweight predictor from paired early-stopping and full-reasoning outcomes to directly predict \"stop harm\" (stopping gives a wrong answer where full reasoning would be correct), then applies a certified threshold that bounds the accuracy drop by α with confidence 1−δ under i.i.d. sampling. Across three reasoning models and five benchmarks, it cut generated tokens by 25.4–38.3% with average accuracy drops of 0.27–0.73 points and 1.71–1.77× single-request speedups.",
+     "summary_ko": "StopHarm은 조기 종료 결과와 전체 추론 결과의 쌍으로 경량 예측기를 학습하여 \"종료 피해\"(전체 추론이라면 맞혔을 문제를 종료 때문에 틀리는 사건)를 직접 예측하고, i.i.d. 표본추출 하에서 신뢰도 1−δ로 정확도 하락을 α 이하로 제한하는 인증된 임계값을 적용한다. 세 가지 추론 모델과 다섯 개 벤치마크에서 생성 토큰을 25.4–38.3% 줄였으며, 평균 정확도 하락은 0.27–0.73점이고 단일 요청 속도는 1.71–1.77× 빨라졌다.",
+     "suggestions": [
+      "conformal risk control for early stopping",
+      "adaptive compute termination in language models"
+     ],
+     "plot": "2612.50663-map.png",
+     "figures": [
+      {
+       "file": "2612.50663-0.jpg",
+       "caption": "Figure 3: Risk-budget sweep for Qwen3-14B: full-test accuracy, generated-token reduction with measured speedups, and weighted end-to-end seconds per request (Full-CoT: 313.7, 180.8, 74.4 s).",
+       "page": 7
+      }
+     ]
+    },
+    {
+     "id": "2612.50363",
+     "title": "PAREX: Gold-Free Answer-Preserving Early Exit for Reasoning Models",
+     "authors": [
+      "Ke Xiao",
+      "Qiyuan Wang",
+      "Christos Anagnostopoulos",
+      "Dongzhu Liu"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "published": "2026-12-31",
+     "url": "https://arxiv.org/abs/2612.50363",
+     "pdf": "https://arxiv.org/pdf/2612.50363",
+     "score": 7,
+     "novelty": 50,
+     "impact": 45,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 34,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       40,
+       25
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       70,
+       60
+      ]
+     ],
+     "top": 65,
+     "summary_en": "PAREX is a gold-label-free early-exit framework that keeps base-model weights frozen and trains a compact trajectory predictor online to estimate disagreement with the endpoint answer, using completed traces, proxy labels and a log-threshold controller. Across diverse reasoning models and benchmarks, it substantially reduced serving computation while keeping strong accuracy, low endpoint disagreement and tighter cross-workload stability than fixed-cutoff baselines.",
+     "summary_ko": "PAREX는 정답 레이블 없이 작동하는 조기 종료 프레임워크로, 기본 모델 가중치를 고정한 채 완료된 추론 과정, 대리 레이블, 로그 임계값 제어기를 활용하여 최종 답과의 불일치를 추정하는 소형 궤적 예측기를 온라인으로 학습한다. 다양한 추론 모델과 벤치마크에서 서빙 연산량을 크게 줄이면서도 높은 정확도와 낮은 최종 답 불일치율을 유지했고, 고정 임계값 기준 방법보다 작업 부하 간 안정성이 뚜렷하게 높았다.",
+     "suggestions": [
+      "online learning under partial feedback for LLM serving",
+      "answer convergence detection in long reasoning traces"
+     ],
+     "plot": "2612.50363-map.png",
+     "figures": [
+      {
+       "file": "2612.50363-0.jpg",
+       "caption": "Figure 1: Early availability, disagreement decay, and confidence dynamics (Qwen3.5-9B on 1,200 MATH dev questions; 8,192-token budget, probed every 512 tokens from token 0). (a) Cumulative first endpo",
+       "page": 0
+      }
+     ]
+    },
+    {
+     "id": "2612.50211",
+     "title": "Backstop First: Empirical Failure Modes of Reasoning-DoS Defenses and the Role of Deterministic Caps",
+     "authors": [
+      "Chao Pan"
+     ],
+     "categories": [
+      "cs.CR",
+      "cs.CL"
+     ],
+     "published": "2026-12-31",
+     "url": "https://arxiv.org/abs/2612.50211",
+     "pdf": "https://arxiv.org/pdf/2612.50211",
+     "score": 7,
+     "novelty": 50,
+     "impact": 45,
+     "focus": "test-time compute",
+     "group": "LLM and AI",
+     "n": 24,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ]
+     ],
+     "top": 80,
+     "summary_en": "This study evaluates defenses against Reasoning Denial-of-Service attacks on three open-weight reasoning models and proposes applying a deterministic thinking cap with a reserved answer budget first, adding heuristic monitors inside it only for efficiency. Standalone monitors still allowed severe budget exhaustion, whereas capping eliminated full-budget exhaustion by construction and cut zero-probe static-batch latency by up to 2.13×, at the cost of some accuracy on attacked hard prompts.",
+     "summary_ko": "이 연구는 세 가지 오픈 웨이트 추론 모델에서 Reasoning Denial-of-Service 공격에 대한 방어책을 평가하고, 답변용 예산을 따로 확보한 결정론적 사고 상한을 먼저 적용한 뒤 효율성을 위해서만 상한 내부에 휴리스틱 모니터를 추가할 것을 제안한다. 단독 모니터는 여전히 심각한 예산 소진을 허용한 반면, 상한 설정은 구조적으로 전체 예산 소진을 없애고 zero-probe 정적 배치 지연 시간을 최대 2.13× 줄였으나, 공격받은 어려운 프롬프트에서는 정확도를 일부 희생했다.",
+     "suggestions": [
+      "overthinking attacks on reasoning models",
+      "thinking budget enforcement in LLM inference"
+     ],
+     "plot": "2612.50211-map.png",
+     "figures": [
+      {
+       "file": "2612.50211-0.jpg",
+       "caption": "Figure 2: Guarantee vs. optimization. (a) Standalone monitors permit high macro-mean 4K exhaustion (EA/RB/SL), whereas capped systems enforce 0.0%† by construction. (b) Paired benign accuracy deltas v",
+       "page": 6
+      }
+     ]
+    },
+    {
+     "id": "2612.49431",
+     "title": "Quantifying Prompt-Induced Structural Uncertainty in LLM Reasoning with Markov Models: A Case Study in Clinical Depression Detection",
+     "authors": [
+      "Giuliano Lorenzoni",
+      "Paulo Alencar",
+      "Donald Cowan"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "published": "2026-12-30",
+     "url": "https://arxiv.org/abs/2612.49431",
+     "pdf": "https://arxiv.org/pdf/2612.49431",
+     "score": 7,
+     "novelty": 50,
+     "impact": 45,
+     "focus": "chain-of-thought",
+     "group": "LLM and AI",
+     "n": 34,
+     "peers": [
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       50,
+       35
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       40,
+       25
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       70,
+       55
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       45
+      ],
+      [
+       40,
+       40
+      ],
+      [
+       70,
+       60
+      ]
+     ],
+     "top": 65,
+     "summary_en": "The authors describe generated rationale traces as Markov transitions between semantic categories to measure prompt-induced structural variability, comparing Direct Instruction, Structured Reasoning and Chain-of-Thought on the DAIC-WOZ clinical interview dataset. Direct Instruction gave shorter, more concentrated trajectories and Chain-of-Thought longer, more diverse ones, providing an auditing tool that does not by itself establish faithfulness, reliability or clinical validity.",
+     "summary_ko": "저자들은 생성된 근거 추론 과정을 의미 범주 간의 Markov 전이로 표현하여 프롬프트에 따른 구조적 변동성을 측정하고, DAIC-WOZ 임상 면담 데이터셋에서 Direct Instruction, Structured Reasoning, Chain-of-Thought를 비교한다. Direct Instruction은 더 짧고 집중된 궤적을, Chain-of-Thought는 더 길고 다양한 궤적을 보였으며, 이 방법은 감사 도구를 제공하지만 그 자체로 충실성, 신뢰성, 임상적 타당성을 입증하지는 않는다.",
+     "suggestions": [
+      "Markov chain analysis of reasoning trajectories",
+      "prompt sensitivity auditing of LLM rationales"
+     ],
+     "plot": "2612.49431-map.png",
+     "figures": [
+      {
+       "file": "2612.49431-0.jpg",
+       "caption": "Fig. 2. Observed trace descriptors on the OOS split. Each panel uses its own axis scale and starts at zero; bar heights should not be compared between panels. Values are descriptive, not measures of r",
+       "page": 6
+      }
+     ]
+    },
+    {
+     "id": "2612.50924",
+     "title": "Forecasting Short-Budget Reasoning Accuracy: Grid Artifacts, Extrapolation Limits, and Readout Sensitivity",
+     "authors": [
+      "Haitian Zhong",
+      "Ziyang Xu"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+     ],
+     "published": "2026-12-31",
+     "url": "https://arxiv.org/abs/2612.50924",
+     "pdf": "https://arxiv.org/pdf/2612.50924",
+     "score": 7,
+     "novelty": 45,
+     "impact": 45,
+     "focus": "test-time compute",
+     "group": "LLM and AI",
+     "n": 24,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       50,
+       45
+      ]
+     ],
+     "top": 92,
+     "summary_en": "Using 48,000 thinking outputs from two Qwen checkpoints, this study tests how well curves fitted to short token budgets forecast accuracy at longer ones, finding that sigmoids beat flat tails on MATH and logit fits have the lowest mean error on GSM8K. Measured accuracy also depends strongly on readout: forcing an answer at a 4096 cap adds 33.5–65.0 points, and changing sandbox self-test handling on MBPP reverses the sign of a budget gain, which matters for test-time compute evaluation.",
+     "summary_ko": "이 연구는 두 Qwen 체크포인트의 사고 출력 48,000개를 사용해 짧은 토큰 예산에 맞춘 곡선이 더 긴 예산의 정확도를 얼마나 잘 예측하는지 검증했으며, MATH에서는 시그모이드가 평탄한 꼬리 모델보다 우수하고 GSM8K에서는 logit의 평균 오차가 가장 낮았다. 측정 정확도는 판독 방식에도 크게 좌우되어 4096 상한에서 답변을 강제하면 33.5–65.0 포인트가 추가되고 MBPP에서 샌드박스의 자체 테스트 처리 방식을 바꾸면 예산 증가에 따른 이득의 부호가 뒤바뀌며, 이는 test-time compute 평가에 중요한 의미를 가진다.",
+     "suggestions": [
+      "token budget scaling curve extrapolation",
+      "answer extraction sensitivity in LLM evaluation"
+     ],
+     "plot": "2612.50924-map.png",
+     "figures": [
+      {
+       "file": "2612.50924-0.jpg",
+       "caption": "Figure 1: (a) The median observed Qwen3.5-4B prefix at 1024 differs from latent L. (b) Squares mark fit anchors and dots mark held-out MATH caps. (c) Excess log loss relative to the sigmoid, with pair",
+       "page": 2
+      }
+     ]
+    },
+    {
+     "id": "2612.51096",
+     "title": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+     "authors": [
+      "Shivesh Rane"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.LG"
+     ],
+     "published": "2026-12-31",
+     "url": "https://arxiv.org/abs/2612.51096",
+     "pdf": "https://arxiv.org/pdf/2612.51096",
+     "score": 7,
+     "novelty": 50,
+     "impact": 40,
+     "focus": "test-time compute",
+     "group": "LLM and AI",
+     "n": 24,
+     "peers": [
+      [
+       35,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       60,
+       60
+      ],
+      [
+       45,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       60,
+       50
+      ],
+      [
+       35,
+       65
+      ],
+      [
+       55,
+       50
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       60,
+       40
+      ],
+      [
+       55,
+       40
+      ],
+      [
+       65,
+       60
+      ],
+      [
+       70,
+       60
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       55,
+       45
+      ],
+      [
+       45,
+       45
+      ],
+      [
+       50,
+       45
+      ]
+     ],
+     "top": 80,
+     "summary_en": "Using controlled length-penalized GRPO on a 26.4B variable-loop MoE transformer with directed pointer-chasing tasks, the study finds that the squeezed 3-loop model uses 30–37% fewer tokens than the squeezed 1-loop model while keeping 95.8–100% accuracy under a 320-token cap. Transcripts and linear probes indicate that the extra loops compress verbal scaffolding (~5 vs. ~9 tokens/hop) rather than composing hops latently, and wall-clock latency remains worse than the 1-loop model (6.73 s vs. 4.35 s). This is relevant to test-time compute design, showing that shorter chain-of-thought does not by itself imply that reasoning has moved into hidden computation.",
+     "summary_ko": "이 연구는 26.4B 가변 루프 MoE 트랜스포머에 방향성 포인터 추적 과제와 통제된 길이 페널티 GRPO를 적용한 결과, 압축 학습된 3루프 모델이 압축 학습된 1루프 모델보다 토큰을 30–37% 적게 사용하면서 320토큰 상한에서 95.8–100%의 정확도를 유지함을 보였다. 생성 기록과 선형 프로브 분석에 따르면 추가 루프는 홉을 잠재적으로 합성하는 것이 아니라 언어적 스캐폴딩을 압축하며(홉당 ~5 대 ~9 토큰), 실제 소요 시간은 여전히 1루프 모델보다 길다(6.73 s 대 4.35 s). 이는 테스트 시점 연산 설계와 관련되며, 사고 사슬이 짧아졌다는 것만으로 추론이 은닉 연산으로 옮겨갔다고 볼 수 없음을 보여준다.",
+     "suggestions": [
+      "recurrent-depth transformers latent multi-hop reasoning"
+     ],
+     "plot": "2612.51096-map.png",
+     "figures": [
+      {
+       "file": "2612.51096-0.jpg",
+       "caption": "Figure 2: Held-out evaluation across hop depths d ∈ { 2 , 4 , 6 , 8 , 12 , 16 } d\\in\\{2,4,6,8,12,16\\} . Base and R0 truncate at the 320-token cap; R1 and R2 hold 95.8–100% through OOD d = 16 d=16 , wi",
+       "page": 0
+      }
+     ]
+    }
+   ],
+   "suggested_keywords": []
+  }
+ ]
+}
