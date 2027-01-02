@@ -88,3 +88,36 @@ topics:
       - cs.CL
       - cs.LG
       - cs.AI
+  - name: THz cavity design
+    description: Designing THz (4-9 THz) plasmonic and Fabry-Perot cavities, Josephson plasmons in Bi2212, and
+      photoconductive-switch (Auston switch) on-chip THz excitation.
+    settings:
+      terahertz cavity:
+        count: 3
+        paused: false
+      THz plasmonic cavity:
+        count: 3
+        paused: false
+      Josephson plasmon:
+        count: 3
+        paused: false
+      on-chip THz spectroscopy:
+        count: 3
+        paused: false
+      photoconductive switch:
+        count: 3
+        paused: false
+      THz metamaterial ultrastrong coupling:
+        count: 3
+        paused: false
+    keywords:
+      - terahertz cavity
+      - THz plasmonic cavity
+      - Josephson plasmon
+      - on-chip THz spectroscopy
+      - photoconductive switch
+      - THz metamaterial ultrastrong coupling
+    categories:
+      - cond-mat.supr-con
+      - cond-mat.mes-hall
+      - physics.optics
