@@ -1,0 +1,255 @@
+{
+ "date": "2027-01-02",
+ "news": [],
+ "generated_at": "2027-01-02T10:30-06:00",
+ "n_scanned": 14,
+ "n_papers": 0,
+ "topics": [
+  {
+   "name": "ARPES",
+   "categories": [
+    "cond-mat.str-el",
+    "cond-mat.mtrl-sci",
+    "cond-mat.supr-con"
+   ],
+   "keywords": [
+    "ARPES",
+    "time-resolved ARPES",
+    "trARPES",
+    "photoemission spectroscopy",
+    "ultrafast electron dynamics",
+    "synchrotron"
+   ],
+   "settings": {
+    "ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "time-resolved ARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "trARPES": {
+     "count": 3,
+     "paused": false
+    },
+    "photoemission spectroscopy": {
+     "count": 3,
+     "paused": false
+    },
+    "ultrafast electron dynamics": {
+     "count": 3,
+     "paused": false
+    },
+    "synchrotron": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 0,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "Cavity quantum engineering",
+   "categories": [
+    "cond-mat.mes-hall",
+    "cond-mat.str-el",
+    "quant-ph",
+    "physics.optics"
+   ],
+   "keywords": [
+    "cavity quantum materials",
+    "cavity QED",
+    "light-matter coupling",
+    "polariton",
+    "Floquet engineering"
+   ],
+   "settings": {
+    "cavity quantum materials": {
+     "count": 3,
+     "paused": false
+    },
+    "cavity QED": {
+     "count": 3,
+     "paused": false
+    },
+    "light-matter coupling": {
+     "count": 3,
+     "paused": false
+    },
+    "polariton": {
+     "count": 3,
+     "paused": false
+    },
+    "Floquet engineering": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 0,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "LLM and AI",
+   "categories": [
+    "cs.CL",
+    "cs.LG",
+    "cs.AI"
+   ],
+   "keywords": [
+    "reasoning",
+    "chain-of-thought",
+    "test-time compute",
+    "process reward model"
+   ],
+   "settings": {
+    "reasoning": {
+     "count": 3,
+     "paused": false
+    },
+    "chain-of-thought": {
+     "count": 3,
+     "paused": false
+    },
+    "test-time compute": {
+     "count": 3,
+     "paused": false
+    },
+    "process reward model": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 0,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "THz cavity design",
+   "categories": [
+    "cond-mat.supr-con",
+    "cond-mat.mes-hall",
+    "physics.optics"
+   ],
+   "keywords": [
+    "terahertz cavity",
+    "THz plasmonic cavity",
+    "Josephson plasmon",
+    "on-chip THz spectroscopy",
+    "photoconductive switch",
+    "THz metamaterial ultrastrong coupling"
+   ],
+   "settings": {
+    "terahertz cavity": {
+     "count": 3,
+     "paused": false
+    },
+    "THz plasmonic cavity": {
+     "count": 3,
+     "paused": false
+    },
+    "Josephson plasmon": {
+     "count": 3,
+     "paused": false
+    },
+    "on-chip THz spectroscopy": {
+     "count": 3,
+     "paused": false
+    },
+    "photoconductive switch": {
+     "count": 3,
+     "paused": false
+    },
+    "THz metamaterial ultrastrong coupling": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 0,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "Coherent phonons in cuprates",
+   "categories": [
+    "cond-mat.supr-con",
+    "cond-mat.str-el",
+    "cond-mat.mtrl-sci"
+   ],
+   "keywords": [
+    "coherent phonon",
+    "electron-phonon coupling",
+    "cuprate",
+    "Bi2212",
+    "stimulated Raman"
+   ],
+   "settings": {
+    "coherent phonon": {
+     "count": 3,
+     "paused": false
+    },
+    "electron-phonon coupling": {
+     "count": 3,
+     "paused": false
+    },
+    "cuprate": {
+     "count": 3,
+     "paused": false
+    },
+    "Bi2212": {
+     "count": 3,
+     "paused": false
+    },
+    "stimulated Raman": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 12,
+   "papers": [],
+   "suggested_keywords": []
+  },
+  {
+   "name": "Excitonic insulators",
+   "categories": [
+    "cond-mat.str-el",
+    "cond-mat.mtrl-sci",
+    "cond-mat.mes-hall"
+   ],
+   "keywords": [
+    "excitonic insulator",
+    "Ta2NiSe5",
+    "exciton condensate",
+    "photoinduced phase transition",
+    "displacive excitation"
+   ],
+   "settings": {
+    "excitonic insulator": {
+     "count": 3,
+     "paused": false
+    },
+    "Ta2NiSe5": {
+     "count": 3,
+     "paused": false
+    },
+    "exciton condensate": {
+     "count": 3,
+     "paused": false
+    },
+    "photoinduced phase transition": {
+     "count": 3,
+     "paused": false
+    },
+    "displacive excitation": {
+     "count": 3,
+     "paused": false
+    }
+   },
+   "n_scanned": 2,
+   "papers": [],
+   "suggested_keywords": []
+  }
+ ]
+}
