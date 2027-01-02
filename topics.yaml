@@ -121,3 +121,33 @@ topics:
       - cond-mat.supr-con
       - cond-mat.mes-hall
       - physics.optics
+  - name: Coherent phonons in cuprates
+    description: Coherent phonons and electron-phonon coupling in cuprate superconductors such as Bi2212, above
+      all the B1g buckling mode of the CuO2 planes, measured with time-resolved ARPES and other pump-probe
+      methods.
+    settings:
+      coherent phonon:
+        count: 3
+        paused: false
+      electron-phonon coupling:
+        count: 3
+        paused: false
+      cuprate:
+        count: 3
+        paused: false
+      Bi2212:
+        count: 3
+        paused: false
+      stimulated Raman:
+        count: 3
+        paused: false
+    keywords:
+      - coherent phonon
+      - electron-phonon coupling
+      - cuprate
+      - Bi2212
+      - stimulated Raman
+    categories:
+      - cond-mat.supr-con
+      - cond-mat.str-el
+      - cond-mat.mtrl-sci
