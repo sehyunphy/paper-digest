@@ -151,3 +151,32 @@ topics:
       - cond-mat.supr-con
       - cond-mat.str-el
       - cond-mat.mtrl-sci
+  - name: Excitonic insulators
+    description: 'Excitonic insulators and related narrow-gap materials such as Ta2NiSe5: origin of the
+      gap, structural phase transition, and ultrafast dynamics after photoexcitation.'
+    settings:
+      excitonic insulator:
+        count: 3
+        paused: false
+      Ta2NiSe5:
+        count: 3
+        paused: false
+      exciton condensate:
+        count: 3
+        paused: false
+      photoinduced phase transition:
+        count: 3
+        paused: false
+      displacive excitation:
+        count: 3
+        paused: false
+    keywords:
+      - excitonic insulator
+      - Ta2NiSe5
+      - exciton condensate
+      - photoinduced phase transition
+      - displacive excitation
+    categories:
+      - cond-mat.str-el
+      - cond-mat.mtrl-sci
+      - cond-mat.mes-hall
